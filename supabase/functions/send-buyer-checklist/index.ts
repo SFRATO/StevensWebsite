@@ -16,17 +16,11 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SESClient, SendEmailCommand, SendRawEmailCommand } from "npm:@aws-sdk/client-ses";
 import { Buffer } from "node:buffer";
 import { toDisplayName } from "../_shared/textCase.ts";
+import { buildChecklistEmail } from "./email.tsx";
 import {
   AGENT_NAME,
   BROKERAGE_NAME,
-  BROKERAGE_DESCRIPTOR,
-  BROKERAGE_URL,
-  LICENSE_TYPE,
-  LICENSE_NUMBER,
-  PHONE,
-  PHONE_LABEL,
   EMAIL as AGENT_EMAIL,
-  MAILING_ADDRESS,
 } from "../_shared/contact.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -68,9 +62,6 @@ interface Payload {
 const reply = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
-const esc = (v: unknown) =>
-  String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
 /**
  * Greet people by the name they typed. Only fix it when it is clearly a phone
  * typing accident (all lower or all caps), so "DeShawn" and "van der Berg" with
@@ -78,63 +69,6 @@ const esc = (v: unknown) =>
  */
 const greetingName = (raw: string) =>
   raw === raw.toLowerCase() || raw === raw.toUpperCase() ? toDisplayName(raw) : raw;
-
-// --- the checklist email ----------------------------------------------------
-function buildChecklistEmail(fullName: string) {
-  const greeting = `Hello ${fullName},`;
-  const paragraphs = [
-    "Here is your First-Time Home Buyer Checklist. It's attached to this email as a PDF.",
-    "It walks you through the process in three parts: what to do before you tour, what to look for at a showing, and what happens from your offer to closing day.",
-    `If you have any questions, just reply to this email, or call or text me at ${PHONE} (${PHONE_LABEL}).`,
-  ];
-  const P = (t: string) =>
-    `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#17202A;">${esc(t)}</p>`;
-  const postal = MAILING_ADDRESS ? `${MAILING_ADDRESS}. ` : "";
-
-  // 11:5-6.1(b)1: the brokerage must be more prominent than the salesperson, so
-  // it is set larger and bolder than Steven's name. (b)3: it links to the broker.
-  const html = `<!doctype html>
-<html><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /></head>
-<body style="margin:0;padding:0;background:#F7F8FA;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F7F8FA;">
-    <tr><td align="center" style="padding:28px 12px;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-             style="width:100%;max-width:600px;background:#ffffff;border:1px solid #DDE3EC;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-        <tr><td style="padding:28px 26px 6px;">
-          ${P(greeting)}
-          ${paragraphs.map(P).join("")}
-        </td></tr>
-        <tr><td style="padding:10px 26px 28px;">
-          <div style="font-size:18px;line-height:1.4;font-weight:700;text-transform:uppercase;"><a href="${esc(BROKERAGE_URL)}" style="color:#17202A;text-decoration:none;">${esc(BROKERAGE_NAME)}</a></div>
-          <div style="font-size:12px;line-height:1.5;color:#44536A;">${esc(BROKERAGE_DESCRIPTOR)}</div>
-          <div style="font-size:14px;line-height:1.5;color:#17202A;padding-top:8px;">${esc(AGENT_NAME)}, ${esc(LICENSE_TYPE)}</div>
-          <div style="font-size:14px;line-height:1.5;"><a href="tel:+16094963330" style="color:#1E4A73;text-decoration:none;">${esc(PHONE)} (${esc(PHONE_LABEL)})</a></div>
-        </td></tr>
-      </table>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
-        <tr><td align="center" style="padding:16px 12px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;line-height:1.6;color:#5D6B80;">
-          You received this because this address was used to request the checklist at stevenfrato.com.<br />
-          ${esc(postal)}NJ Real Estate License #${esc(LICENSE_NUMBER)}. Equal Housing Opportunity.
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
-
-  const text = [
-    greeting, "",
-    ...paragraphs.flatMap((t) => [t, ""]),
-    BROKERAGE_NAME.toUpperCase(),
-    BROKERAGE_DESCRIPTOR,
-    BROKERAGE_URL,
-    `${AGENT_NAME}, ${LICENSE_TYPE}`,
-    `${PHONE} (${PHONE_LABEL})`, "",
-    "You received this because this address was used to request the checklist at stevenfrato.com.",
-    `${postal}NJ Real Estate License #${LICENSE_NUMBER}. Equal Housing Opportunity.`,
-  ].join("\n");
-
-  return { subject: "Your First-Time Home Buyer Checklist", html, text };
-}
 
 // --- MIME -------------------------------------------------------------------
 // SES's simple SendEmail cannot carry attachments, so the message is built by
@@ -307,7 +241,8 @@ serve(async (req) => {
     // ---- 3. SEND THE CHECKLIST --------------------------------------------
     let sendError: string | null = null;
     try {
-      const raw = buildRawMessage(p.email, buildChecklistEmail(fullName), await fetchPdf());
+      const message = await buildChecklistEmail(fullName, SITE_URL);
+      const raw = buildRawMessage(p.email, message, await fetchPdf());
       const res = await ses.send(new SendRawEmailCommand({
         RawMessage: { Data: raw },
         ConfigurationSetName: SES_CONFIGURATION_SET,
