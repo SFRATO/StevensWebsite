@@ -20,6 +20,18 @@ const RATE = new Map<string, number[]>();
 const MAX_PER_WINDOW = 5;
 const WINDOW_MS = 60_000;
 
+/**
+ * Our own addresses, so the form can be tested repeatedly. Keep in step with the
+ * same list in supabase/functions/send-buyer-checklist/index.ts. Only the exact
+ * address is exempt, and the checklist is only ever sent to that address.
+ */
+const RATE_LIMIT_EXEMPT = new Set([
+  "fratosteven@gmail.com",
+  "sf@stevenfrato.com",
+  "gr@gavinrozzi.com",
+  "gavinrozzi@gmail.com",
+]);
+
 function rateLimited(key: string): boolean {
   const now = Date.now();
   const hits = (RATE.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
@@ -68,7 +80,7 @@ const handler: Handler = async (event) => {
       event.headers["x-nf-client-connection-ip"] ||
       event.headers["x-forwarded-for"]?.split(",")[0]?.trim() ||
       "unknown";
-    if (rateLimited(ip)) {
+    if (!RATE_LIMIT_EXEMPT.has(get("email").toLowerCase()) && rateLimited(ip)) {
       return json(429, { error: "Too many submissions. Please wait a moment and try again." });
     }
 

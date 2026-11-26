@@ -38,6 +38,16 @@ const PDF_FILENAME = "First-Time Home Buyer Checklist.pdf";
 
 /** One checklist per address per window, so the form cannot mail-bomb anyone. */
 const RESEND_COOLDOWN_MS = 10 * 60_000;
+/**
+ * Our own addresses skip the cooldown, for testing. Keep in step with the same
+ * list in netlify/functions/buyer-checklist-lead.ts.
+ */
+const RATE_LIMIT_EXEMPT = new Set([
+  "fratosteven@gmail.com",
+  "sf@stevenfrato.com",
+  "gr@gavinrozzi.com",
+  "gavinrozzi@gmail.com",
+]);
 const ACTIVITY_PATH = "/first-time-buyer-checklist/";
 
 const AGENT_NOTIFY_EMAILS: string[] = (() => {
@@ -196,7 +206,7 @@ serve(async (req) => {
     let leadId = found.data?.id as string | undefined;
     let returning = Boolean(leadId);
 
-    if (leadId) {
+    if (leadId && !RATE_LIMIT_EXEMPT.has(p.email)) {
       const { data: recent, error } = await supabase
         .from("lead_activity")
         .select("id")
@@ -206,7 +216,9 @@ serve(async (req) => {
         .limit(1);
       if (error) throw error;
       if (recent?.length) return reply(200, { success: true, alreadySent: true });
-    } else {
+    }
+
+    if (!leadId) {
       const { data: saved, error } = await supabase
         .from("leads")
         .insert({
