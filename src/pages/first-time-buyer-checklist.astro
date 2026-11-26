@@ -7,37 +7,140 @@
  * and email the PDF.
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { PHONE, PHONE_HREF } from '../data/contact';
+import BrandLockup from '@components/BrandLockup.astro';
+import { PHONE_HREF, PHONE_LABEL, EMAIL, EMAIL_HREF, BROKERAGE_NAME } from '../data/contact';
 
-const INSIDE = [
+// Brand guide formats: dotted numbers, plus the brokerage's office line.
+const PHONE = '609.496.3330';
+const OFFICE_PHONE = '855.450.0422';
+
+// Everything below mirrors the checklist PDF; update both together.
+const PHASES = [
   {
+    tag: 'Phase 01',
     title: 'Before you tour',
-    text: 'Getting your finances ready, getting pre-approved, and setting your real budget.',
+    items: [
+      'Get your finances ready',
+      'Get pre-approved, not just pre-qualified',
+      'Set your real monthly budget',
+      'Line up your team',
+    ],
   },
   {
-    title: 'What to look for',
-    text: 'Structure, systems, water damage, and New Jersey specifics like oil tanks and radon.',
+    tag: 'Phase 02',
+    title: 'On the tour',
+    items: [
+      'Structure, exterior, and systems',
+      'Signs of water and moisture',
+      'Oil tank clues and radon',
+      'Questions to ask at every home',
+    ],
   },
   {
-    title: 'After your offer',
-    text: 'Attorney review, inspections, appraisal, and every step through closing day.',
+    tag: 'Phase 03',
+    title: 'Offer to closing',
+    items: [
+      'New Jersey attorney review',
+      'Inspections and appraisal',
+      'Closing disclosure and walk-through',
+      'How to protect your approval',
+    ],
   },
 ];
+
+const FIGURES = [
+  { value: '3.5%', label: 'FHA minimum down payment (580+ credit score)' },
+  { value: '20%', label: 'Conventional down payment to avoid mortgage insurance (PMI)' },
+  { value: '2–5%', label: 'Typical closing costs, as a % of the purchase price' },
+  { value: '≤ 36%', label: 'Common guideline for total debt-to-income ratio' },
+  { value: '3–6 mo', label: 'Of expenses kept in reserve after closing' },
+];
+
+// Costly slip-ups, each taken from guidance in the PDF. Keep claims no stronger
+// than the checklist's own, and never add invented urgency or social proof.
+const PITFALLS = [
+  {
+    title: 'Opening new credit',
+    text: 'A car loan, new card, or financed furniture before closing can put your approval at risk.',
+  },
+  {
+    title: 'Missing an oil tank',
+    text: 'A fill or vent pipe near an older home is a clue. Know when to plan a tank sweep.',
+  },
+  {
+    title: 'Not being ready for attorney review',
+    text: 'In New Jersey it is typically a 3-business-day window. Choose your attorney before you make an offer.',
+  },
+  {
+    title: 'Trusting emailed wiring instructions',
+    text: 'Always verify them by phone with your attorney, using a number you already know.',
+  },
+];
+
+// Answers to the doubts that stop someone from entering an email address.
+const FAQS = [
+  {
+    q: 'Is it really free?',
+    a: 'Yes. There is nothing to pay.',
+  },
+  {
+    q: 'Do I need to give a phone number?',
+    a: 'No. Just your first name, last name, and email address.',
+  },
+  {
+    q: 'I’m not ready to buy yet. Is this still useful?',
+    a: 'Yes. The first phase covers what to do before you ever tour a home, like checking your credit and setting a budget.',
+  },
+  {
+    q: 'What happens after I sign up?',
+    a: 'The PDF is emailed to the address you enter. I may also follow up about your home search.',
+  },
+];
+
+const FONTS_URL =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap';
 ---
 
 <BaseLayout
   title="Free First-Time Home Buyer Checklist (NJ)"
   description="Get a free 3-page first-time home buyer checklist for New Jersey, from pre-approval to closing day, sent to your email."
   suppressExitPopup={true}
+  hideStickyCTA={true}
 >
-  <section class="bc">
-    <div class="container bc-grid">
-      <div class="bc-intro">
-        <h1>First-Time Home Buyer Checklist</h1>
-        <p class="bc-sub">
-          A free 3-page, step-by-step guide from pre-approval to keys. Check each box as you go.
-        </p>
-      </div>
+  <!--
+    Styled to Steven's brand guide (Real Estate repo, CLAUDE.md), matching the
+    checklist PDF. BrandLockup keeps the brokerage more prominent than Steven.
+  -->
+  <link rel="stylesheet" href={FONTS_URL} />
+
+  <div class="bc">
+    <section class="bc-hero">
+      <div class="container bc-grid">
+        <div class="bc-intro">
+          <p class="bc-kicker">Free for Burlington &amp; Mercer County buyers</p>
+          <h1>First-Time <br />Homebuyer <br />Checklist</h1>
+          <div class="bc-bar" aria-hidden="true"></div>
+          <p class="bc-sub">
+            Know what to do next, from pre-approval to the day you get your keys.
+          </p>
+          <ul class="bc-proof">
+            <li>Written for New Jersey buyers</li>
+            <li>3 pages, check each box as you go</li>
+            <li>No phone number needed</li>
+          </ul>
+        </div>
+
+        <div class="bc-agent">
+          <div class="bc-portrait">
+            <img src="/images/steven-frato-4x5.jpg" alt="Steven Frato" width="640" height="800" />
+          </div>
+          <div>
+            <BrandLockup size="lg" inverse showDescriptor />
+            <p class="bc-agent-phone">
+              <a href={PHONE_HREF}>{PHONE}</a> ({PHONE_LABEL})
+            </p>
+          </div>
+        </div>
 
       <div class="bc-card">
         <div id="bc-success" hidden tabindex="-1">
@@ -47,11 +150,23 @@ const INSIDE = [
             <strong id="bc-success-email"></strong>.
           </p>
           <p>If you don’t see it in a few minutes, check your spam or promotions folder.</p>
-          <p>Questions? Call or text me at <a href={PHONE_HREF}>{PHONE}</a>.</p>
+          <div class="bc-next">
+            <h3>Your first step</h3>
+            <p>
+              While it’s on the way, you can start on the first box: check your credit reports for
+              free at
+              <a href="https://www.annualcreditreport.com/" target="_blank" rel="noopener">AnnualCreditReport.com</a>.
+            </p>
+          </div>
+          <p>
+            Questions? <a href="sms:+16094963330">Text me</a> or call
+            <a href={PHONE_HREF}>{PHONE}</a> ({PHONE_LABEL}).
+          </p>
         </div>
 
         <form id="bc-form" novalidate>
-          <h2>Where should I send it?</h2>
+          <h2>Get your free checklist</h2>
+          <p class="bc-lede">Tell me where to send the PDF.</p>
 
           <!-- Honeypot. Off-screen, not display:none, because some bots skip hidden fields. -->
           <div class="hp" aria-hidden="true">
@@ -82,9 +197,10 @@ const INSIDE = [
 
           <p class="err" id="bc-err-form" role="alert" hidden></p>
 
-          <button type="submit" class="btn btn-primary btn-large bc-submit">
-            Email Me the Checklist
+          <button type="submit" class="bc-button bc-submit">
+            Send My Free Checklist
           </button>
+          <p class="bc-assure">Free PDF, emailed to you. No phone number needed.</p>
           <p class="bc-fine">
             By submitting, you agree that Steven Frato may email you the checklist and follow up
             about your home search. See the <a href="/privacy/">privacy policy</a>.
@@ -92,16 +208,110 @@ const INSIDE = [
         </form>
       </div>
 
-      <ol class="bc-inside">
-        {INSIDE.map((item) => (
-          <li>
-            <h2>{item.title}</h2>
-            <p>{item.text}</p>
-          </li>
+      </div>
+    </section>
+
+    <section class="bc-pitfalls">
+      <div class="container">
+        <h2 class="bc-heading">Don’t let these derail your purchase</h2>
+        <div class="bc-bar" aria-hidden="true"></div>
+        <ul class="bc-pitfall-list">
+          {PITFALLS.map((p) => (
+            <li>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ul>
+        <a class="bc-button bc-mid-cta" href="#bc-form" data-bc-cta="pitfalls">Send my free checklist</a>
+      </div>
+    </section>
+
+    <section class="bc-inside">
+      <div class="container">
+        <h2 class="bc-heading">See what you’ll get</h2>
+        <div class="bc-bar" aria-hidden="true"></div>
+
+        <ul class="bc-pages">
+          {[1, 2, 3].map((n) => (
+            <li>
+              <img src={`/images/checklist/page-${n}.webp`} alt={`Preview of checklist page ${n}`}
+                   width="480" height="621" loading="lazy" />
+            </li>
+          ))}
+        </ul>
+
+        <ol class="bc-phases">
+          {PHASES.map((phase) => (
+            <li>
+              <span class="bc-tag">{phase.tag}</span>
+              <h3>{phase.title}</h3>
+              <ul>
+                {phase.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+
+        <ul class="bc-figures">
+          {FIGURES.map((f) => (
+            <li>
+              <strong>{f.value}</strong>
+              <span>{f.label}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="bc-note">
+          Figures are general guidelines; your loan program and lender set the actual requirements.
+        </p>
+      </div>
+    </section>
+
+    <section class="bc-faq">
+      <div class="container">
+        <h2 class="bc-heading">Quick questions</h2>
+        <div class="bc-bar" aria-hidden="true"></div>
+        {FAQS.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
         ))}
-      </ol>
+      </div>
+    </section>
+
+    <section class="bc-close">
+      <div class="container bc-close-grid">
+        <div>
+          <h2>Start with a clear plan.</h2>
+          <p>Get the checklist now, so you know what’s coming before it gets here.</p>
+          <a class="bc-button bc-close-cta" href="#bc-form" data-bc-cta="closing">Send my free checklist</a>
+          <p class="bc-talk">
+            Rather talk first? Call or text <a href={PHONE_HREF}>{PHONE}</a> ({PHONE_LABEL}) or email
+            <a href={EMAIL_HREF}>{EMAIL}</a>.
+          </p>
+        </div>
+
+        <div class="bc-broker">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3 L37 15 H33 V36 H7 V15 H3 Z" fill="none" stroke="currentColor" stroke-width="2.6" />
+            <rect x="13" y="19" width="14" height="3.2" fill="currentColor" />
+            <rect x="13" y="25" width="14" height="3.2" fill="currentColor" />
+          </svg>
+          <p>
+            <strong>{BROKERAGE_NAME}</strong>
+            <span>Office: {OFFICE_PHONE}</span>
+            <span>Equal Housing Opportunity</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phones only: appears once the form has scrolled out of view. -->
+    <div class="bc-sticky" id="bc-sticky" hidden>
+      <a class="bc-button" href="#bc-form" data-bc-cta="sticky">Send my free checklist</a>
     </div>
-  </section>
+  </div>
 </BaseLayout>
 
 <script>
@@ -131,6 +341,29 @@ const INSIDE = [
       el.hidden = !message;
       if (key !== 'form') field(key).setAttribute('aria-invalid', message ? 'true' : 'false');
     };
+
+    // Measure the funnel: CTA click, then form start, then submit.
+    form.addEventListener('focusin', () => trackEvent('Engagement', 'Buyer Checklist Form Start'), { once: true });
+    const sticky = document.getElementById('bc-sticky')!;
+    const card = document.querySelector<HTMLElement>('.bc-card')!;
+    let done = false;
+    const watcher = new IntersectionObserver(([entry]) => {
+      // Only after scrolling PAST the form, never while it is still below.
+      sticky.hidden = done || entry.isIntersecting || entry.boundingClientRect.top > 0;
+    });
+    watcher.observe(card);
+    document.addEventListener('astro:before-swap', () => watcher.disconnect(), { once: true });
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-bc-cta]').forEach((cta) => {
+      cta.addEventListener('click', (e) => {
+        e.preventDefault();
+        trackEvent('Engagement', 'Buyer Checklist CTA', cta.dataset.bcCta);
+        // Once signed up, take them to the confirmation instead of a hidden form.
+        const target = done ? document.getElementById('bc-success')! : card;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!done) field('first_name').focus({ preventScroll: true });
+      });
+    });
 
     // "Send it anyway" applies only to the address that was questioned.
     field('email').addEventListener('input', () => {
@@ -207,6 +440,10 @@ const INSIDE = [
         const success = document.getElementById('bc-success')!;
         success.hidden = false;
         success.focus();
+        done = true;
+        sticky.hidden = true;
+        // The page's remaining buttons have nothing left to offer.
+        document.querySelectorAll<HTMLElement>('[data-bc-cta]').forEach((el) => (el.hidden = true));
       } catch (err) {
         console.error('buyer-checklist submit failed:', err);
         setError('form', "We weren't able to send your checklist. Please try again.");
@@ -221,97 +458,308 @@ const INSIDE = [
 </script>
 
 <style>
-  .bc { padding: var(--space-10) 0 var(--space-16); }
-  .bc-grid { display: grid; gap: var(--space-8); align-items: start; }
-  .bc-grid > * { min-width: 0; }
-  @media (min-width: 880px) {
+  /* Brand guide tokens. Scoped to this page; the rest of the site is unchanged. */
+  .bc {
+    --navy: #0B1F3A;
+    --blue: #1F5FD6;
+    --sky: #8FB8FF;
+    --cloud: #F4F6FA;
+    --ink: #0A0A0A;
+    --slate: #5B6676;
+    --violet: #6C4DF6;
+    --line: #DDE2EA;
+    --display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+    --sans: 'Inter', Helvetica, Arial, sans-serif;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: #fff;
+  }
+  .bc section { padding: var(--space-12) 0; }
+  .bc h1, .bc h2, .bc h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+  .bc p, .bc li { font-family: var(--sans); }
+  .bc-bar { width: 64px; height: 5px; background: var(--violet); margin: var(--space-5) 0; }
+
+  /* ---- hero ---------------------------------------------------------- */
+  .bc .bc-hero { background: var(--navy); color: #fff; }
+  .bc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'card' 'agent';
+    gap: var(--space-8);
+    align-items: start;
+  }
+  .bc-intro { grid-area: intro; }
+  .bc-agent { grid-area: agent; }
+  .bc-card { grid-area: card; }
+  @media (min-width: 940px) {
+    .bc .bc-hero { padding: var(--space-16) 0; }
     .bc-grid {
-      grid-template-columns: 1.1fr 1fr;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-areas: 'intro card' 'agent card';
       grid-template-rows: auto 1fr;
-      grid-template-areas: 'intro card' 'inside card';
-      column-gap: var(--space-12);
-      row-gap: 0;
+      column-gap: var(--space-16);
     }
-    .bc-intro { grid-area: intro; }
-    .bc-card { grid-area: card; }
-    .bc-inside { grid-area: inside; }
   }
 
-  .bc-intro h1 {
-    font-family: var(--font-heading);
-    font-size: var(--text-4xl);
-    line-height: var(--leading-tight);
-    color: var(--text-primary);
+  .bc .bc-kicker {
     margin: 0 0 var(--space-4);
+    font-family: var(--display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sky);
   }
-  .bc-sub {
-    font-size: var(--text-lg);
-    line-height: var(--leading-body);
-    color: var(--text-secondary);
-    margin: 0 0 var(--space-6);
+  .bc .bc-intro h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 6.4vw, 4rem);
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
   }
-  .bc-inside { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-4); }
-  .bc-inside li::marker { color: var(--accent); font-family: var(--font-ui); }
-  .bc-inside h2 {
-    font-family: var(--font-heading);
-    font-size: var(--text-lg);
-    color: var(--text-primary);
-    margin: 0 0 var(--space-1);
-  }
-  .bc-inside p { color: var(--text-secondary); margin: 0; }
+  .bc .bc-sub { margin: 0; max-width: 32rem; font-size: 1.125rem; line-height: 1.6; color: #fff; }
 
+  /* Headshot: white mat plus offset Sky Blue outline, square corners. */
+  .bc-agent { display: flex; align-items: center; gap: var(--space-8); }
+  .bc-portrait { position: relative; flex: none; width: clamp(104px, 26vw, 168px); aspect-ratio: 4 / 5; }
+  .bc-portrait img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    border-radius: 0;
+  }
+  .bc-portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(9px, 9px);
+    border: 2px solid var(--sky);
+  }
+  /* Brand fonts and on-navy colours only. Sizes stay BrandLockup's own, which
+     is what keeps the brokerage larger than Steven's name. */
+  .bc-agent :global(.lockup-brokerage) { font-family: var(--display); color: #fff; }
+  .bc-agent :global(.lockup-agent) { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.06em; color: #fff; margin-top: var(--space-3); }
+  .bc-agent :global(.lockup-descriptor),
+  .bc-agent :global(.lockup-license) { font-family: var(--sans); color: var(--sky); }
+  .bc .bc-agent-phone { margin: var(--space-3) 0 0; font-weight: 600; color: #fff; }
+  .bc-agent-phone a { color: #fff; }
+
+  /* ---- form ---------------------------------------------------------- */
   .bc-card {
-    background: var(--surface-raised);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
+    background: #fff;
+    border-top: 6px solid var(--blue);
     padding: var(--space-6);
+    color: var(--ink);
   }
   @media (min-width: 640px) { .bc-card { padding: var(--space-8); } }
-  .bc-card h2 {
-    font-family: var(--font-heading);
-    font-size: var(--text-2xl);
-    color: var(--text-primary);
+  .bc .bc-card h2 {
     margin: 0 0 var(--space-5);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--navy);
   }
-  .bc-card p { color: var(--text-secondary); line-height: var(--leading-body); }
+  .bc .bc-card p { color: var(--slate); line-height: 1.6; }
+  .bc-card a { color: var(--blue); }
   #bc-success strong { overflow-wrap: anywhere; }
 
   .field { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
-  .field label { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--text-secondary); }
+  .field label { font-family: var(--sans); font-size: 0.875rem; font-weight: 600; color: var(--navy); }
   .field input {
     width: 100%;
     min-width: 0;
     min-height: 52px;
     padding: var(--space-4);
-    font-family: var(--font-ui);
-    font-size: var(--text-base);
-    color: var(--text-primary);
-    background: var(--surface-page);
-    border: 1px solid var(--rule-strong);
-    border-radius: var(--radius-md);
+    font-family: var(--sans);
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--cloud);
+    border: 1px solid #B9C2D0;
+    border-radius: 4px;
   }
-  .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+  .field input:focus { outline: 2px solid var(--blue); outline-offset: 1px; background: #fff; }
 
-  /* .bc-card prefix so this beats the general .bc-card p colour above. */
-  .bc-card .err { color: var(--accent-red); font-family: var(--font-ui); font-size: var(--text-sm); margin: 0; }
+  /* .bc .bc-card prefix so this beats the card paragraph colour above. */
+  .bc .bc-card .err { margin: 0; font-size: 0.875rem; color: #C62828; }
   .bc-suggest {
     justify-self: start;
     padding: 0;
     background: none;
     border: 0;
-    color: var(--accent);
-    font-family: var(--font-ui);
-    font-size: var(--text-sm);
+    color: var(--blue);
+    font-family: var(--sans);
+    font-size: 0.875rem;
     text-decoration: underline;
     cursor: pointer;
     overflow-wrap: anywhere;
   }
   .bc-suggest[hidden] { display: none; }
 
-  .bc-submit { width: 100%; padding-left: var(--space-3); padding-right: var(--space-3); margin-top: var(--space-2); cursor: pointer; }
+  .bc-button {
+    display: inline-block;
+    padding: var(--space-4) var(--space-6);
+    font-family: var(--display);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #fff;
+    background: var(--blue);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .bc-button:hover { background: #194DB0; color: #fff; text-decoration: none; }
+  .bc-button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+  .bc-submit { width: 100%; margin-top: var(--space-2); padding-left: var(--space-3); padding-right: var(--space-3); }
   .bc-submit:disabled { opacity: 0.75; cursor: not-allowed; }
-  .bc-card .bc-fine { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--text-muted); margin: var(--space-4) 0 0; }
+  .bc .bc-card .bc-fine { margin: var(--space-4) 0 0; font-size: 0.8rem; }
+
+  /* ---- what's inside ------------------------------------------------- */
+  .bc .bc-heading { margin: 0; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 900; color: var(--navy); }
+  .bc-phases, .bc-figures { list-style: none; margin: 0; padding: 0; }
+  .bc-phases { display: grid; gap: var(--space-5); }
+  @media (min-width: 800px) { .bc-phases { grid-template-columns: repeat(3, 1fr); } }
+  .bc-phases > li { margin: 0; padding: var(--space-6); background: var(--cloud); }
+  .bc-tag {
+    display: inline-block;
+    padding: 4px 9px;
+    font-family: var(--display);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--blue);
+  }
+  .bc .bc-phases h3 {
+    margin: var(--space-4) 0;
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--navy);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .bc-phases ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .bc-phases ul li { position: relative; margin: 0; padding-left: 26px; line-height: 1.45; }
+  /* Empty checkboxes, as in the PDF. */
+  .bc-phases ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--navy);
+  }
+
+  .bc-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2px;
+    margin-top: var(--space-8);
+  }
+  .bc-figures li { margin: 0; padding: var(--space-5); background: var(--navy); color: #fff; }
+  .bc-figures strong { display: block; font-family: var(--display); font-size: 1.75rem; font-weight: 800; line-height: 1.15; }
+  .bc-figures span { display: block; margin-top: var(--space-2); font-size: 0.82rem; line-height: 1.45; color: var(--sky); }
+  .bc .bc-note { margin: var(--space-3) 0 0; font-size: 0.78rem; color: var(--slate); }
+
+  /* ---- closing band -------------------------------------------------- */
+  .bc .bc-close { background: var(--navy); color: #fff; }
+  .bc-close-grid { display: grid; gap: var(--space-8); align-items: center; }
+  @media (min-width: 880px) { .bc-close-grid { grid-template-columns: 1fr auto; } }
+  .bc .bc-close h2 { margin: 0 0 var(--space-4); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 900; color: #fff; }
+  .bc .bc-close p { max-width: 36rem; line-height: 1.6; color: #fff; }
+  .bc-close p a { color: var(--sky); font-weight: 600; overflow-wrap: anywhere; }
+  .bc-close-cta { margin-top: var(--space-3); }
+  .bc-broker { display: flex; align-items: center; gap: var(--space-4); }
+  .bc-broker svg { flex: none; width: 48px; height: 48px; color: #fff; }
+  .bc .bc-broker p { margin: 0; }
+  .bc-broker strong { display: block; font-family: var(--display); font-size: 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+  .bc-broker span { display: block; font-size: 0.85rem; color: var(--sky); }
+
+  /* Sit the closing band flush against the site footer. */
+  :global(body:has(.bc) footer.footer) { margin-top: 0; }
+
+  /* This is a single-action page: keep the brokerage lockup, drop the exits. */
+  :global(body:has(.bc) header.header nav),
+  :global(body:has(.bc) header.header .header-actions),
+  :global(body:has(.bc) header.header .mobile-menu-button) { display: none !important; }
+
+  .bc-proof { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+  .bc-proof li { position: relative; margin: 0; padding-left: 26px; font-weight: 500; color: #fff; }
+  .bc-proof li::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 0.3em;
+    width: 6px;
+    height: 11px;
+    border: solid var(--sky);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+  }
+  .bc .bc-card .bc-lede { margin: calc(-1 * var(--space-3)) 0 var(--space-5); }
+  .bc .bc-card .bc-assure { margin: var(--space-3) 0 0; text-align: center; font-size: 0.875rem; font-weight: 600; color: var(--navy); }
+  .bc-card { scroll-margin-top: calc(var(--header-height) + 12px); }
+  .bc-next { margin: var(--space-5) 0; padding: var(--space-5); background: var(--cloud); border-left: 4px solid var(--blue); }
+  .bc .bc-next h3 { margin: 0 0 var(--space-2); font-size: 0.95rem; font-weight: 800; color: var(--navy); }
+  .bc .bc-next p { margin: 0; }
+  .bc-next a { overflow-wrap: anywhere; }
+
+  .bc .bc-pitfalls { background: var(--cloud); }
+  .bc .bc-pitfalls .bc-heading { max-width: 30ch; }
+  .bc-pitfall-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  @media (min-width: 640px) { .bc-pitfall-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1060px) { .bc-pitfall-list { grid-template-columns: repeat(4, 1fr); } }
+  .bc-pitfall-list li { margin: 0; padding: var(--space-5); background: #fff; border-top: 4px solid var(--navy); }
+  .bc .bc-pitfall-list h3 { margin: 0 0 var(--space-3); font-size: 0.95rem; font-weight: 800; line-height: 1.35; color: var(--navy); }
+  .bc .bc-pitfall-list p { margin: 0; line-height: 1.55; color: var(--slate); }
+  .bc-mid-cta { margin-top: var(--space-8); }
+  .bc-button[hidden] { display: none; }
+
+  .bc-pages { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2.5vw, 28px); }
+  .bc-pages li { margin: 0; }
+  .bc-pages img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0; }
+
+  .bc .bc-faq { padding-top: 0; }
+  .bc-faq details { max-width: 48rem; border-bottom: 1px solid var(--line); }
+  .bc-faq summary { padding: var(--space-4) 0; font-weight: 600; color: var(--navy); cursor: pointer; }
+  .bc-faq summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .bc .bc-faq details p { margin: 0 0 var(--space-4); line-height: 1.6; color: var(--slate); }
+
+  .bc .bc-close .bc-talk { margin-top: var(--space-5); font-size: 0.95rem; }
+
+  .bc-sticky {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--navy);
+  }
+  .bc-sticky .bc-button { display: block; }
+  .bc-sticky[hidden] { display: none; }
+  @media (min-width: 940px) { .bc-sticky { display: none; } }
+  /* Room so the bar never covers the end of the footer. */
+  @media (max-width: 939px) { :global(body:has(.bc)) { padding-bottom: 76px; } }
+
+  /* Phones: get the form onto the first screen. The checkmarks repeat what the
+     kicker, form note and FAQ already say, so they give up their space here. */
+  @media (max-width: 639px) {
+    .bc .bc-hero { padding-top: var(--space-6); }
+    .bc .bc-kicker { margin-bottom: var(--space-3); font-size: 0.7rem; letter-spacing: 0.14em; }
+    .bc-intro .bc-bar { margin: var(--space-3) 0; }
+    .bc .bc-sub { font-size: 1rem; line-height: 1.5; }
+    .bc-proof { display: none; }
+    .bc-grid { gap: var(--space-6); }
+  }
 
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 </style>

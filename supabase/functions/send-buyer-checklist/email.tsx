@@ -9,12 +9,17 @@
  *
  * COMPLIANCE (N.J.A.C. 11:5-6.1) - keep these if you restyle it:
  *   (b)1 the brokerage is MORE PROMINENT than Steven: the Real logo leads the
- *        email and is far larger than the 16px name. Its alt text is styled
- *        large too, so this still holds when a mail app blocks images.
+ *        email and is far larger than the 18px name below it. Its alt text is
+ *        styled larger than the name too, so this still holds when a mail app
+ *        blocks images. Do not enlarge the name past either.
  *   (b)3 the logo links to the broker's website.
  *   (c)  "Licensed Real Estate Broker" appears under the logo.
  *   (d)  the phone number is labelled.
  *   (e)  "Salesperson", never "Agent".
+ *
+ * Look: Steven's brand guide (Real Estate repo, CLAUDE.md): Frato Navy, Signal
+ * Blue, Sky Blue, violet only as a small accent, all-caps Montserrat headlines,
+ * square corners, no shadows, framed headshot.
  */
 import React from "npm:react@19.2.3";
 // Not used directly. React Email renders with react-dom, which must match React
@@ -43,7 +48,6 @@ import {
   BROKERAGE_URL,
   LICENSE_TYPE,
   LICENSE_NUMBER,
-  PHONE,
   PHONE_LABEL,
   EMAIL,
   SERVICE_AREA,
@@ -52,6 +56,9 @@ import {
 
 const SUBJECT = "Your First-Time Home Buyer Checklist";
 const PHONE_HREF = "tel:+16094963330";
+// Brand guide formats: dotted numbers, plus the brokerage's office line.
+const PHONE = "609.496.3330";
+const OFFICE_PHONE = "855.450.0422";
 const INSTAGRAM = "steven_frato_realestate";
 
 const REASON =
@@ -66,18 +73,22 @@ const INSIDE = [
   ["After your offer", "Attorney review through closing day."],
 ];
 
-// Colours from the brand kit. DARK must match the logo file's own background.
-const DARK = "#161618";
-const CYAN = "#1FB1F2";
-const INK = "#17202A";
-const SOFT = "#44536A";
-const MUTED = "#5D6B80";
-const PAGE = "#EEF1F5";
-const TINT = "#F4F7FB";
-const RULE = "#DDE3EC";
+// Brand guide colours. LOGO_BG must match the logo file's own background.
+const LOGO_BG = "#161618";
+const NAVY = "#0B1F3A";
+const BLUE = "#1F5FD6";
+const SKY = "#8FB8FF";
+const VIOLET = "#6C4DF6";
+const CLOUD = "#F4F6FA";
+const INK = "#0A0A0A";
+const SLATE = "#5B6676";
+const RULE = "#DDE2EA";
 
-// Web fonts are unreliable in mail apps, so these fall back to system faces.
-const SANS = "Ubuntu,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+// Mail apps that load web fonts get Montserrat and Inter; the rest get Arial.
+const HEADLINE = "Montserrat,'Helvetica Neue',Arial,sans-serif";
+const SANS = "Inter,Helvetica,Arial,sans-serif";
+const FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap";
 
 function ChecklistEmail({ fullName, siteUrl }: { fullName: string; siteUrl: string }) {
   const assets = `${siteUrl}/images`;
@@ -85,9 +96,10 @@ function ChecklistEmail({ fullName, siteUrl }: { fullName: string; siteUrl: stri
     <Html lang="en">
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link href={FONTS_URL} rel="stylesheet" />
       </Head>
       <Preview>Your checklist is attached: from pre-approval to keys.</Preview>
-      <Body style={{ margin: 0, padding: "24px 12px", backgroundColor: PAGE, fontFamily: SANS }}>
+      <Body style={{ margin: 0, padding: "24px 12px", backgroundColor: "#E9EDF3", fontFamily: SANS }}>
         <Container style={card}>
           {/* Brokerage header */}
           <Section style={header}>
@@ -102,7 +114,31 @@ function ChecklistEmail({ fullName, siteUrl }: { fullName: string; siteUrl: stri
             </Link>
             <Text style={descriptor}>{BROKERAGE_DESCRIPTOR}</Text>
           </Section>
-          <Section style={accent}>&nbsp;</Section>
+
+          {/* Steven's name and headshot, below and smaller than the brokerage */}
+          <Section style={agentBand}>
+            <Row>
+              <Column width="132" style={{ verticalAlign: "middle" }}>
+                <Img
+                  src={`${assets}/email/steven-frato-header.png`}
+                  width="113"
+                  height="137"
+                  alt=""
+                  style={{ display: "block", border: "0" }}
+                />
+              </Column>
+              <Column style={{ verticalAlign: "middle", paddingLeft: "6px" }}>
+                <Text style={agentName}>{AGENT_NAME}</Text>
+                <Text style={agentTitle}>Real Estate {LICENSE_TYPE}</Text>
+                <Section style={violetBar}>&nbsp;</Section>
+                <Text style={agentPhone}>
+                  <Link href={PHONE_HREF} style={{ color: "#FFFFFF", textDecoration: "none" }}>
+                    {PHONE} ({PHONE_LABEL})
+                  </Link>
+                </Text>
+              </Column>
+            </Row>
+          </Section>
 
           {/* Message */}
           <Section style={{ padding: "32px 28px 8px" }}>
@@ -138,32 +174,19 @@ function ChecklistEmail({ fullName, siteUrl }: { fullName: string; siteUrl: stri
             </Button>
           </Section>
 
-          {/* Signature */}
+          {/* Sign-off */}
           <Section style={signature}>
-            <Row>
-              <Column width="88" style={{ verticalAlign: "middle" }}>
-                <Img
-                  src={`${assets}/headshot-2026-square.jpg`}
-                  width="72"
-                  height="72"
-                  alt=""
-                  style={headshot}
-                />
-              </Column>
-              <Column style={{ verticalAlign: "middle" }}>
-                <Text style={name}>{AGENT_NAME}</Text>
-                <Text style={role}>{LICENSE_TYPE}, {BROKERAGE_NAME}</Text>
-                <Text style={contact}>
-                  <Link href={`mailto:${EMAIL}`} style={link}>{EMAIL}</Link>
-                  <br />
-                  <Link href="https://stevenfrato.com" style={link}>stevenfrato.com</Link>
-                  <br />
-                  <Link href={`https://www.instagram.com/${INSTAGRAM}/`} style={link}>
-                    @{INSTAGRAM}
-                  </Link>
-                </Text>
-              </Column>
-            </Row>
+            <Text style={signName}>{AGENT_NAME}</Text>
+            <Text style={role}>Real Estate {LICENSE_TYPE}, {BROKERAGE_NAME}</Text>
+            <Text style={contact}>
+              <Link href={`mailto:${EMAIL}`} style={link}>{EMAIL}</Link>
+              {"  |  "}
+              <Link href="https://stevenfrato.com" style={link}>stevenfrato.com</Link>
+              <br />
+              <Link href={`https://www.instagram.com/${INSTAGRAM}/`} style={link}>
+                @{INSTAGRAM}
+              </Link>
+            </Text>
           </Section>
         </Container>
 
@@ -175,7 +198,9 @@ function ChecklistEmail({ fullName, siteUrl }: { fullName: string; siteUrl: stri
             Serving {SERVICE_AREA}.
             <br />
             {MAILING_ADDRESS ? <>{MAILING_ADDRESS}<br /></> : null}
-            {BROKERAGE_NAME}, {BROKERAGE_DESCRIPTOR}. NJ Real Estate License #{LICENSE_NUMBER}.
+            {BROKERAGE_NAME}, {BROKERAGE_DESCRIPTOR}. Office: {OFFICE_PHONE}.
+            <br />
+            NJ Real Estate License #{LICENSE_NUMBER}.
             <br />
             Equal Housing Opportunity.
           </Text>
@@ -194,8 +219,9 @@ function plainText(fullName: string): string {
     OUTRO, "",
     BROKERAGE_NAME.toUpperCase(),
     BROKERAGE_DESCRIPTOR,
+    `Office: ${OFFICE_PHONE}`,
     BROKERAGE_URL, "",
-    `${AGENT_NAME}, ${LICENSE_TYPE}`,
+    `${AGENT_NAME}, Real Estate ${LICENSE_TYPE}`,
     `${PHONE} (${PHONE_LABEL})`,
     EMAIL,
     "https://stevenfrato.com", "",
@@ -213,77 +239,118 @@ export async function buildChecklistEmail(fullName: string, siteUrl: string) {
   };
 }
 
-const card = {
-  width: "100%",
-  maxWidth: "600px",
-  backgroundColor: "#FFFFFF",
-  borderRadius: "12px",
-  overflow: "hidden",
-};
-const header = { backgroundColor: DARK, padding: "28px 20px 20px", textAlign: "center" as const };
+const card = { width: "100%", maxWidth: "600px", backgroundColor: "#FFFFFF" };
+const header = { backgroundColor: LOGO_BG, padding: "22px 20px 18px", textAlign: "center" as const };
 /* font* and color here style the alt text when images are blocked. */
 const logo = {
   display: "block",
   margin: "0 auto",
   border: "0",
-  color: CYAN,
+  color: "#FFFFFF",
   fontSize: "24px",
   fontWeight: 700,
 };
 const descriptor = {
   margin: "10px 0 0",
-  fontSize: "11px",
+  fontSize: "12px",
   letterSpacing: "2px",
   textTransform: "uppercase" as const,
-  color: "#A7B0BC",
+  color: "#FFFFFF",
 };
-const accent = { backgroundColor: CYAN, height: "4px", fontSize: "1px", lineHeight: "4px" };
+const agentBand = { backgroundColor: NAVY, padding: "22px 28px 18px" };
+const agentName = {
+  margin: 0,
+  fontFamily: HEADLINE,
+  fontSize: "18px",
+  lineHeight: "1.25",
+  fontWeight: 900,
+  letterSpacing: "1.4px",
+  textTransform: "uppercase" as const,
+  color: "#FFFFFF",
+};
+const agentTitle = {
+  margin: "4px 0 0",
+  fontSize: "11px",
+  lineHeight: "1.5",
+  letterSpacing: "1.4px",
+  textTransform: "uppercase" as const,
+  color: SKY,
+};
+const violetBar = {
+  width: "40px",
+  height: "4px",
+  margin: "10px 0",
+  backgroundColor: VIOLET,
+  fontSize: "1px",
+  lineHeight: "4px",
+};
+const agentPhone = { margin: 0, fontSize: "14px", fontWeight: 600, color: "#FFFFFF" };
 const eyebrow = {
-  margin: "0 0 8px",
-  fontSize: "11px",
-  fontWeight: 700,
-  letterSpacing: "2px",
+  display: "inline-block",
+  margin: "0 0 12px",
+  padding: "3px 8px",
+  backgroundColor: BLUE,
+  fontFamily: HEADLINE,
+  fontSize: "10px",
+  fontWeight: 800,
+  letterSpacing: "1.6px",
   textTransform: "uppercase" as const,
-  color: "#1E4A73",
+  color: "#FFFFFF",
 };
-const title = { margin: "0 0 22px", fontSize: "26px", lineHeight: "1.25", color: INK };
+const title = {
+  margin: "0 0 22px",
+  fontFamily: HEADLINE,
+  fontSize: "26px",
+  lineHeight: "1.2",
+  fontWeight: 900,
+  textTransform: "uppercase" as const,
+  color: NAVY,
+};
 const paragraph = { margin: "0 0 16px", fontSize: "16px", lineHeight: "1.6", color: INK };
-const panel = { backgroundColor: TINT, borderRadius: "10px", padding: "20px 20px 6px" };
-const panelTitle = { margin: "0 0 14px", fontSize: "14px", fontWeight: 700, color: INK };
+const panel = { backgroundColor: CLOUD, padding: "20px 20px 6px" };
+const panelTitle = {
+  margin: "0 0 14px",
+  fontFamily: HEADLINE,
+  fontSize: "13px",
+  fontWeight: 800,
+  letterSpacing: "1px",
+  textTransform: "uppercase" as const,
+  color: NAVY,
+};
 const number = {
   margin: 0,
   width: "28px",
   height: "28px",
   lineHeight: "28px",
-  borderRadius: "14px",
-  backgroundColor: DARK,
-  color: CYAN,
+  backgroundColor: NAVY,
+  color: "#FFFFFF",
+  fontFamily: HEADLINE,
   fontSize: "13px",
-  fontWeight: 700,
+  fontWeight: 800,
   textAlign: "center" as const,
 };
-const itemTitle = { margin: 0, fontSize: "15px", lineHeight: "1.4", fontWeight: 700, color: INK };
-const itemText = { margin: "2px 0 0", fontSize: "14px", lineHeight: "1.5", color: SOFT };
+const itemTitle = { margin: 0, fontSize: "15px", lineHeight: "1.4", fontWeight: 700, color: NAVY };
+const itemText = { margin: "2px 0 0", fontSize: "14px", lineHeight: "1.5", color: SLATE };
 const button = {
-  backgroundColor: CYAN,
-  color: "#05090D",
-  borderRadius: "999px",
+  backgroundColor: BLUE,
+  color: "#FFFFFF",
+  borderRadius: "4px",
   padding: "14px 26px",
-  fontSize: "16px",
-  fontWeight: 700,
+  fontFamily: HEADLINE,
+  fontSize: "15px",
+  fontWeight: 800,
   textDecoration: "none",
 };
-const signature = { borderTop: `1px solid ${RULE}`, padding: "22px 28px" };
-const headshot = { display: "block", borderRadius: "36px", border: `2px solid ${CYAN}` };
-const name = { margin: 0, fontSize: "16px", fontWeight: 700, color: INK };
-const role = { margin: "2px 0 6px", fontSize: "13px", color: MUTED };
-const contact = { margin: 0, fontSize: "13px", lineHeight: "1.7", color: SOFT };
-const link = { color: "#1E4A73", textDecoration: "none" };
+const signature = { borderTop: `1px solid ${RULE}`, padding: "20px 28px 24px" };
+const signName = { margin: 0, fontSize: "15px", fontWeight: 700, color: NAVY };
+const role = { margin: "2px 0 6px", fontSize: "13px", color: SLATE };
+const contact = { margin: 0, fontSize: "13px", lineHeight: "1.8", color: SLATE };
+const link = { color: BLUE, textDecoration: "none" };
 const fine = {
   margin: "16px 0 0",
   padding: "0 12px",
   fontSize: "11px",
   lineHeight: "1.7",
   textAlign: "center" as const,
-  color: MUTED,
+  color: SLATE,
 };

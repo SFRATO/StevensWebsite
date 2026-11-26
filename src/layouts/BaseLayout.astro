@@ -41,6 +41,11 @@ interface Props {
    * cookie banner.
    */
   suppressExitPopup?: boolean;
+  /**
+   * Hide the scroll-in "Free Consultation" bar. For single-purpose landing
+   * pages, where a second call to action competes with the page's own.
+   */
+  hideStickyCTA?: boolean;
 }
 
 const {
@@ -51,6 +56,7 @@ const {
   canonical,
   schema,
   suppressExitPopup = false,
+  hideStickyCTA = false,
 } = Astro.props;
 
 // Generate meta values
@@ -284,7 +290,7 @@ import MetaPixel from '@components/MetaPixel.astro';
     <Footer />
 
     <!-- Sticky CTA Bar -->
-    <StickyCTA ctaHref={stickyCTAHref} ctaText={stickyCTAText} />
+    {!hideStickyCTA && <StickyCTA ctaHref={stickyCTAHref} ctaText={stickyCTAText} />}
 
     <!-- Exit Intent Popup -->
     {!suppressExitPopup && <ExitIntentPopup />}
