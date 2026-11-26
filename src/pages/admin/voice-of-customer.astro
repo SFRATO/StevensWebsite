@@ -84,7 +84,7 @@ const LABEL: Record<string, string> = {
   rent: 'Rents', own: 'Owns', yes: 'Yes', no: 'No',
   'town-matcher': 'Town Matcher',
 };
-const L = (v: string | null) => (v ? LABEL[v] ?? v : '—');
+const L = (v: string | null) => (v ? LABEL[v] ?? v : 'Not given');
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -194,7 +194,7 @@ const SOURCES = [...new Set(entries.map((r) => r.source))].sort();
           </blockquote>
         )}
         {!r.reason_for_moving && !r.hoped_difference && !r.exact_quote && (
-          <p class="no-words">No written answer — structured data only.</p>
+          <p class="no-words">No written answer. Structured data only.</p>
         )}
 
         <dl class="facts">

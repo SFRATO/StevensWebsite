@@ -233,7 +233,7 @@ const handler: Handler = async (event) => {
     a.email = emailCheck.normalized;
 
     if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-      console.error("town-matcher: Supabase not configured — cannot store lead");
+      console.error("town-matcher: Supabase not configured, cannot store lead");
       return json(502, { error: "We weren't able to submit your information. Please try again." });
     }
 

@@ -123,8 +123,8 @@ function buildNotification(p: Payload, leadId: string) {
   // A "needs to sell" answer turns a buyer lead into a probable listing too, so
   // it goes in the subject rather than being discovered three screens down.
   const subject = sells
-    ? `Town Matcher + LISTING LEAD: ${name} — ${label(p.budget)}`
-    : `Town Matcher: ${name} — ${label(p.budget)}`;
+    ? `Town Matcher + LISTING LEAD: ${name}, ${label(p.budget)}`
+    : `Town Matcher: ${name}, ${label(p.budget)}`;
 
   const row = (k: string, v: string) =>
     v ? `<tr><td style="padding:5px 14px 5px 0;color:#5D6B80;white-space:nowrap">${esc(k)}</td><td style="padding:5px 0;color:#17202A">${esc(v)}</td></tr>` : "";
@@ -134,7 +134,7 @@ function buildNotification(p: Payload, leadId: string) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;margin:0 auto;background:#fff;border:1px solid #DDE3EC;border-radius:10px">
     <tr><td style="padding:22px 24px">
       <h1 style="margin:0 0 4px;font-size:18px;color:#17202A">${esc(subject)}</h1>
-      ${sells ? `<p style="margin:0 0 14px;padding:8px 11px;background:#FFF6E5;border:1px solid #F0D9A8;border-radius:6px;font-size:13px;color:#7A5A12"><strong>Owns and would need to sell first</strong> — possible listing opportunity as well as a purchase.</p>` : ""}
+      ${sells ? `<p style="margin:0 0 14px;padding:8px 11px;background:#FFF6E5;border:1px solid #F0D9A8;border-radius:6px;font-size:13px;color:#7A5A12"><strong>Owns and would need to sell first.</strong> Possible listing opportunity as well as a purchase.</p>` : ""}
       <table role="presentation" style="font-size:14px;border-collapse:collapse;width:100%">
         ${row("Name", name)}
         ${row("Email", p.email)}
@@ -172,7 +172,7 @@ function buildNotification(p: Payload, leadId: string) {
 
   const text = [
     subject, "",
-    sells ? "OWNS AND WOULD NEED TO SELL FIRST — possible listing opportunity.\n" : "",
+    sells ? "OWNS AND WOULD NEED TO SELL FIRST. Possible listing opportunity.\n" : "",
     `Name:        ${name}`,
     `Email:       ${p.email}`,
     `Phone:       ${p.phone}`,
@@ -184,11 +184,11 @@ function buildNotification(p: Payload, leadId: string) {
     `Timeline:    ${label(p.timeline)}`,
     `Rent/own:    ${label(p.rent_or_own)}`,
     p.needs_to_sell ? `Must sell:   ${label(p.needs_to_sell)}` : "",
-    `Commute:     ${label(p.commute_matters)}${p.commute_destination ? ` — ${p.commute_destination} (${label(p.commute_frequency)})` : ""}`,
+    `Commute:     ${label(p.commute_matters)}${p.commute_destination ? `, ${p.commute_destination} (${label(p.commute_frequency)})` : ""}`,
     `Priorities:  ${p.priorities.map(label).join(", ")}`,
     "",
-    `Source:      ${s.utm_source || "—"} / ${s.utm_campaign || "—"} / ${s.utm_content || "—"}`,
-    `Landing:     ${s.landing_url || "—"}`,
+    `Source:      ${s.utm_source || "none"} / ${s.utm_campaign || "none"} / ${s.utm_content || "none"}`,
+    `Landing:     ${s.landing_url || "none"}`,
     `Lead ID:     ${leadId}`,
   ].filter(Boolean).join("\n");
 

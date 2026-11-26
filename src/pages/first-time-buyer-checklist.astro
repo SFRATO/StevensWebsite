@@ -1,0 +1,317 @@
+---
+/**
+ * First-Time Home Buyer Checklist — lead capture landing page.
+ *
+ * Posts to /api/buyer-checklist (netlify/functions/buyer-checklist-lead.ts),
+ * which hands off to the send-buyer-checklist edge function to store the lead
+ * and email the PDF.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { PHONE, PHONE_HREF } from '../data/contact';
+
+const INSIDE = [
+  {
+    title: 'Before you tour',
+    text: 'Getting your finances ready, getting pre-approved, and setting your real budget.',
+  },
+  {
+    title: 'What to look for',
+    text: 'Structure, systems, water damage, and New Jersey specifics like oil tanks and radon.',
+  },
+  {
+    title: 'After your offer',
+    text: 'Attorney review, inspections, appraisal, and every step through closing day.',
+  },
+];
+---
+
+<BaseLayout
+  title="Free First-Time Home Buyer Checklist (NJ)"
+  description="Get a free 3-page first-time home buyer checklist for New Jersey, from pre-approval to closing day, sent to your email."
+  suppressExitPopup={true}
+>
+  <section class="bc">
+    <div class="container bc-grid">
+      <div class="bc-intro">
+        <h1>First-Time Home Buyer Checklist</h1>
+        <p class="bc-sub">
+          A free 3-page, step-by-step guide from pre-approval to keys. Check each box as you go.
+        </p>
+      </div>
+
+      <div class="bc-card">
+        <div id="bc-success" hidden tabindex="-1">
+          <h2 id="bc-success-headline">Check your email.</h2>
+          <p>
+            I sent your First-Time Home Buyer Checklist to
+            <strong id="bc-success-email"></strong>.
+          </p>
+          <p>If you don’t see it in a few minutes, check your spam or promotions folder.</p>
+          <p>Questions? Call or text me at <a href={PHONE_HREF}>{PHONE}</a>.</p>
+        </div>
+
+        <form id="bc-form" novalidate>
+          <h2>Where should I send it?</h2>
+
+          <!-- Honeypot. Off-screen, not display:none, because some bots skip hidden fields. -->
+          <div class="hp" aria-hidden="true">
+            <label for="bc-bot">Leave this empty</label>
+            <input type="text" id="bc-bot" name="bot-field" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="email-confirmed" />
+
+          <div class="field">
+            <label for="bc-first">First name</label>
+            <input type="text" id="bc-first" name="first_name" autocomplete="given-name"
+                   maxlength="40" required aria-describedby="bc-err-first_name" />
+            <p class="err" id="bc-err-first_name" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="bc-last">Last name</label>
+            <input type="text" id="bc-last" name="last_name" autocomplete="family-name"
+                   maxlength="40" required aria-describedby="bc-err-last_name" />
+            <p class="err" id="bc-err-last_name" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="bc-email">Email</label>
+            <input type="email" id="bc-email" name="email" autocomplete="email" inputmode="email"
+                   maxlength="254" required aria-describedby="bc-err-email" />
+            <p class="err" id="bc-err-email" role="alert" hidden></p>
+            <button type="button" class="bc-suggest" id="bc-suggest" hidden></button>
+          </div>
+
+          <p class="err" id="bc-err-form" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-large bc-submit">
+            Email Me the Checklist
+          </button>
+          <p class="bc-fine">
+            By submitting, you agree that Steven Frato may email you the checklist and follow up
+            about your home search. See the <a href="/privacy/">privacy policy</a>.
+          </p>
+        </form>
+      </div>
+
+      <ol class="bc-inside">
+        {INSIDE.map((item) => (
+          <li>
+            <h2>{item.title}</h2>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { trackEvent } from '@utils/analytics';
+
+  function boot() {
+    const form = document.getElementById('bc-form') as HTMLFormElement | null;
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = '1';
+
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const submit = form.querySelector<HTMLButtonElement>('.bc-submit')!;
+    const suggest = document.getElementById('bc-suggest') as HTMLButtonElement;
+    const idleLabel = submit.textContent ?? '';
+
+    // Read once on load: later navigation can drop the query string.
+    const query = new URLSearchParams(window.location.search);
+    const attribution: Record<string, string> = { landing_url: window.location.href.slice(0, 500) };
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid']) {
+      attribution[k] = query.get(k) ?? '';
+    }
+
+    const setError = (key: string, message: string) => {
+      const el = document.getElementById(`bc-err-${key}`);
+      if (!el) return;
+      el.textContent = message;
+      el.hidden = !message;
+      if (key !== 'form') field(key).setAttribute('aria-invalid', message ? 'true' : 'false');
+    };
+
+    // "Send it anyway" applies only to the address that was questioned.
+    field('email').addEventListener('input', () => {
+      field('email-confirmed').value = '';
+      suggest.hidden = true;
+    });
+
+    suggest.addEventListener('click', () => {
+      field('email').value = suggest.dataset.email ?? '';
+      field('email-confirmed').value = '';
+      suggest.hidden = true;
+      setError('email', '');
+      field('email').focus();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      for (const key of ['first_name', 'last_name', 'email', 'form']) setError(key, '');
+      suggest.hidden = true;
+
+      const checks: [string, boolean, string][] = [
+        ['first_name', field('first_name').value.trim() !== '', 'Please enter your first name.'],
+        ['last_name', field('last_name').value.trim() !== '', 'Please enter your last name.'],
+        [
+          'email',
+          /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(field('email').value.trim()),
+          'Please enter a valid email address.',
+        ],
+      ];
+      const failed = checks.filter(([, ok]) => !ok);
+      if (failed.length) {
+        failed.forEach(([key, , message]) => setError(key, message));
+        field(failed[0][0]).focus();
+        return;
+      }
+
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+
+      try {
+        const body = new URLSearchParams(attribution);
+        new FormData(form).forEach((v, k) => body.set(k, String(v)));
+        const res = await fetch('/api/buyer-checklist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+
+        if (!res.ok) {
+          const p = (await res.json().catch(() => ({}))) as {
+            error?: string; field?: string; suggestion?: string; canOverride?: boolean;
+          };
+          const message = p.error || "We weren't able to send your checklist. Please try again.";
+          setError(p.field ?? 'form', message);
+          if (p.field === 'email') {
+            // A second submit of the same address overrides a soft rejection.
+            if (p.canOverride) field('email-confirmed').value = '1';
+            if (p.suggestion) {
+              suggest.dataset.email = p.suggestion;
+              suggest.textContent = `Use ${p.suggestion}`;
+              suggest.hidden = false;
+            }
+          }
+          if (p.field) field(p.field).focus();
+          submit.disabled = false;
+          submit.textContent = idleLabel;
+          return;
+        }
+
+        trackEvent('Lead', 'Buyer Checklist Submit');
+
+        document.getElementById('bc-success-email')!.textContent = field('email').value.trim();
+        form.hidden = true;
+        const success = document.getElementById('bc-success')!;
+        success.hidden = false;
+        success.focus();
+      } catch (err) {
+        console.error('buyer-checklist submit failed:', err);
+        setError('form', "We weren't able to send your checklist. Please try again.");
+        submit.disabled = false;
+        submit.textContent = idleLabel;
+      }
+    });
+  }
+
+  // astro:page-load, not DOMContentLoaded, which does not re-fire under ViewTransitions.
+  document.addEventListener('astro:page-load', boot);
+</script>
+
+<style>
+  .bc { padding: var(--space-10) 0 var(--space-16); }
+  .bc-grid { display: grid; gap: var(--space-8); align-items: start; }
+  .bc-grid > * { min-width: 0; }
+  @media (min-width: 880px) {
+    .bc-grid {
+      grid-template-columns: 1.1fr 1fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'intro card' 'inside card';
+      column-gap: var(--space-12);
+      row-gap: 0;
+    }
+    .bc-intro { grid-area: intro; }
+    .bc-card { grid-area: card; }
+    .bc-inside { grid-area: inside; }
+  }
+
+  .bc-intro h1 {
+    font-family: var(--font-heading);
+    font-size: var(--text-4xl);
+    line-height: var(--leading-tight);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-4);
+  }
+  .bc-sub {
+    font-size: var(--text-lg);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+    margin: 0 0 var(--space-6);
+  }
+  .bc-inside { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-4); }
+  .bc-inside li::marker { color: var(--accent); font-family: var(--font-ui); }
+  .bc-inside h2 {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-1);
+  }
+  .bc-inside p { color: var(--text-secondary); margin: 0; }
+
+  .bc-card {
+    background: var(--surface-raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-6);
+  }
+  @media (min-width: 640px) { .bc-card { padding: var(--space-8); } }
+  .bc-card h2 {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-5);
+  }
+  .bc-card p { color: var(--text-secondary); line-height: var(--leading-body); }
+  #bc-success strong { overflow-wrap: anywhere; }
+
+  .field { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .field label { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--text-secondary); }
+  .field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    padding: var(--space-4);
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    color: var(--text-primary);
+    background: var(--surface-page);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-md);
+  }
+  .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+  /* .bc-card prefix so this beats the general .bc-card p colour above. */
+  .bc-card .err { color: var(--accent-red); font-family: var(--font-ui); font-size: var(--text-sm); margin: 0; }
+  .bc-suggest {
+    justify-self: start;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--accent);
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .bc-suggest[hidden] { display: none; }
+
+  .bc-submit { width: 100%; padding-left: var(--space-3); padding-right: var(--space-3); margin-top: var(--space-2); cursor: pointer; }
+  .bc-submit:disabled { opacity: 0.75; cursor: not-allowed; }
+  .bc-card .bc-fine { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--text-muted); margin: var(--space-4) 0 0; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>

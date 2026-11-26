@@ -36,6 +36,13 @@
   to = "/.netlify/functions/town-matcher-lead"
   status = 200
 
+# First-Time Home Buyer Checklist (/first-time-buyer-checklist). The PDF is
+# emailed by the send-buyer-checklist edge function.
+[[redirects]]
+  from = "/api/buyer-checklist"
+  to = "/.netlify/functions/buyer-checklist-lead"
+  status = 200
+
 [[redirects]]
   from = "/api/track"
   to = "/.netlify/functions/track-activity"
@@ -52,6 +59,14 @@
 [functions]
   node_bundler = "esbuild"
   directory = "netlify/functions"
+
+# The checklist is the lead magnet: keep search engines from listing the raw PDF
+# and letting visitors skip the form. The file must stay at this path, because
+# send-buyer-checklist downloads it from here to attach it.
+[[headers]]
+  for = "/downloads/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
 
 # Headers for security
 [[headers]]

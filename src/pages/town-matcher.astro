@@ -73,7 +73,7 @@ const PRIORITIES = [
   { value: 'best-value', label: 'Best value', hint: 'The most home for the money' },
 ];
 const TIMELINES = [
-  { value: '0-3-months', label: 'Right away — 0–3 months' },
+  { value: '0-3-months', label: 'Right away, 0–3 months' },
   { value: '3-6-months', label: '3–6 months' },
   { value: '6-12-months', label: '6–12 months' },
   { value: 'over-a-year', label: 'More than a year' },
@@ -92,14 +92,14 @@ const SUBHEADS: Record<string, string> = {
   lifestyle: 'Tell me how you want to live, and I’ll find the South Jersey towns that match.',
 };
 const DEFAULT_SUBHEAD =
-  'Answer a few quick questions about your budget, the space you need, your commute, and what matters most to you. I’ll personally review it and send you about three South Jersey towns that fit — plus real homes on the market in your range.';
+  'Answer a few quick questions about your budget, the space you need, your commute, and what matters most to you. I’ll personally review it and send you about three South Jersey towns that fit, plus real homes on the market in your range.';
 const variant = Astro.url.searchParams.get('v') ?? '';
 const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
 ---
 
 <BaseLayout
   title="Where Should You Live in South Jersey?"
-  description="Answer a few quick questions about your budget, space, commute and lifestyle, and I'll send you about three South Jersey towns that fit — plus real homes on the market in your range."
+  description="Answer a few quick questions about your budget, space, commute and lifestyle, and I'll send you about three South Jersey towns that fit, plus real homes on the market in your range."
   suppressExitPopup={true}
 >
   <section class="tm-hero">
@@ -110,7 +110,7 @@ const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
         {[
           'About three towns picked for what you actually need',
           'Real homes currently on the market in your budget',
-          'Reviewed and sent personally — no automated report',
+          'Reviewed and sent personally, no automated report',
         ].map((line) => (
           <li>
             <svg class="tick" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
@@ -140,7 +140,7 @@ const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
           I’ll also pull a few current homes in those areas so you can see what your
           budget looks like in the real market.
         </p>
-        <p>Keep an eye on your phone and email — I’ll be reaching out with your matches.</p>
+        <p>Keep an eye on your phone and email. I’ll be reaching out with your matches.</p>
         <p class="outcome-contact">
           Want to get a head start? Call or text me directly at
           <a href={PHONE_HREF}>{PHONE}</a>.
@@ -249,7 +249,7 @@ const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
 
           <fieldset class="q" data-q="6">
             <legend>What matters most to you in a town?</legend>
-            <p class="q-help">Pick as many as apply — this is what I use to narrow the list.</p>
+            <p class="q-help">Pick as many as apply. This is what I use to narrow the list.</p>
             <div class="options options-multi">
               {PRIORITIES.map((o) => (
                 <label class="option option-rich">
@@ -302,13 +302,13 @@ const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
             <legend>Tell me a bit more <span class="legend-optional">(optional)</span></legend>
             <div class="field">
               <label for="q-reason">What’s making you consider moving to South Jersey?</label>
-              <p class="field-help">There’s no wrong answer — I want to understand what’s making you consider the move.</p>
+              <p class="field-help">There’s no wrong answer. I want to understand what’s making you consider the move.</p>
               <textarea id="q-reason" name="reason_for_moving" class="text-input textarea"
                         rows="4" maxlength="2000"></textarea>
             </div>
             <div class="field">
               <label for="q-hoped">What’s the biggest thing you’re hoping will be different after you move?</label>
-              <p class="field-help">More space, an easier lifestyle, a yard, being closer to family — whatever matters most to you.</p>
+              <p class="field-help">More space, an easier lifestyle, a yard, being closer to family. Whatever matters most to you.</p>
               <textarea id="q-hoped" name="hoped_difference" class="text-input textarea"
                         rows="4" maxlength="2000"></textarea>
             </div>
@@ -536,7 +536,7 @@ const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
         }
         case 6: {
           if (!checkedAll('priorities').length) {
-            showErr('priorities', 'Please choose at least one — or “Not sure yet”.'); return false;
+            showErr('priorities', 'Please choose at least one, or “Not sure yet”.'); return false;
           }
           clearErr('priorities'); return true;
         }
@@ -555,7 +555,7 @@ const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
           if (!val('last_name')) { showErr('last_name', 'Please enter your last name.'); ok = false; }
           else clearErr('last_name');
           if (!looksLikeEmail(val('email'))) {
-            showErr('email', 'That email doesn’t look quite right — mind checking it?'); ok = false;
+            showErr('email', 'That email doesn’t look quite right. Mind checking it?'); ok = false;
           } else clearErr('email');
           if (!normalizeUsPhone(val('phone'))) {
             showErr('phone', 'Please enter a valid U.S. phone number, like (609) 496-3330.');
