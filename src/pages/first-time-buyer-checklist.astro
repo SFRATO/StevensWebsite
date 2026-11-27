@@ -232,10 +232,12 @@ const FONTS_URL =
         <h2 class="bc-heading">See what you’ll get</h2>
         <div class="bc-bar" aria-hidden="true"></div>
 
+        {/* Blurred in the image file itself: a sharp page here is the checklist
+            given away without the form. Never swap in a readable render. */}
         <ul class="bc-pages">
           {[1, 2, 3].map((n) => (
             <li>
-              <img src={`/images/checklist/page-${n}.webp`} alt={`Preview of checklist page ${n}`}
+              <img src={`/images/checklist/page-${n}-preview.webp`} alt={`Blurred preview of checklist page ${n}`}
                    width="480" height="621" loading="lazy" />
             </li>
           ))}
@@ -762,4 +764,9 @@ const FONTS_URL =
   }
 
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  @media (max-width: 479px) {
+    .bc .bc-agent :global(.lockup-brokerage) { font-size: var(--text-lg); }
+    .bc-agent { gap: var(--space-5); }
+  }
 </style>

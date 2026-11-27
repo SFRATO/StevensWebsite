@@ -32,3 +32,6 @@ data/raw/
 
 # Netlify
 .netlify/
+
+# Gated downloads. Local master copies only: the repository is public.
+private/

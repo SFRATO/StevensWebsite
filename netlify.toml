@@ -43,6 +43,12 @@
   to = "/.netlify/functions/buyer-checklist-lead"
   status = 200
 
+# The checklist PDF used to be public here. Send old links to the signup form.
+[[redirects]]
+  from = "/downloads/first-time-home-buyer-checklist.pdf"
+  to = "/first-time-buyer-checklist/"
+  status = 302
+
 [[redirects]]
   from = "/api/track"
   to = "/.netlify/functions/track-activity"
@@ -59,14 +65,6 @@
 [functions]
   node_bundler = "esbuild"
   directory = "netlify/functions"
-
-# The checklist is the lead magnet: keep search engines from listing the raw PDF
-# and letting visitors skip the form. The file must stay at this path, because
-# send-buyer-checklist downloads it from here to attach it.
-[[headers]]
-  for = "/downloads/*"
-  [headers.values]
-    X-Robots-Tag = "noindex"
 
 # Headers for security
 [[headers]]

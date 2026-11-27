@@ -32,8 +32,14 @@ const SES_SENDER_EMAIL = Deno.env.get("SES_SENDER_EMAIL") || "reports@stevenfrat
 const SES_CONFIGURATION_SET = Deno.env.get("SES_CONFIGURATION_SET") || "steven-frato-emails";
 const SITE_URL = (Deno.env.get("SITE_URL") || "https://www.stevenfrato.com").replace(/\/$/, "");
 
-/** Served from public/downloads/. Replace that file to update the checklist. */
-const PDF_URL = `${SITE_URL}/downloads/first-time-home-buyer-checklist.pdf`;
+/**
+ * The PDF lives in a PRIVATE Storage bucket that only the service role can read.
+ * Never put it in public/ or commit it: the site and the repository are both
+ * readable by anyone, which lets people skip the form. To update the checklist,
+ * replace this object in the bucket.
+ */
+const PDF_BUCKET = "lead-magnets";
+const PDF_PATH = "first-time-home-buyer-checklist.pdf";
 const PDF_FILENAME = "First-Time Home Buyer Checklist.pdf";
 
 /** One checklist per address per window, so the form cannot mail-bomb anyone. */
@@ -129,12 +135,12 @@ function buildRawMessage(
 }
 
 async function fetchPdf(): Promise<Uint8Array> {
-  const res = await fetch(PDF_URL);
-  if (!res.ok) throw new Error(`PDF fetch returned ${res.status} for ${PDF_URL}`);
-  const bytes = new Uint8Array(await res.arrayBuffer());
-  // A 200 HTML page must never go out dressed up as the checklist.
+  const { data, error } = await supabase.storage.from(PDF_BUCKET).download(PDF_PATH);
+  if (error) throw new Error(`PDF download failed for ${PDF_BUCKET}/${PDF_PATH}: ${error.message}`);
+  const bytes = new Uint8Array(await data.arrayBuffer());
+  // Nothing but a real PDF may go out dressed up as the checklist.
   if (new TextDecoder().decode(bytes.subarray(0, 5)) !== "%PDF-") {
-    throw new Error(`${PDF_URL} did not return a PDF`);
+    throw new Error(`${PDF_BUCKET}/${PDF_PATH} is not a PDF`);
   }
   return bytes;
 }
