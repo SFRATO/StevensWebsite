@@ -13,7 +13,8 @@
  *        styled larger than the name too, so this still holds when a mail app
  *        blocks images. Do not enlarge the name past either.
  *   (b)3 the logo links to the broker's website.
- *   (c)  "Licensed Real Estate Broker" appears under the logo.
+ *   (c)  "Licensed Real Estate Broker" follows the brokerage name in the fine
+ *        print. It was removed from under the logo on request, so keep that one.
  *   (d)  the phone number is labelled.
  *   (e)  "Salesperson", never "Agent".
  *
@@ -112,7 +113,6 @@ function ChecklistEmail({ fullName, siteUrl }: { fullName: string; siteUrl: stri
                 style={logo}
               />
             </Link>
-            <Text style={descriptor}>{BROKERAGE_DESCRIPTOR}</Text>
           </Section>
 
           {/* Steven's name and headshot, below and smaller than the brokerage */}
@@ -240,7 +240,7 @@ export async function buildChecklistEmail(fullName: string, siteUrl: string) {
 }
 
 const card = { width: "100%", maxWidth: "600px", backgroundColor: "#FFFFFF" };
-const header = { backgroundColor: LOGO_BG, padding: "22px 20px 18px", textAlign: "center" as const };
+const header = { backgroundColor: LOGO_BG, padding: "22px 20px", textAlign: "center" as const };
 /* font* and color here style the alt text when images are blocked. */
 const logo = {
   display: "block",
@@ -249,13 +249,6 @@ const logo = {
   color: "#FFFFFF",
   fontSize: "24px",
   fontWeight: 700,
-};
-const descriptor = {
-  margin: "10px 0 0",
-  fontSize: "12px",
-  letterSpacing: "2px",
-  textTransform: "uppercase" as const,
-  color: "#FFFFFF",
 };
 const agentBand = { backgroundColor: NAVY, padding: "22px 28px 18px" };
 const agentName = {

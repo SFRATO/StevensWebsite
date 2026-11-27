@@ -193,4 +193,13 @@ const categories = [
       grid-template-columns: repeat(2, 1fr);
     }
   }
+
+  /* All-caps headings are wide; let them wrap on very small phones. */
+  .category, .towns-list > :global(*) { min-width: 0; }
+  .category-header > div { min-width: 0; }
+
+  @media (max-width: 359px) {
+    .category { padding: var(--space-3); }
+    .category-header h3 { font-size: var(--text-base); }
+  }
 </style>

@@ -74,8 +74,9 @@ const {
      See the compliance note in the component docblock. */
   .lockup-brokerage {
     font-family: var(--font-heading);
-    font-weight: var(--font-bold);
+    font-weight: 800;
     letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
     color: var(--text-primary);
     text-decoration: none;
   }
@@ -125,7 +126,7 @@ const {
   /* --- on navy ------------------------------------------------------------ */
 
   .lockup-inverse .lockup-brokerage { color: var(--text-on-inverse); }
-  .lockup-inverse a.lockup-brokerage:hover { color: #fff; }
+  .lockup-inverse a.lockup-brokerage:hover { color: var(--brand-sky); }
   .lockup-inverse .lockup-agent { color: var(--text-secondary-inverse); }
   .lockup-inverse .lockup-license,
   .lockup-inverse .lockup-descriptor { color: var(--text-muted-inverse); }

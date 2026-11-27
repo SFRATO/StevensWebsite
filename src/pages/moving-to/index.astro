@@ -21,7 +21,7 @@ const schema = generateBreadcrumbSchema([
   description="Free moving guides for Burlington, Mercer, and Middlesex County NJ towns. Learn about home prices, commutes, schools, and lifestyle before you move."
   schema={schema}
 >
-  <section class="hero">
+  <section class="hero on-navy">
     <div class="container">
       <h1>Moving to New Jersey? We've Got Your Guide.</h1>
       <p class="hero-sub">Local real estate insights for Burlington, Mercer, and Middlesex County — including housing market data, commute details, school info, and lifestyle highlights.</p>
@@ -50,7 +50,6 @@ const schema = generateBreadcrumbSchema([
 
 <style>
   .hero {
-    background: linear-gradient(135deg, var(--ink-850) 0%, var(--ink-800) 100%);
     padding: var(--space-12) 0 var(--space-10);
     color: var(--text-primary);
   }
@@ -92,7 +91,7 @@ const schema = generateBreadcrumbSchema([
     flex-direction: column;
     background: var(--surface-1);
     border: 1px solid var(--rule);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-lg);
     padding: var(--space-5);
     text-decoration: none;
     transition: all 0.2s;
@@ -101,7 +100,7 @@ const schema = generateBreadcrumbSchema([
 
   .guide-card:hover {
     border-color: var(--accent);
-    box-shadow: 0 4px 16px rgba(61, 139, 255, 0.12);
+    box-shadow: none;
     transform: translateY(-2px);
   }
 

@@ -36,7 +36,7 @@ const description = "What's your home worth? Search your town to discover local 
 
 <BaseLayout title={title} description={description} schema={breadcrumbSchema}>
   <!-- Hero Section -->
-  <section class="areas-hero">
+  <section class="areas-hero on-navy bar-center">
     <div class="container">
       <h1>What's Your Home Worth?</h1>
       <p class="hero-subtitle">Find your town and discover what's happening in your local market</p>
@@ -180,7 +180,6 @@ const description = "What's your home worth? Search your town to discover local 
 <style>
   /* Hero Section */
   .areas-hero {
-    background: linear-gradient(135deg, var(--ink-850) 0%, var(--ink-850) 70%, var(--accent-wash-strong) 100%);
     color: var(--text-primary);
     padding: var(--space-12) 0 var(--space-10);
     text-align: center;
@@ -351,7 +350,7 @@ const description = "What's your home worth? Search your town to discover local 
 
   .cta-box {
     padding: var(--space-8);
-    background: linear-gradient(135deg, var(--ink-850) 0%, var(--ink-800) 100%);
+    background: var(--surface-sunken);
     border-radius: var(--radius-lg);
     text-align: center;
     color: var(--text-primary);
@@ -415,7 +414,7 @@ const description = "What's your home worth? Search your town to discover local 
     padding: var(--space-3) var(--space-5);
     background: var(--surface-1);
     border: 2px solid var(--rule-strong);
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     color: var(--text-primary);
     font-weight: 600;
     font-size: var(--text-sm);

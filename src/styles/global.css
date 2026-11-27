@@ -1,6 +1,5 @@
 /* Global Styles — Steven Frato Real Estate
-   Dark academia / watchmaker's workshop at night. See variables.css for the
-   accent-discipline rule that governs where electric blue may appear. */
+   See variables.css for the brand colour pairing rules. */
 
 /* Import Design Tokens */
 @import './variables.css';
@@ -28,9 +27,6 @@ html {
   background-color: var(--bg-primary);
 }
 
-/* Rokkitt at 400 on white. It was 500 under the dark theme because type
-   reversed out of near-black thins optically and the slab serifs start to break
-   up — printing dark-on-light has the opposite problem, so 500 now reads heavy. */
 body {
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -42,38 +38,6 @@ body {
   position: relative;
 }
 
-/* --- Workshop atmosphere -------------------------------------------------
-   A cool pool of light near the top of the page falling off to near-black at
-   the edges, plus a fine grain so the flat blacks read as a surface rather
-   than as empty space. Both are inert: fixed, non-interactive, no animation. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  /* The haze, kept from the dark theme and re-tuned. A blue tint needs roughly
-     double the alpha on white that it needed on near-black to register at all,
-     hence 0.10 rather than 0.055. The second layer used to be a
-     rgba(255,255,255,0.022) vignette lifting the centre off the black; on white
-     that is invisible, so it is now a soft navy floor giving the haze something
-     to sit against. */
-  background:
-    radial-gradient(120% 80% at 50% -10%, rgba(61, 139, 255, 0.10) 0%, transparent 60%),
-    radial-gradient(100% 60% at 50% 110%, rgba(15, 39, 66, 0.05) 0%, transparent 70%);
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.014;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Content sits above the atmosphere layers. */
 header,
 main,
 footer {
@@ -100,8 +64,19 @@ h6 {
   margin-bottom: var(--space-4);
 }
 
-/* Ubuntu Bold sprawls as it scales — the larger the heading, the more it is
-   pulled back. Below ~24px the default fit is already correct. */
+/* Brand headlines: Montserrat, heavy, all caps. */
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h1 {
+  font-weight: 900;
+}
+
 h1 {
   font-size: var(--text-4xl);
   letter-spacing: var(--tracking-tighter);
@@ -114,7 +89,7 @@ h2 {
 
 h3 {
   font-size: var(--text-2xl);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.02em;
 }
 
 h4 {
@@ -175,7 +150,7 @@ img {
   display: block;
 }
 
-/* Buttons — operated, not read: Ubuntu. */
+/* Buttons */
 button {
   font-family: var(--font-ui);
   cursor: pointer;
@@ -185,14 +160,12 @@ button {
   color: inherit;
 }
 
-/* Forms — dark wells with a hairline edge; the accent only appears on focus. */
+/* Forms */
 input,
 textarea,
 select {
   font-family: var(--font-ui);
   font-size: var(--text-base);
-  /* Inputs sit inside body prose, so the weight must be reset explicitly or
-     they inherit Rokkitt's 500 and render Ubuntu Medium. */
   font-weight: var(--font-normal);
   color: var(--text-primary);
   background-color: var(--surface-3);
@@ -308,13 +281,7 @@ section {
   color: var(--text-muted);
 }
 
-/* --- UI chrome -----------------------------------------------------------
-   Most chrome is <a> or <span>, not <button>, so it inherits body Rokkitt
-   unless told otherwise — and a slab serif on a nav link or a badge reads as
-   a mistake. This is one rule rather than ~90 scattered declarations because
-   the boundary is a rule of the design system, not a per-component choice:
-   anything you operate or scan takes --font-ui; prose keeps --font-body.
-   58 label spans, 17 badges and 16 nav links resolve here. */
+/* --- UI chrome --- */
 nav a,
 footer a,
 label,
@@ -330,7 +297,7 @@ summary,
   font-family: var(--font-ui);
 }
 
-/* Display figures — market data reads as data, not as prose: Ubuntu Bold with
+/* Display figures: market data reads as data, not as prose, with
    tabular numerals so digits line up in stacked rows and comparison columns. */
 .figure {
   font-family: var(--font-heading);
@@ -346,9 +313,7 @@ summary,
   background: var(--rule);
 }
 
-/* Button Styles.
-   .btn is applied to <a> as often as to <button>, and an anchor inherits body
-   Rokkitt — so the UI font has to be stated here, not left to the element. */
+/* Button Styles */
 .btn {
   display: inline-block;
   padding: var(--space-3) var(--space-6);
@@ -363,8 +328,6 @@ summary,
   border: 1px solid transparent;
 }
 
-/* The lit sign: accent fill with near-black text (~8:1) rather than the
-   marginal white-on-blue ratio. */
 .btn-primary {
   background-color: var(--accent);
   color: var(--accent-ink);
@@ -375,13 +338,10 @@ summary,
   background-color: var(--accent-bright);
   color: var(--accent-ink);
   text-decoration: none;
-  transform: translateY(-2px);
-  box-shadow: var(--glow);
 }
 
 .btn-primary:active {
   background-color: var(--accent-deep);
-  transform: translateY(0);
 }
 
 .btn-secondary {
@@ -402,7 +362,7 @@ summary,
   font-size: var(--text-lg);
 }
 
-/* Card Styles — panel on the bench, hairline edge, lamp catches it on hover. */
+/* Card Styles */
 .card {
   background: var(--surface-1);
   border: 1px solid var(--rule);
@@ -415,8 +375,6 @@ summary,
 .card:hover {
   background: var(--surface-2);
   border-color: var(--accent-line);
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-4px);
 }
 
 /* Grid Utilities */
@@ -544,4 +502,148 @@ html.listing-gated #listing-gated {
   html.listing-gated #listing-gated {
     transition: none;
   }
+}
+
+/* ============================================================================
+   Brand treatments
+   ========================================================================== */
+
+/* Primary actions look the same everywhere, including page-specific button
+   classes. :root:root outranks Astro's scoped single-class rules. */
+:root:root :is(.btn, .btn-primary, .btn-outline, .cta, .btn-next, button[type='submit']) {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+/* A navy field. Re-pointing the tokens lets any component placed inside it
+   pick up the approved on-navy colours without a dark variant of its own. */
+:root .on-navy {
+  --text-primary: #FFFFFF;
+  --text-secondary: var(--text-secondary-inverse);
+  --text-muted: var(--brand-sky);
+  --rule: rgba(255, 255, 255, 0.18);
+  --rule-strong: rgba(255, 255, 255, 0.45);
+  --navy-700: var(--brand-sky);
+  --accent-bright: var(--brand-sky);
+  --accent-green: var(--brand-sky);
+  --accent-red: #FFFFFF;
+  --cta-primary: var(--brand-sky);
+  --info-blue: var(--brand-sky);
+  --accent-wash: rgba(255, 255, 255, 0.08);
+  --accent-wash-strong: rgba(255, 255, 255, 0.14);
+  background: var(--brand-navy);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+:root .on-navy :is(h1, h2, h3, h4) {
+  color: #FFFFFF;
+}
+
+/* Anything with its own white background inside a navy field goes back to the
+   light-surface colours. */
+:root .on-navy :is(.on-light, .search-wrapper, .hero-panel) {
+  --text-primary: #0B1F3A;
+  --text-secondary: #465063;
+  --text-muted: #5B6676;
+  --rule: #DDE2EA;
+  --rule-strong: #B9C2D0;
+  --navy-700: var(--brand-blue);
+  --accent-bright: #194DB0;
+  --accent-green: var(--brand-blue);
+  --accent-red: #C62828;
+  --cta-primary: var(--brand-blue);
+  --info-blue: var(--brand-blue);
+  --accent-wash: rgba(31, 95, 214, 0.07);
+  color: var(--text-primary);
+}
+
+:root .on-navy :is(.on-light, .hero-panel) :is(h1, h2, h3, h4) {
+  color: var(--text-primary);
+}
+
+:root .on-navy .btn-primary:hover {
+  background-color: #194DB0;
+  border-color: #194DB0;
+  color: #FFFFFF;
+}
+
+:root .on-navy :is(a, button, input, [tabindex]):focus-visible {
+  outline-color: var(--brand-sky);
+}
+
+/* The brand's one recurring device: a short violet bar under the headline.
+   A shape, so violet on navy is permitted here. */
+.on-navy h1::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 5px;
+  margin-top: var(--space-5);
+  background: var(--brand-violet);
+}
+
+.on-navy.bar-center h1::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Desktop-centred, mobile-stacked heroes that left-align at wider widths. */
+@media (min-width: 768px) {
+  .on-navy.bar-left-md h1::after {
+    margin-left: 0;
+  }
+}
+
+/* Headshot frame: white mat, offset outline, square corners. Wrap the image;
+   the outline is Sky on navy and Signal Blue on light surfaces. */
+.brand-frame {
+  position: relative;
+}
+
+.brand-frame > img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 54% 28%;
+  border: 5px solid #FFFFFF;
+  border-radius: 0;
+}
+
+.brand-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate(9px, 9px);
+  border: 2px solid var(--brand-blue);
+  pointer-events: none;
+}
+
+.on-navy .brand-frame::after {
+  border-color: var(--brand-sky);
+}
+
+:root .on-navy .btn-secondary {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid var(--rule-strong);
+}
+
+:root .on-navy .btn-secondary:hover {
+  background: var(--accent-wash-strong);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+/* Some pages pass no headline; do not leave the bar floating on its own. */
+.on-navy h1:empty {
+  display: none;
 }

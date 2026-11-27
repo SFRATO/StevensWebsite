@@ -64,7 +64,7 @@ const { quote, author, location, rating = 5, context } = Astro.props;
   .testimonial-card {
     background: var(--surface-1);
     border: 1px solid var(--rule);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-lg);
     padding: var(--space-5);
     display: flex;
     flex-direction: column;
@@ -114,7 +114,7 @@ const { quote, author, location, rating = 5, context } = Astro.props;
   .context-tag {
     margin-left: auto;
     padding: 0.15rem 0.5rem;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background: var(--accent-wash);
     color: var(--text-primary);
     font-size: 0.7rem;

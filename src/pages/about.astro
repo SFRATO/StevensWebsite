@@ -25,10 +25,10 @@ const email = 'sf@stevenfrato.com';
   schema={generateBreadcrumbSchema([{ name: 'Home', url: 'https://stevenfrato.com/' }, { name: 'About', url: 'https://stevenfrato.com/about/' }])}
 >
   <!-- Hero Section -->
-  <section class="about-hero">
+  <section class="about-hero on-navy bar-center bar-left-md">
     <div class="container">
       <div class="hero-content">
-        <div class="hero-image">
+        <div class="hero-image brand-frame">
           <img
             src="/images/headshot-2026-square.jpg"
             alt="Steven Frato, New Jersey licensed real estate salesperson"
@@ -246,7 +246,6 @@ const email = 'sf@stevenfrato.com';
   /* Hero Section */
   .about-hero {
     padding: var(--space-16) 0;
-    background: linear-gradient(135deg, var(--surface-1) 0%, var(--surface-sunken) 100%);
   }
 
   .hero-content {
@@ -265,23 +264,14 @@ const email = 'sf@stevenfrato.com';
     }
   }
 
-  .hero-image img {
+  .hero-image {
+    flex: none;
     width: 200px;
-    height: 200px;
-    /* Square source (headshot-2026-square.jpg) cropped around the face, so the
-       circle needs no object-position nudging — the 3:2 original would have
-       lost a third of the frame per side here. */
-    object-position: center 22%;
-    border-radius: var(--radius-full);
-    object-fit: cover;
-    border: 4px solid var(--rule-strong);
-    box-shadow: var(--shadow-lg);
   }
 
   @media (min-width: 768px) {
-    .hero-image img {
-      width: 280px;
-      height: 280px;
+    .hero-image {
+      width: 260px;
     }
   }
 

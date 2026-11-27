@@ -464,25 +464,10 @@ const showLegacyDetails = factGroups.length === 0 && detailRows.length > 0;
     justify-content: space-between;
     gap: var(--space-4);
     padding: var(--space-8) var(--space-6) var(--space-5);
-    /* The MID STOP is what makes the hero text readable, not the bottom stop.
-       The bottom edge is deliberately unchanged at 0.88 — the darkest point of
-       the scrim looks exactly as designed. The original two-stop gradient fell
-       away so fast that both lines sat at roughly half alpha:
-         h1 (#fff)        3.35:1 mobile   <- fails; it clamps to 20.35px/500,
-                                             which is NOT WCAG "large text", so
-                                             it needs 4.5:1, not 3:1
-         .hero-locality   3.81:1 mobile   <- fails
-       Raising the bottom stop does not fix it: 0.94 gave 4.29:1 and 0.97 only
-       4.50:1, while visibly blackening the base. Slowing the falloff instead
-       gives 7.13:1 / 8.72:1 on mobile and 7.78:1 / 8.69:1 on desktop.
-       These numbers were measured off rendered pixels, not calculated — the
-       hero photo is arbitrary, so re-measure before changing them. */
-    background: linear-gradient(
-      to top,
-      rgba(4, 5, 7, 0.88) 0%,
-      rgba(4, 5, 7, 0.75) 60%,
-      rgba(4, 5, 7, 0) 100%
-    );
+    /* Solid navy bar behind the address (brand guide §6). It replaced a tuned
+       gradient; a flat translucent overlay measured under 4.5:1 on the
+       locality line, and the photo behind it is arbitrary. */
+    background: var(--brand-navy);
   }
 
   .hero-id {

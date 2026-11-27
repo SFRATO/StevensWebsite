@@ -305,7 +305,7 @@ export default function TownSearchIsland({ towns }: Props) {
           padding: 16px 48px;
           font-size: 16px;
           border: 2px solid var(--rule-strong);
-          border-radius: 9999px;
+          border-radius: var(--radius-full);
           background: var(--ink-800);
           transition: all 0.25s ease;
         }
@@ -313,7 +313,7 @@ export default function TownSearchIsland({ towns }: Props) {
         .search-input:focus {
           outline: none;
           border-color: var(--accent);
-          box-shadow: 0 0 0 4px rgba(61, 139, 255, 0.12);
+          box-shadow: 0 0 0 4px var(--accent-wash-strong);
         }
 
         .search-input::placeholder {
@@ -348,8 +348,8 @@ export default function TownSearchIsland({ towns }: Props) {
           right: 0;
           background: var(--ink-800);
           border: 1px solid var(--rule-strong);
-          border-radius: 12px;
-          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+          border-radius: var(--radius-lg);
+          box-shadow: none;
           max-height: 400px;
           overflow-y: auto;
           z-index: 100;
@@ -391,7 +391,7 @@ export default function TownSearchIsland({ towns }: Props) {
           align-items: center;
           padding: 12px;
           cursor: pointer;
-          border-radius: 8px;
+          border-radius: var(--radius-md);
           transition: background 0.15s ease;
         }
 
@@ -401,7 +401,7 @@ export default function TownSearchIsland({ towns }: Props) {
         }
 
         .town-item.selected {
-          background: rgba(61, 139, 255, 0.12);
+          background: var(--accent-wash-strong);
         }
 
         .town-info {
@@ -441,21 +441,21 @@ export default function TownSearchIsland({ towns }: Props) {
           font-size: 10px;
           font-weight: 600;
           padding: 2px 8px;
-          border-radius: 9999px;
+          border-radius: var(--radius-full);
         }
 
         .badge-seller {
-          background: rgba(76, 175, 80, 0.15);
+          background: var(--surface-sunken);
           color: var(--accent-green);
         }
 
         .badge-buyer {
-          background: rgba(229, 57, 53, 0.15);
-          color: var(--accent-red);
+          background: var(--surface-sunken);
+          color: var(--text-primary);
         }
 
         .badge-balanced {
-          background: rgba(61, 139, 255, 0.18);
+          background: var(--accent-wash-strong);
           color: var(--accent-bright);
         }
 
@@ -467,8 +467,8 @@ export default function TownSearchIsland({ towns }: Props) {
           right: 0;
           background: var(--ink-800);
           border: 1px solid var(--rule-strong);
-          border-radius: 12px;
-          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+          border-radius: var(--radius-lg);
+          box-shadow: none;
           padding: 24px;
           text-align: center;
           z-index: 100;

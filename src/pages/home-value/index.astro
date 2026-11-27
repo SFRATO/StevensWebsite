@@ -53,7 +53,7 @@ const currentYear = new Date().getFullYear();
   description="Find out what your New Jersey home is worth. Free home value reports for Burlington, Mercer, and Middlesex County towns. Instant estimates or a personalized CMA from a local agent."
   schema={schema}
 >
-  <section class="hv-hero">
+  <section class="hv-hero on-navy bar-center">
     <div class="container">
       <h1>What Is My New Jersey Home Worth?</h1>
       <p class="hero-sub">Get a free, data-backed home value report for any town in Burlington, Mercer, or Middlesex County.</p>
@@ -117,7 +117,6 @@ const currentYear = new Date().getFullYear();
 
 <style>
   .hv-hero {
-    background: linear-gradient(135deg, var(--ink-850) 0%, var(--ink-800) 100%);
     padding: var(--space-12) 0 var(--space-10);
     color: var(--text-primary);
     text-align: center;
@@ -151,7 +150,7 @@ const currentYear = new Date().getFullYear();
     padding: 1rem 2rem;
     background: var(--accent);
     color: var(--accent-ink);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     font-weight: 700;
     text-decoration: none;
     font-size: 1rem;
@@ -167,14 +166,14 @@ const currentYear = new Date().getFullYear();
     padding: 1rem 2rem;
     border: 2px solid var(--rule-strong);
     color: var(--text-primary);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     font-weight: 700;
     text-decoration: none;
     font-size: 1rem;
     transition: all 0.2s;
   }
 
-  .btn-outline:hover { border-color: var(--rule-strong); background: var(--surface-sunken); }
+  .btn-outline:hover { border-color: var(--rule-strong); background: var(--accent-wash); }
 
   .tool-promo { padding: var(--space-8) 0; background: var(--accent-wash); border-bottom: 1px solid var(--rule); }
 
@@ -184,7 +183,7 @@ const currentYear = new Date().getFullYear();
     gap: var(--space-6);
     background: var(--surface-1);
     border: 2px solid var(--rule-strong);
-    border-radius: 1rem;
+    border-radius: var(--radius-lg);
     padding: var(--space-6);
   }
 
@@ -208,7 +207,7 @@ const currentYear = new Date().getFullYear();
     padding: 0.75rem 1.5rem;
     background: var(--accent);
     color: var(--accent-ink);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -258,21 +257,21 @@ const currentYear = new Date().getFullYear();
     padding: var(--space-3) var(--space-4);
     background: var(--surface-1);
     border: 1px solid var(--rule);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     text-decoration: none;
     transition: all 0.15s;
   }
 
   .town-card:hover {
     border-color: var(--accent);
-    box-shadow: 0 4px 12px rgba(61, 139, 255, 0.12);
+    box-shadow: none;
   }
 
   .town-name { font-weight: 600; color: var(--text-primary); font-size: var(--text-sm); }
   .town-price { font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--text-primary); font-weight: 700; }
-  .market-tag { font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 999px; font-weight: 600; text-transform: capitalize; align-self: flex-start; }
-  .tag-seller { background: rgba(74, 222, 128, 0.12); color: var(--accent-green); }
-  .tag-buyer { background: rgba(255, 107, 107, 0.12); color: var(--accent-red); }
+  .market-tag { font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: var(--radius-full); font-weight: 600; text-transform: capitalize; align-self: flex-start; }
+  .tag-seller { background: var(--surface-sunken); color: var(--accent-green); }
+  .tag-buyer { background: var(--surface-sunken); color: var(--text-primary); }
   .tag-balanced { background: var(--accent-wash); color: var(--text-secondary); }
 
   .cma-section { padding: var(--space-12) 0; background: var(--surface-2); border-top: 1px solid var(--rule); }
@@ -297,7 +296,7 @@ const currentYear = new Date().getFullYear();
     padding: 1rem 2.5rem;
     background: var(--accent);
     color: var(--accent-ink);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     font-weight: 700;
     text-decoration: none;
     font-size: 1rem;

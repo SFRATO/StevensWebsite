@@ -310,6 +310,27 @@ import BrandLockup from './BrandLockup.astro';
       padding-bottom: var(--space-5);
     }
   }
+
+  /* Keep the brokerage name on one line. */
+  .header :global(.lockup-brokerage) {
+    white-space: nowrap;
+  }
+
+  /* Tablets and small laptops: brand and phone on top, navigation beneath. */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .header-container {
+      flex-wrap: wrap;
+      row-gap: var(--space-3);
+      padding-top: var(--space-4);
+      padding-bottom: var(--space-3);
+    }
+
+    .nav-desktop {
+      order: 3;
+      width: 100%;
+      margin: 0;
+    }
+  }
 </style>
 
 <script>

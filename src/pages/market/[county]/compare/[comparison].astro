@@ -140,7 +140,7 @@ const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See
 ---
 
 <BaseLayout title={metaTitle} description={metaDesc} schema={schema}>
-  <section class="compare-hero">
+  <section class="compare-hero on-navy">
     <div class="container">
       <nav class="breadcrumb">
         <a href="/">Home</a><span>›</span>
@@ -281,7 +281,6 @@ const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See
 
 <style>
   .compare-hero {
-    background: linear-gradient(135deg, var(--ink-850) 0%, var(--ink-800) 100%);
     padding: var(--space-12) 0 var(--space-10);
     color: var(--text-primary);
   }
@@ -300,7 +299,7 @@ const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See
     grid-template-columns: 200px 1fr 1fr;
     gap: 0;
     border: 1px solid var(--rule);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-lg);
     overflow: hidden;
     margin-bottom: var(--space-8);
   }
@@ -357,16 +356,16 @@ const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--text-secondary);
-    background: rgba(61, 139, 255, 0.12);
+    background: var(--accent-wash-strong);
     padding: 0.15rem 0.5rem;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     align-self: flex-start;
   }
 
   .compare-summary {
     background: var(--surface-2);
     border: 1px solid var(--rule);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-lg);
     padding: var(--space-5);
     margin-bottom: var(--space-6);
   }
@@ -380,7 +379,7 @@ const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See
   .faq-section h2 { font-family: var(--font-heading); font-size: var(--text-xl); color: var(--text-primary); margin: 0 0 var(--space-5); }
 
   .faq-list { display: flex; flex-direction: column; gap: var(--space-3); max-width: 720px; }
-  .faq-item { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 0.75rem; overflow: hidden; }
+  .faq-item { background: var(--surface-1); border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; }
   .faq-item summary { padding: var(--space-4) var(--space-5); font-weight: 600; cursor: pointer; color: var(--text-primary); list-style: none; font-size: var(--text-sm); }
   .faq-item summary::after { content: ' +'; color: var(--accent-bright); }
   .faq-item[open] summary::after { content: ' −'; }

@@ -29,7 +29,7 @@ const BATH_OPTIONS = ['1', '1.5', '2', '2.5', '3+'];
 
 
 const s = {
-  card: { background: theme.surface1, border: `1px solid ${theme.rule}`, borderRadius: '1rem', boxShadow: theme.shadowLg, overflow: 'hidden' as const },
+  card: { background: theme.surface1, border: `1px solid ${theme.rule}`, borderRadius: 'var(--radius-lg)', boxShadow: theme.shadowLg, overflow: 'hidden' as const },
   section: { padding: '2rem' },
   stepLabel: { fontFamily: theme.fontUi, fontSize: '0.75rem', fontWeight: 700, color: theme.textMuted, textTransform: 'uppercase' as const, letterSpacing: '0.08em', marginBottom: '0.5rem' },
   heading: { fontFamily: theme.fontHeading, fontVariantNumeric: 'tabular-nums' as const, fontSize: '1.25rem', fontWeight: 700, color: theme.textPrimary, margin: '0 0 1.5rem' },
@@ -37,7 +37,7 @@ const s = {
   option: (active: boolean) => ({ fontFamily: theme.fontUi,
     padding: '0.875rem 0.5rem',
     border: `2px solid ${active ? theme.accent : theme.ruleStrong}`,
-    borderRadius: '0.5rem',
+    borderRadius: 'var(--radius-md)',
     background: active ? theme.accentWash : theme.surface2,
     cursor: 'pointer',
     textAlign: 'center' as const,
@@ -50,7 +50,7 @@ const s = {
   pillRow: { display: 'flex', flexWrap: 'wrap' as const, gap: '0.5rem', marginBottom: '1.25rem' },
   pill: (active: boolean) => ({ fontFamily: theme.fontUi,
     padding: '0.5rem 1rem',
-    borderRadius: '999px',
+    borderRadius: 'var(--radius-full)',
     border: `2px solid ${active ? theme.accent : theme.ruleStrong}`,
     background: active ? theme.accent : theme.surface2,
     color: active ? theme.accentInk : theme.textSecondary,
@@ -66,13 +66,13 @@ const s = {
     background: theme.accent,
     color: theme.accentInk,
     border: 'none',
-    borderRadius: '0.5rem',
+    borderRadius: 'var(--radius-md)',
     fontSize: '1rem',
     fontWeight: 700,
     cursor: 'pointer',
     marginTop: '1rem',
   },
-  resultBand: { background: `linear-gradient(180deg, ${theme.surface2} 0%, ${theme.surface1} 100%)`, padding: '2rem', color: theme.textPrimary, borderTop: `1px solid ${theme.accentLine}` },
+  resultBand: { background: theme.surface1, padding: '2rem', color: theme.textPrimary, borderTop: `1px solid ${theme.accentLine}` },
   resultLabel: { fontSize: '0.8rem', color: theme.textMuted, textTransform: 'uppercase' as const, letterSpacing: '0.08em' },
   resultValue: { fontFamily: theme.fontHeading, fontVariantNumeric: 'tabular-nums' as const, fontSize: '2rem', fontWeight: 700, color: theme.textPrimary, margin: '0.25rem 0' },
   rangeRow: { display: 'flex', gap: '2rem', marginTop: '1rem' },
@@ -91,7 +91,7 @@ const s = {
     padding: '0.875rem 2rem',
     background: theme.accent,
     color: theme.accentInk,
-    borderRadius: '0.5rem',
+    borderRadius: 'var(--radius-md)',
     fontWeight: 700,
     textDecoration: 'none',
     cursor: 'pointer',
@@ -99,7 +99,7 @@ const s = {
     fontSize: '1rem',
   },
   basisNote: { fontFamily: theme.fontUi, fontSize: '0.8rem', color: theme.textMuted, marginTop: '0.75rem', fontStyle: 'italic' as const },
-  noDataNote: { padding: '1rem', background: theme.redWash, borderRadius: '0.5rem', color: theme.red, fontSize: '0.9rem' },
+  noDataNote: { padding: '1rem', background: theme.redWash, borderRadius: 'var(--radius-md)', color: theme.red, fontSize: '0.9rem' },
 };
 
 export default function HomeValueEstimatorIsland({ mappings, zipcodes }: Props) {

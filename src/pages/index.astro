@@ -85,7 +85,7 @@ import BrandLockup from '@components/BrandLockup.astro';
     tel:/mailto: click by `.hero, .market-hero`, so renaming it would silently
     relabel each hero call event.
   -->
-  <section class="hero market-hero">
+  <section class="hero market-hero on-navy">
     <div class="container hero-inner">
       <div class="hero-copy">
         {/* The name lives here rather than in the H1: /about/ owns the brand
@@ -125,10 +125,8 @@ import BrandLockup from '@components/BrandLockup.astro';
         </p>
       </div>
 
-      {/* The portrait takes the right column. It is masked rather than framed:
-          a radial mask-image feathers the studio backdrop into the page haze so
-          it reads as part of the gradient instead of a photo in a box. */}
-      <div class="hero-portrait" aria-hidden="true">
+      {/* The portrait takes the right column, in the brand headshot frame. */}
+      <div class="hero-portrait brand-frame" aria-hidden="true">
         <picture>
           <source srcset="/images/headshot-2026.webp" type="image/webp" />
           <img
@@ -178,7 +176,7 @@ import BrandLockup from '@components/BrandLockup.astro';
   <section class="act about" id="about">
     <div class="container">
       <div class="about-grid">
-        <div class="about-portrait" data-reveal>
+        <div class="about-portrait brand-frame" data-reveal>
           <img
             src="/images/headshot-2026.jpg"
             alt="Steven Frato, New Jersey licensed real estate salesperson"
@@ -376,21 +374,6 @@ import BrandLockup from '@components/BrandLockup.astro';
     overflow: hidden;
   }
 
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    /* The haze. On the dark theme this was a faint lift off black; on white it
-       has to carry the whole hero, so it is larger, warmer, and anchored to the
-       right where the portrait sits — the photo's light studio backdrop then
-       dissolves into it instead of ending at a hard edge. */
-    background:
-      radial-gradient(70% 70% at 72% 18%, rgba(61, 139, 255, 0.16) 0%, transparent 62%),
-      radial-gradient(90% 60% at 20% 0%, rgba(61, 139, 255, 0.09) 0%, transparent 66%),
-      linear-gradient(to bottom, transparent 55%, rgba(15, 39, 66, 0.05) 100%);
-  }
-
   .hero-inner {
     position: relative;
     display: grid;
@@ -405,32 +388,28 @@ import BrandLockup from '@components/BrandLockup.astro';
   /* --- portrait ---------------------------------------------------------- */
 
   .hero-portrait {
-    position: relative;
     justify-self: center;
     width: 100%;
-    max-width: 560px;
+    max-width: 340px;
     /* Decorative: the alt text is empty and the element is aria-hidden, because
        the page already identifies Steven in the lockup directly above. */
+  }
+
+  /* <picture> wraps the image, so the frame styles are applied here. */
+  .hero-portrait picture {
+    position: relative;
+    z-index: 1;
+    display: block;
+    border: 5px solid #fff;
   }
 
   .hero-portrait img {
     display: block;
     width: 100%;
     height: auto;
-    /* Natural 3:2 — never squeezed. The face sits slightly right of centre in
-       the frame, which is why the mask below is offset to match. */
-    -webkit-mask-image: radial-gradient(50% 50% at 54% 44%, #000 58%, transparent 100%);
-    mask-image: radial-gradient(50% 50% at 54% 44%, #000 58%, transparent 100%);
-  }
-
-  @supports not (mask-image: radial-gradient(#000, transparent)) {
-    /* Without masking the studio backdrop would end in a hard rectangle, which
-       is exactly the "photo in a box" look this avoids. A soft frame is the
-       next best thing. */
-    .hero-portrait img {
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-lg);
-    }
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 54% 28%;
   }
 
   /* --- market snapshot: full-width strip beneath the copy ----------------- */
@@ -458,15 +437,12 @@ import BrandLockup from '@components/BrandLockup.astro';
     margin-left: var(--space-1);
   }
 
-  /* The headline carries the value proposition, so it takes the display slot
-     the pull quote used to hold — Rokkitt at 400, which reads as a spoken line
-     rather than a label. */
   .hero-headline {
-    font-family: var(--font-body);
-    font-weight: var(--font-normal);
+    font-family: var(--font-heading);
+    font-weight: 900;
     font-size: var(--text-3xl);
-    line-height: 1.2;
-    letter-spacing: normal;
+    line-height: 1.08;
+    letter-spacing: 0.01em;
     color: var(--text-primary);
     margin-bottom: var(--space-5);
     text-wrap: balance;
@@ -610,7 +586,7 @@ import BrandLockup from '@components/BrandLockup.astro';
   }
 
   .verdict-seller { color: var(--accent-green); }
-  .verdict-buyer { color: var(--accent-red); }
+  .verdict-buyer { color: var(--text-primary); }
 
   /* Third grid child: spans the full width and centres itself under both
      columns rather than landing in one of them. */
@@ -637,7 +613,7 @@ import BrandLockup from '@components/BrandLockup.astro';
   .scroll-cue-line {
     width: 1px;
     height: 56px;
-    background: linear-gradient(to bottom, transparent, var(--accent));
+    background: var(--brand-sky);
   }
 
   /* ==========================================================================
@@ -687,42 +663,8 @@ import BrandLockup from '@components/BrandLockup.astro';
 
   .about-portrait {
     position: relative;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--surface-1);
-    max-width: 420px;
-  }
-
-  /* Dark duotone at rest; the bench lamp catches it on hover. */
-  .about-portrait img {
-    width: 100%;
-    height: auto;
-    display: block;
-    /* Was grayscale(100%) contrast(1.08) brightness(0.42) — a deliberate crush
-       that sank the light studio backdrop into the dark room. The room is white
-       now, so the photo is simply shown, with a whisper of desaturation at rest
-       so it settles into the page rather than shouting. */
-    filter: saturate(0.92);
-    transition: filter var(--transition-slow), transform var(--transition-slow);
-  }
-
-  .about-portrait:hover img {
-    filter: saturate(1);
-    transform: scale(1.02);
-  }
-
-  /* Scrim: sinks the portrait's light studio backdrop into the room, and adds
-     a cool rim of light from the same direction as the page vignette. */
-  .about-portrait::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    /* Only the cool rim of light survives. The second layer used to be a
-       var(--ink-900) bottom-up scrim whose stated job was sinking the light
-       studio backdrop into the dark room — on white it produced a grey smear. */
-    background: linear-gradient(200deg, rgba(61, 139, 255, 0.10) 0%, transparent 45%);
+    width: calc(100% - 9px);
+    max-width: 380px;
   }
 
   .about-copy h2 {
@@ -853,7 +795,7 @@ import BrandLockup from '@components/BrandLockup.astro';
   }
 
   .delta.up { color: var(--accent-green); }
-  .delta.down { color: var(--accent-red); }
+  .delta.down { color: var(--text-primary); }
 
   .panel-link {
     display: inline-flex;
@@ -1060,7 +1002,6 @@ import BrandLockup from '@components/BrandLockup.astro';
       transition: none;
     }
 
-    .about-portrait img,
     .tool-card,
     .tool-arrow,
     .step {
@@ -1073,9 +1014,14 @@ import BrandLockup from '@components/BrandLockup.astro';
 
     /* No pinning, no dimming: every county reads as an ordinary block, and all
        panels are shown so no figures are hidden behind an inactive state. */
-    .scrolly-figure,
-    .about-portrait {
+    .scrolly-figure {
       position: static;
+    }
+
+    /* relative, not static: the headshot frame is positioned against it. */
+    .about-portrait {
+      position: relative;
+      top: auto;
     }
 
     .step {

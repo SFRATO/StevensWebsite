@@ -109,7 +109,7 @@ const schema = [
   description={`Find homes ${tier.label.toLowerCase()} in ${countyName}, NJ. ${qualifying.length} areas with qualifying median prices. Local market data updated monthly.`}
   schema={schema}
 >
-  <section class="hero">
+  <section class="hero on-navy">
     <div class="container">
       <nav class="breadcrumb">
         <a href="/">Home</a><span>›</span>
@@ -164,7 +164,7 @@ const schema = [
 </BaseLayout>
 
 <style>
-  .hero { background: linear-gradient(135deg, var(--ink-850) 0%, var(--ink-800) 100%); padding: var(--space-12) 0 var(--space-10); color: var(--text-primary); }
+  .hero { padding: var(--space-12) 0 var(--space-10); color: var(--text-primary); }
   .breadcrumb { display: flex; gap: 0.5rem; align-items: center; font-size: 0.875rem; color: var(--text-muted); margin-bottom: var(--space-4); }
   .breadcrumb a { color: var(--text-muted); text-decoration: none; }
   h1 { font-family: var(--font-heading); font-size: clamp(1.5rem, 3.5vw, 2.5rem); margin: 0 0 var(--space-3); color: var(--text-primary); }
@@ -175,14 +175,14 @@ const schema = [
   @media (max-width: 768px) { .results-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 480px) { .results-grid { grid-template-columns: 1fr; } }
 
-  .result-card { display: flex; flex-direction: column; gap: 0.5rem; padding: var(--space-4); background: var(--surface-1); border: 1px solid var(--rule); border-radius: 0.75rem; text-decoration: none; transition: all 0.2s; }
-  .result-card: hover { border-color: var(--text-primary); box-shadow: 0 4px 12px rgba(61, 139, 255, 0.12); transform: translateY(-1px); }
+  .result-card { display: flex; flex-direction: column; gap: 0.5rem; padding: var(--space-4); background: var(--surface-1); border: 1px solid var(--rule); border-radius: var(--radius-lg); text-decoration: none; transition: all 0.2s; }
+  .result-card: hover { border-color: var(--text-primary); box-shadow: none; transform: translateY(-1px); }
   .result-town { font-weight: 700; color: var(--text-primary); font-size: var(--text-base); }
   .result-price { font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-size: 1.25rem; font-weight: 700; color: var(--text-primary); }
   .result-meta { display: flex; gap: 0.5rem; align-items: center; font-size: 0.75rem; flex-wrap: wrap; }
-  .badge { padding: 0.2rem 0.5rem; border-radius: 999px; font-weight: 600; text-transform: capitalize; }
-  .badge-seller { background: rgba(74, 222, 128, 0.12); color: var(--accent-green); }
-  .badge-buyer { background: rgba(255, 107, 107, 0.12); color: var(--accent-red); }
+  .badge { padding: 0.2rem 0.5rem; border-radius: var(--radius-full); font-weight: 600; text-transform: capitalize; }
+  .badge-seller { background: var(--surface-sunken); color: var(--accent-green); }
+  .badge-buyer { background: var(--surface-sunken); color: var(--text-primary); }
   .badge-balanced { background: var(--accent-wash); color: var(--text-secondary); }
   .dom { color: var(--text-secondary); }
 

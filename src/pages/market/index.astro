@@ -63,7 +63,7 @@ const description = `Current NJ housing market data updated monthly. View median
 
 <BaseLayout title={title} description={description} schema={[breadcrumbSchema, faqSchema]}>
   <!-- Hero Section: Primary CTA -->
-  <section class="market-hero">
+  <section class="market-hero on-navy bar-center">
     <div class="container">
       <h1>Navigate the NJ Real Estate Market with Confidence</h1>
       <p class="hero-subtitle">
@@ -193,7 +193,6 @@ const description = `Current NJ housing market data updated monthly. View median
   }
 
   .market-hero {
-    background: linear-gradient(135deg, var(--ink-850) 0%, var(--ink-850) 70%, var(--accent-wash-strong) 100%);
     padding: var(--space-16) 0;
     text-align: center;
   }
@@ -355,17 +354,17 @@ const description = `Current NJ housing market data updated monthly. View median
   }
 
   .badge-seller {
-    background-color: rgba(76, 175, 80, 0.1);
+    background-color: var(--surface-sunken);
     color: var(--accent-green);
   }
 
   .badge-buyer {
-    background-color: rgba(229, 57, 53, 0.1);
-    color: var(--accent-red);
+    background-color: var(--surface-sunken);
+    color: var(--text-primary);
   }
 
   .badge-balanced {
-    background-color: rgba(61, 139, 255, 0.12);
+    background-color: var(--accent-wash-strong);
     color: var(--text-primary);
   }
 
@@ -407,7 +406,7 @@ const description = `Current NJ housing market data updated monthly. View median
   }
 
   .stat-change.negative {
-    color: var(--accent-red);
+    color: var(--text-primary);
   }
 
   .county-footer {
@@ -448,7 +447,7 @@ const description = `Current NJ housing market data updated monthly. View median
     padding: 0.5rem 1rem;
     background: var(--surface-1);
     border: 2px solid var(--rule-strong);
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     color: var(--text-primary);
     font-weight: 600;
     font-size: var(--text-sm);
@@ -460,4 +459,8 @@ const description = `Current NJ housing market data updated monthly. View median
     background: var(--accent-bright);
     color: var(--text-primary);
   }
+
+  /* All-caps county names are wide; let them wrap on very small phones. */
+  .county-card { min-width: 0; }
+  .county-header, .county-stats { flex-wrap: wrap; }
 </style>

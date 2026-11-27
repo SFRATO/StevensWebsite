@@ -585,17 +585,17 @@ const description = `${locationName} real estate market: median price ${formatCu
   }
 
   .rec-badge.positive {
-    background: rgba(76, 175, 80, 0.1);
+    background: var(--surface-sunken);
     color: var(--accent-green);
   }
 
   .rec-badge.cautious {
-    background: rgba(229, 57, 53, 0.1);
-    color: var(--accent-red);
+    background: var(--surface-sunken);
+    color: var(--text-primary);
   }
 
   .rec-badge.neutral {
-    background: rgba(61, 139, 255, 0.12);
+    background: var(--accent-wash-strong);
     color: var(--text-primary);
   }
 
@@ -607,7 +607,7 @@ const description = `${locationName} real estate market: median price ${formatCu
   .urgency-note {
     font-size: var(--text-sm);
     padding: var(--space-3);
-    background: rgba(61, 139, 255, 0.12);
+    background: var(--accent-wash-strong);
     border-radius: var(--radius-sm);
     margin-top: var(--space-2);
   }
@@ -633,7 +633,7 @@ const description = `${locationName} real estate market: median price ${formatCu
     max-width: 700px;
     margin: 0 auto;
     padding: var(--space-5);
-    background: linear-gradient(135deg, rgba(61, 139, 255, 0.08) 0%, rgba(61, 139, 255, 0.12) 100%);
+    background: var(--surface-sunken);
     border-left: 4px solid var(--rule-strong);
     border-radius: var(--radius-md);
   }
@@ -667,7 +667,7 @@ const description = `${locationName} real estate market: median price ${formatCu
   .divider-line {
     flex: 1;
     height: 1px;
-    background: linear-gradient(to right, transparent, var(--accent-wash-strong), transparent);
+    background: var(--rule);
   }
 
   .divider-text {
@@ -808,4 +808,8 @@ const description = `${locationName} real estate market: median price ${formatCu
     color: var(--text-primary);
   }
 
+
+  /* Phone widths: let card rows wrap instead of widening the page. */
+  .zip-card, .nearby-card { min-width: 0; }
+  .zip-header, .zip-stats, .zip-info, .zip-price { flex-wrap: wrap; column-gap: var(--space-2); }
 </style>

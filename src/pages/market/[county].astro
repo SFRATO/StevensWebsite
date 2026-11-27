@@ -491,7 +491,7 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
   }
 
   .market-type-seller { color: var(--accent-green); }
-  .market-type-buyer { color: var(--accent-red); }
+  .market-type-buyer { color: var(--text-primary); }
   .market-type-balanced { color: var(--text-primary); }
 
   /* Market Insight */
@@ -590,7 +590,7 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
     display: inline-block;
     padding: 0.4rem 0.875rem;
     border: 2px solid var(--rule-strong);
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     color: var(--accent-bright);
     font-weight: 600;
     font-size: var(--text-sm);
@@ -801,4 +801,8 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
     max-width: 800px;
     margin: 0 auto;
   }
+
+  /* Phone widths: let card rows wrap instead of widening the page. */
+  .zip-card, .nearby-card { min-width: 0; }
+  .zip-header, .zip-stats, .zip-info, .zip-price { flex-wrap: wrap; column-gap: var(--space-2); }
 </style>

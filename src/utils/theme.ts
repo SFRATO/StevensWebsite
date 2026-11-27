@@ -43,17 +43,14 @@ export const theme = {
   /* Status */
   green: 'var(--accent-green)',
   red: 'var(--accent-red)',
-  greenWash: 'rgba(74, 222, 128, 0.12)',
-  redWash: 'rgba(255, 107, 107, 0.12)',
+  greenWash: 'var(--surface-sunken)',
+  redWash: 'var(--surface-sunken)',
 
   /* Elevation */
   shadowMd: 'var(--shadow-md)',
   shadowLg: 'var(--shadow-lg)',
 
-  /* Type. Islands inherit `body`, which is Rokkitt — correct for their prose,
-     wrong for their labels, inputs and buttons. See the TYPE DISCIPLINE block
-     in variables.css: fontUi is for anything you operate, fontBody for
-     anything you read, fontHeading for headings and display figures. */
+  /* Type */
   fontHeading: 'var(--font-heading)',
   fontUi: 'var(--font-ui)',
   fontBody: 'var(--font-body)',

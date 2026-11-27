@@ -19,7 +19,7 @@ interface Props {
 
 
 const s = {
-  card: { background: theme.surface1, border: `1px solid ${theme.rule}`, borderRadius: '1rem', boxShadow: theme.shadowLg, overflow: 'hidden' as const },
+  card: { background: theme.surface1, border: `1px solid ${theme.rule}`, borderRadius: 'var(--radius-lg)', boxShadow: theme.shadowLg, overflow: 'hidden' as const },
   section: { padding: '2rem' },
   stepLabel: { fontFamily: theme.fontUi, fontSize: '0.75rem', fontWeight: 700, color: theme.textMuted, textTransform: 'uppercase' as const, letterSpacing: '0.08em', marginBottom: '0.5rem' },
   heading: { fontFamily: theme.fontHeading, fontVariantNumeric: 'tabular-nums' as const, fontSize: '1.25rem', fontWeight: 700, color: theme.textPrimary, margin: '0 0 1.5rem' },
@@ -32,12 +32,12 @@ const s = {
   verdictLabel: { fontFamily: theme.fontUi, fontSize: '0.8rem', textTransform: 'uppercase' as const, letterSpacing: '0.1em', opacity: 0.85 },
   verdictTitle: { fontFamily: theme.fontHeading, fontVariantNumeric: 'tabular-nums' as const, fontSize: '2rem', fontWeight: 700, margin: '0.5rem 0' },
   scoreBar: { display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '1rem', justifyContent: 'center' },
-  scoreTrack: { width: '160px', height: '8px', background: 'var(--rule-strong)', borderRadius: '999px', overflow: 'hidden' as const },
+  scoreTrack: { width: '160px', height: '8px', background: 'var(--rule-strong)', borderRadius: 'var(--radius-full)', overflow: 'hidden' as const },
   scoreFill: (score: number) => ({
     height: '100%',
     width: `${score}%`,
     background: theme.surface1,
-    borderRadius: '999px',
+    borderRadius: 'var(--radius-full)',
   }),
   scoreNum: { fontFamily: theme.fontHeading, fontVariantNumeric: 'tabular-nums' as const, fontSize: '1.1rem', fontWeight: 700 },
   reasonsSection: { padding: '1.5rem 2rem' },
@@ -47,7 +47,7 @@ const s = {
   checkIcon: { background: theme.greenWash, color: theme.green },
   warnIcon: { background: theme.accentWash, color: theme.accentBright },
   statsRow: { display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', padding: '1rem 2rem', background: theme.surface2, borderTop: `1px solid ${theme.ruleStrong}` },
-  stat: { padding: '0.75rem', background: theme.surface1, borderRadius: '0.5rem', border: `1px solid ${theme.ruleStrong}` },
+  stat: { padding: '0.75rem', background: theme.surface1, borderRadius: 'var(--radius-md)', border: `1px solid ${theme.ruleStrong}` },
   statValue: { fontFamily: theme.fontHeading, fontVariantNumeric: 'tabular-nums' as const, fontSize: '1.25rem', fontWeight: 700, color: theme.textPrimary },
   statLabel: { fontFamily: theme.fontUi, fontSize: '0.75rem', color: theme.textSecondary, marginTop: '0.25rem' },
   cta: { padding: '1.5rem 2rem', borderTop: `1px solid ${theme.ruleStrong}` },
@@ -59,7 +59,7 @@ const s = {
     background: theme.accent,
     color: theme.accentInk,
     border: 'none',
-    borderRadius: '0.5rem',
+    borderRadius: 'var(--radius-md)',
     fontWeight: 700,
     fontSize: '1rem',
     cursor: 'pointer',

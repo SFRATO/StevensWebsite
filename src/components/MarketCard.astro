@@ -137,16 +137,34 @@ const formatChange = (val: number | null | undefined): string => {
 
   .trend-up {
     color: var(--accent-green);
-    background-color: rgba(76, 175, 80, 0.1);
+    background-color: var(--surface-sunken);
   }
 
   .trend-down {
-    color: var(--accent-red);
-    background-color: rgba(229, 57, 53, 0.1);
+    color: var(--text-primary);
+    background-color: var(--surface-sunken);
   }
 
   .trend-neutral {
     color: var(--text-secondary);
     background-color: var(--surface-sunken);
+  }
+
+  /* Two cards sit side by side on phones; stack the icon so figures fit. */
+  .card-content {
+    min-width: 0;
+  }
+
+  @media (max-width: 599px) {
+    .market-card {
+      flex-direction: column;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      min-width: 0;
+    }
+
+    .card-value {
+      font-size: var(--text-xl);
+    }
   }
 </style>

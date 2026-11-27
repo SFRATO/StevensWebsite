@@ -128,47 +128,26 @@ interface ZipData {
 
 ## Styling System
 
-### CSS Variables (from `variables.css`)
+The site follows Steven's brand guide (Real Estate repo, `CLAUDE.md` and
+`brand/tokens.json`). Tokens live in `src/styles/variables.css`.
 
 ```css
-/* Surfaces — "daylight studio". Inverted from near-black in Aug 2026. */
---surface-page: #F7F8FA     /* page */      --surface-raised: #FFFFFF  /* card */
---surface-sunken: #E9EDF2   /* bands */     --surface-inverse: #0F2742 /* navy */
---rule: #DDE3EC      /* hairline */         --rule-strong: #C3CDDA
-
-/* Text — every pairing verified >= 4.5:1; --text-muted is the tightest at
-   4.60:1 on --surface-sunken, so do not lighten it. */
---text-primary: #17202A   --text-secondary: #44536A   --text-muted: #5D6B80
---text-on-inverse: #F4F7FB  --text-secondary-inverse: #C6D2E0  (on navy)
-
-/* Accent — navy. CTAs / links / active nav / hover ONLY, never headings or body */
---navy-700: #1E4A73 (--accent)   --navy-500: #2C6AA8   --accent-ink: #FFFFFF
-
-/* ELECTRIC BLUE IS NOT A TEXT COLOUR. --accent-glow (#3D8BFF) is 3.12:1 on the
-   page — it is the haze, gradient stops and the focus ring, nothing else. */
---accent-glow: #3D8BFF
-
-/* Spacing Scale */
---space-1 through --space-16
-
-/* Typography — three tokens, not two */
---font-heading: 'Ubuntu'   /* h1–h6, display numerals */
---font-ui: 'Ubuntu'        /* nav, buttons, inputs, labels, badges */
---font-body: 'Rokkitt'     /* prose */
+/* Surfaces */  --surface-page: #FFFFFF   --surface-sunken: #F4F6FA (Cloud)
+                --surface-inverse: #0B1F3A (Frato Navy)
+/* Text */      --text-primary: #0B1F3A   --text-secondary: #465063   --text-muted: #5B6676
+/* Actions */   --accent: #1F5FD6 (Signal Blue)
+/* Brand */     --brand-sky: #8FB8FF (on navy only)   --brand-violet: #6C4DF6 (thin rules only)
+/* Type */      --font-heading: Montserrat   --font-ui / --font-body: Inter
 ```
 
-Century 21 gold (`--c21-gold*`) and Playfair/Inter are **retired**, as are
-`--off-white` / `--light-gray` / `--charcoal` / `--dark-gray` (they named light
-colours while resolving to near-black; deleted rather than repointed so stray
-references fail loudly). See the ACCENT DISCIPLINE and TYPE DISCIPLINE blocks at
-the top of `variables.css`.
-
-**The `--ink-*` ramp still exists but now holds LIGHT values** — kept only because
-~80 call sites reference it. Use `--surface-*` in new code.
-
-The blue haze is `body::before` in `global.css` plus `.hero::before` on the
-homepage. It survived the inversion at roughly double the alpha, because a tint
-needs more weight on white than on black to register.
+- h1-h3 are all caps, set globally in `global.css`.
+- Square corners (buttons and inputs 4px). No shadows or gradients.
+- Anything on navy takes the `.on-navy` class, which re-points the text tokens.
+  White panels inside it take `.on-light`. Page heroes and the footer use it,
+  and its h1 gets the short violet bar automatically.
+- Signal Blue fails contrast on navy and Sky fails on white; do not swap them.
+- Headshots use `.brand-frame` (white mat, offset outline).
+- Green and red are not market-direction colours. Red is for form errors.
 
 ### Component Styling Pattern
 

@@ -1,36 +1,21 @@
 /* ==========================================================================
    Steven Frato — Design System
-   "Daylight studio": white and off-white surfaces, deep navy structure, and a
-   single cool blue light source that hazes in behind the content.
+   Follows the brand guide (Real Estate repo, CLAUDE.md §3–§7 and
+   brand/tokens.json): white and Cloud fields, Frato Navy structure, Signal
+   Blue for actions, Real Violet only as a thin accent. Square corners, no
+   shadows, no gradients. Montserrat all-caps headlines over Inter.
 
-   The site ran on an almost-black palette until Aug 2026. It was inverted to
-   light because near-black read as a tech product rather than a real-estate
-   practice. The blue was kept; the darkness was not.
+   COLOUR PAIRINGS (do not break):
+     Signal Blue (--accent) is for CTAs, links, active and focus states, on
+     white or Cloud. It fails contrast on navy.
+     Sky (--brand-sky) is for small text and links ON NAVY only. It fails on
+     white.
+     Violet (--brand-violet) is for shapes and rules only, never body text,
+     never a large fill.
+     Green and red are not market-signal colours. Red is for form errors.
 
-   ACCENT DISCIPLINE (enforced — do not break):
-   Navy (--navy-700) is the interactive colour. It is ONLY permitted on:
-     • CTAs (.btn-primary, form submits)
-     • links, active navigation states, [aria-current="page"]
-     • hover / focus / pressed interaction states
-   It is NEVER used for headings or body copy. Headings and body text are
-   always --text-primary / --text-secondary. Decorative rules and dividers
-   use --rule / --rule-strong, never the accent.
-
-   ELECTRIC BLUE IS NOT A TEXT COLOUR. --accent-glow (#3D8BFF) measures
-   3.12:1 on --surface-page. It is atmosphere only: the haze, gradient stops,
-   and the focus ring (3.31:1, which clears the 3:1 non-text threshold). If
-   you find yourself typing `color: var(--accent-glow)`, you want --navy-700.
-
-   TYPE DISCIPLINE (Ubuntu + Rokkitt — three tokens, not two):
-     --font-heading  Ubuntu   h1–h6, display numerals, the brand wordmark
-     --font-ui       Ubuntu   nav, buttons, inputs, labels, badges,
-                              breadcrumbs, .eyebrow — anything you operate
-     --font-body     Rokkitt  prose: paragraphs, list copy, ledes, FAQ
-                              answers, the hero pull quote
-   The split that matters is --font-ui vs --font-body. Both faces are correct
-   in different places; a slab serif on a form control is not. When adding a
-   rule, ask whether the text is read or clicked.
-   Rokkitt has NO true italic — italicised meta text must use --font-ui.
+   Anything on navy takes the .on-navy class (global.css), which re-points the
+   text tokens so components do not need their own dark variants.
    ========================================================================== */
 
 :root {
@@ -38,16 +23,15 @@
      Every ratio in this file was computed, not eyeballed. The worst case is
      always against --surface-sunken, the darkest of the three light surfaces;
      a token that passes there passes everywhere. */
-  --surface-page: #F7F8FA;    /* page background */
+  --surface-page: #FFFFFF;
   --surface-raised: #FFFFFF;  /* cards, panels, inputs — lifts off the page */
-  --surface-sunken: #E9EDF2;  /* alternating bands, wells, inset fills */
-  --surface-inverse: #0F2742; /* navy sections: CTA bands, footer, overlays */
+  --surface-sunken: #F4F6FA;
+  --surface-inverse: #0B1F3A;
 
-  /* Navy ramp — the structural dark, and the interactive colour. */
-  --navy-900: #0F2742;  /* primary dark surface */
-  --navy-800: #16375C;  /* raised on navy */
-  --navy-700: #1E4A73;  /* buttons, links, icons — 8.66:1 on page */
-  --navy-500: #2C6AA8;  /* hover / pressed — 5.62:1 on white */
+  --navy-900: #0B1F3A;
+  --navy-800: #17345C;
+  --navy-700: #1F5FD6;
+  --navy-500: #194DB0;
 
   /* ---- The legacy ink ramp ---------------------------------------------
      Kept as names ONLY because ~80 call sites reference them directly. The
@@ -67,53 +51,42 @@
   --surface-3: var(--surface-sunken);
 
   /* ---- Rules: hairline edges ------------------------------------------- */
-  --rule: #DDE3EC;
-  --rule-strong: #C3CDDA;
+  --rule: #DDE2EA;
+  --rule-strong: #B9C2D0;
 
-  /* ---- Text -------------------------------------------------------------
-     On light surfaces. #64748B — the obvious muted grey — measured 4.05:1 on
-     --surface-sunken and was rejected; #5D6B80 clears 4.5:1 on all three. */
-  --text-primary: #17202A;    /* 15.48:1 on page */
-  --text-secondary: #44536A;  /* 7.34:1 on page */
-  --text-muted: #5D6B80;      /* 4.60:1 on sunken, the worst case */
+  --text-primary: #0B1F3A;
+  --text-secondary: #465063;
+  --text-muted: #5B6676;
 
   /* On navy surfaces. Use these inside anything --surface-inverse. */
-  --text-on-inverse: #F4F7FB;           /* 14.07:1 on navy */
-  --text-secondary-inverse: #C6D2E0;    /* 9.86:1 */
-  --text-muted-inverse: #A8B6C8;        /* 7.34:1 */
+  --text-on-inverse: #FFFFFF;
+  --text-secondary-inverse: #E3EAF5;
+  --text-muted-inverse: #8FB8FF;
 
-  /* ---- Accent -----------------------------------------------------------
-     --accent IS navy. The electric blue lives on as atmosphere only. */
   --accent: var(--navy-700);        /* CTA fill, active nav, focus ring */
   --accent-bright: var(--navy-500); /* hover */
-  --accent-deep: #163A5C;           /* pressed */
+  --accent-deep: #143F91;
   --accent-ink: #FFFFFF;            /* text ON an accent fill — 9.20:1 */
 
-  /* The haze. NOT a text colour — see the note in the header block. */
-  --accent-glow: #3D8BFF;
-  --accent-wash: rgba(61, 139, 255, 0.08);
-  --accent-wash-strong: rgba(61, 139, 255, 0.16);
-  --accent-line: rgba(30, 74, 115, 0.22);
+  --accent-glow: #1F5FD6;
+  --accent-wash: rgba(31, 95, 214, 0.07);
+  --accent-wash-strong: rgba(31, 95, 214, 0.14);
+  --accent-line: #1F5FD6;
 
-  /* Glow on white cannot work by addition the way it did on black. The 1px
-     ring survives and does the work; the bloom is tightened and navy-tinted
-     so it reads as elevation rather than a blue smudge. */
-  --glow: 0 0 0 1px rgba(61, 139, 255, 0.45), 0 6px 20px rgba(30, 74, 115, 0.18);
-  --glow-soft: 0 0 0 1px rgba(61, 139, 255, 0.28), 0 4px 14px rgba(30, 74, 115, 0.12);
+  --glow: none;
+  --glow-soft: none;
 
   /* ---- Chrome + scrim ---------------------------------------------------
      Frosted bars (header, sticky CTA, consent) and modal backdrops. A light
      modal scrim must still be DARK — a white scrim over a white page gives no
      separation at all. */
-  --chrome-translucent: rgba(255, 255, 255, 0.82);
-  --chrome-border: rgba(15, 39, 66, 0.10);
-  --scrim: rgba(15, 39, 66, 0.45);
-  --scrim-strong: rgba(15, 39, 66, 0.62);
+  --chrome-translucent: #FFFFFF;
+  --chrome-border: #DDE2EA;
+  --scrim: rgba(11, 31, 58, 0.55);
+  --scrim-strong: rgba(11, 31, 58, 0.72);
 
-  /* ---- Status -----------------------------------------------------------
-     Darkened from the dark-theme pastels (#4ADE80 was 1.7:1 on white). */
-  --accent-green: #15803D;  /* 4.72:1 on page */
-  --accent-red: #C0362C;    /* 5.19:1 on page */
+  --accent-green: #1F5FD6;
+  --accent-red: #C62828;
   --success-green: var(--accent-green);
   --alert-red: var(--accent-red);
   --info-blue: var(--navy-700);
@@ -126,6 +99,12 @@
      plausible-but-wrong result at ~25 call sites with nothing to catch it.
      Deleting makes them fail loudly. Same precedent as --c21-gold below. */
   --white: #FFFFFF;
+
+  /* Brand constants, for the places that must not change with .on-navy. */
+  --brand-navy: #0B1F3A;
+  --brand-blue: #1F5FD6;
+  --brand-sky: #8FB8FF;
+  --brand-violet: #6C4DF6;
   --medium-gray: var(--rule-strong);
 
   /* ---- Semantic color tokens ------------------------------------------- */
@@ -138,41 +117,23 @@
   --cta-secondary: transparent;
   --cta-secondary-hover: var(--accent-wash);
 
-  /* Century 21 gold (--c21-gold*) is retired. Every reference was migrated to
-     --accent (interactive) or --rule-strong / --text-* (decorative); the
-     aliases were removed so a stray reference fails loudly instead of
-     silently resolving. C21 marks now render in neutral white/gray. */
 
-  /* ---- Typography -------------------------------------------------------
-     See the TYPE DISCIPLINE block at the top of this file. --font-primary was
-     retired rather than re-pointed: its six call sites split between UI and
-     prose, and keeping the old name would have hidden that. */
-  --font-heading: 'Ubuntu', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-ui: 'Ubuntu', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  /* Slab-first fallbacks so the body texture survives a failed webfont load. */
-  --font-body: 'Rokkitt', Rockwell, 'Roboto Slab', Georgia, serif;
-
-  /* Fluid Font Sizes (responsive scaling) */
+  --font-heading: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: 'Inter', Helvetica, Arial, sans-serif;
+  --font-body: 'Inter', Helvetica, Arial, sans-serif;
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
   --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
   --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --text-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 2rem);
-  --text-3xl: clamp(2rem, 1.75rem + 1.25vw, 3rem);
-  --text-4xl: clamp(2.5rem, 2rem + 2.5vw, 4rem);
-  --text-5xl: clamp(3rem, 2.2rem + 4vw, 5.5rem);
-
-  /* Line Heights */
+  --text-3xl: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
+  --text-4xl: clamp(2rem, 1.5rem + 2.3vw, 3.25rem);
+  --text-5xl: clamp(2.25rem, 1.6rem + 3vw, 4rem);
   --leading-tight: 1.2;
   --leading-normal: 1.5;
   --leading-relaxed: 1.75;
-  /* Body prose only. Rokkitt reversed out of near-black reads tighter than it
-     measures, so the default body line gets extra air. --leading-normal stays
-     at 1.5 for UI contexts, which would regress if widened. */
-  --leading-body: 1.55;
-
-  /* Font Weights */
+  --leading-body: 1.6;
   --font-normal: 400;
   --font-medium: 500;
   --font-semibold: 600;
@@ -180,11 +141,8 @@
 
   /* Engraved dial-plate label spacing */
   --tracking-eyebrow: 0.18em;
-  /* Ubuntu Bold sprawls at display sizes; pull the large headings together. */
-  --tracking-tight: -0.02em;
-  --tracking-tighter: -0.03em;
-
-  /* ---- Spacing Scale ---------------------------------------------------- */
+  --tracking-tight: 0.02em;
+  --tracking-tighter: 0.01em;
   --space-1: 0.25rem;   /* 4px */
   --space-2: 0.5rem;    /* 8px */
   --space-3: 0.75rem;   /* 12px */
@@ -202,24 +160,15 @@
 
   /* ---- Border Radius ---------------------------------------------------- */
   --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-full: 9999px;
+  --radius-md: 4px;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-full: 4px;
 
-  /* ---- Elevation --------------------------------------------------------
-     Navy-tinted rather than pure black, and roughly a quarter of the old
-     alphas. The dark theme used rgba(0,0,0,0.5–0.78) plus an
-     `inset 0 1px 0 rgba(255,255,255,…)` top highlight to fake brushed metal
-     catching a lamp; on white the inset does nothing and black at that weight
-     reads as dirt. A tinted, wider, much lighter shadow is what makes light
-     UI feel expensive. */
-  --shadow-sm: 0 1px 2px rgba(15, 39, 66, 0.06);
-  --shadow-md: 0 2px 4px rgba(15, 39, 66, 0.06), 0 6px 16px rgba(15, 39, 66, 0.08);
-  --shadow-lg: 0 4px 8px rgba(15, 39, 66, 0.06), 0 14px 32px rgba(15, 39, 66, 0.10);
-  --shadow-xl: 0 8px 16px rgba(15, 39, 66, 0.08), 0 28px 64px rgba(15, 39, 66, 0.14);
-
-  /* ---- Transitions ------------------------------------------------------ */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
   --transition-fast: 150ms ease;
   --transition-base: 250ms ease;
   --transition-slow: 350ms ease;
