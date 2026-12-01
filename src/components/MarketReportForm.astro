@@ -19,7 +19,6 @@ interface Props {
   formName?: string;
   lastUpdated?: string;
   priceChangeYoY?: number | null;
-  marketType?: 'seller' | 'buyer' | 'balanced';
   intent?: 'selling' | 'buying';  // 'buying' renders the buyer home-search variant
   prefillTown?: string;   // Pre-filled town name for zip code pages
   prefillZipcode?: string; // Pre-filled zip code for zip code pages
@@ -31,7 +30,6 @@ const {
   formName = 'market-report',
   lastUpdated,
   priceChangeYoY,
-  marketType,
   intent = 'selling',
   prefillTown = '',
   prefillZipcode = ''

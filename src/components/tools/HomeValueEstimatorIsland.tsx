@@ -18,10 +18,10 @@ interface Props {
 }
 
 const PROPERTY_TYPES = [
-  { value: 'single-family', label: 'Single Family', icon: '🏠' },
-  { value: 'townhouse', label: 'Townhouse', icon: '🏘️' },
-  { value: 'condo', label: 'Condo', icon: '🏢' },
-  { value: 'multi-family', label: 'Multi-Family', icon: '🏗️' },
+  { value: 'single-family', label: 'Single Family' },
+  { value: 'townhouse', label: 'Townhouse' },
+  { value: 'condo', label: 'Condo' },
+  { value: 'multi-family', label: 'Multi-Family' },
 ];
 
 const BED_OPTIONS = ['1', '2', '3', '4', '5+'];
@@ -46,7 +46,6 @@ const s = {
     fontWeight: active ? 600 : 400,
     color: active ? theme.textPrimary : theme.textSecondary,
   }),
-  optionIcon: { display: 'block', fontSize: '1.5rem', marginBottom: '0.25rem' },
   pillRow: { display: 'flex', flexWrap: 'wrap' as const, gap: '0.5rem', marginBottom: '1.25rem' },
   pill: (active: boolean) => ({ fontFamily: theme.fontUi,
     padding: '0.5rem 1rem',
@@ -179,7 +178,6 @@ export default function HomeValueEstimatorIsland({ mappings, zipcodes }: Props) 
                 onClick={() => setPropType(pt.value)}
                 style={s.option(propType === pt.value)}
               >
-                <span style={s.optionIcon}>{pt.icon}</span>
                 {pt.label}
               </button>
             ))}

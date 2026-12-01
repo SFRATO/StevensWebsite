@@ -1,10 +1,9 @@
 ---
 /**
  * TownPreviewCard Component
- * Card showing town name, median price, YoY change, and market type badge
+ * Card showing town name, median price and YoY change
  * Used in areas page directory and Movers & Shakers sections
  */
-import MarketTypeBadge from './MarketTypeBadge.astro';
 import TrendIndicator from './TrendIndicator.astro';
 import { getTownSlug } from '../data/town-mappings';
 
@@ -14,7 +13,6 @@ interface Props {
   county: string;
   medianPrice: number | null;
   priceYoY: number | null;
-  marketType: 'seller' | 'buyer' | 'balanced';
   /** Optional: highlight a specific metric (for Movers & Shakers) */
   highlightMetric?: 'price' | 'dom' | 'inventory';
   highlightValue?: number | null;
@@ -27,7 +25,6 @@ const {
   county,
   medianPrice,
   priceYoY,
-  marketType,
   highlightMetric,
   highlightValue,
   highlightLabel,
@@ -49,14 +46,13 @@ const href = `/market/${countySlug}/${getTownSlug(name)}/`;
 <a href={href} class="town-card">
   <div class="card-header">
     <span class="town-name">{name}</span>
-    <MarketTypeBadge type={marketType} size="sm" />
   </div>
 
   <div class="card-body">
     {highlightMetric && highlightValue !== undefined ? (
       <div class="highlight-metric">
         <span class="metric-value">
-          {highlightMetric === 'dom' ? `${highlightValue} days` : highlightMetric === 'price' ? formatCurrency(highlightValue) : `${highlightValue}%`}
+          {highlightMetric === 'dom' ? `${highlightValue} days` : `${highlightValue !== null && highlightValue > 0 ? '+' : ''}${highlightValue?.toFixed(1)}%`}
         </span>
         {highlightLabel && <span class="metric-label">{highlightLabel}</span>}
       </div>

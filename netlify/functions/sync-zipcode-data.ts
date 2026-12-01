@@ -43,7 +43,7 @@ interface ZipRecord {
   homes_sold: number | null;
   homes_sold_yoy: number | null;
   sold_above_list_pct: number | null;
-  market_type: "seller" | "buyer" | "balanced";
+  market_type: "seller" | "buyer" | "balanced" | "unknown";
   trend_direction: string;
   ai_insight?: string;
   nearby_zips: string[];
@@ -88,7 +88,8 @@ const handler: Handler = async (event: HandlerEvent) => {
     homes_sold: zip.homes_sold,
     homes_sold_yoy: zip.homes_sold_yoy,
     sold_above_list_pct: zip.sold_above_list_pct,
-    market_type: zip.market_type,
+    // The database enum has no "unknown"; null means not classified.
+    market_type: zip.market_type === "unknown" ? null : zip.market_type,
     trend_direction: zip.trend_direction,
     ai_insight: zip.ai_insight || null,
     nearby_zips: zip.nearby_zips,

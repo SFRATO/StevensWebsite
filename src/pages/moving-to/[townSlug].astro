@@ -21,7 +21,6 @@ interface ZipData {
   median_sale_price_yoy: number | null;
   median_dom: number | null;
   inventory: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
   sold_above_list_pct: number | null;
 }
 
@@ -61,9 +60,9 @@ const faqs = [
   },
   {
     question: `How competitive is the housing market in ${townName}, NJ?`,
-    answer: zipData
-      ? `${townName} is currently a ${zipData.market_type}'s market. Homes are selling in a median of ${zipData.median_dom !== null ? `${Math.round(zipData.median_dom)} days` : 'N/A'}, and ${zipData.sold_above_list_pct !== null ? `${zipData.sold_above_list_pct.toFixed(0)}% of homes sell at or above asking price` : 'competition varies by neighborhood'}.`
-      : `Contact Steven Frato for current market conditions in ${townName}.`,
+    answer: zipData && zipData.median_dom !== null
+      ? `Homes in ${townName} are selling in a median of ${Math.round(zipData.median_dom)} days${zipData.sold_above_list_pct !== null ? `, and ${zipData.sold_above_list_pct.toFixed(0)}% of homes sell above asking price` : ''}.`
+      : `Contact Steven Frato for current figures in ${townName}.`,
   },
   {
     question: `What is the commute like from ${townName}, NJ?`,
@@ -122,20 +121,11 @@ const metaDesc = `${townName}, NJ city guide: schools, commute, neighborhoods, a
               {zipData.median_dom !== null && (
                 <div class="snap-stat">
                   <div class="snap-val">{Math.round(zipData.median_dom)} days</div>
-                  <div class="snap-label">Avg. Days on Market</div>
+                  <div class="snap-label">Median Days on Market</div>
                 </div>
               )}
-              <div class="snap-stat">
-                <div class="snap-val" style="text-transform: capitalize;">{zipData.market_type}'s</div>
-                <div class="snap-label">Market Type</div>
-              </div>
             </div>
             <p class="market-note">
-              {zipData.market_type === 'seller'
-                ? `${townName} is currently a seller's market — if you're buying, expect competition and act quickly when you find the right home.`
-                : zipData.market_type === 'buyer'
-                ? `${townName} currently has more available inventory, giving buyers more options and negotiating power.`
-                : `${townName} has a balanced market — buyers and sellers are on relatively equal footing.`}
               <a href={`/market/${countySlug}/${slug}/`}>See full market data →</a>
             </p>
           </div>
@@ -144,7 +134,6 @@ const metaDesc = `${townName}, NJ city guide: schools, commute, neighborhoods, a
         <div class="guide-section">
           <h2>Commute from {townName}</h2>
           <div class="info-card commute-card">
-            <div class="info-icon">🚗</div>
             <p>{guide.commute}</p>
           </div>
         </div>
@@ -152,7 +141,6 @@ const metaDesc = `${townName}, NJ city guide: schools, commute, neighborhoods, a
         <div class="guide-section">
           <h2>Schools in {townName}</h2>
           <div class="info-card">
-            <div class="info-icon">🎓</div>
             <p>{guide.schoolNote}</p>
             <p class="disclaimer">For the most current ratings and school boundary information, check the New Jersey Department of Education website or contact the school district directly.</p>
           </div>
@@ -161,7 +149,6 @@ const metaDesc = `${townName}, NJ city guide: schools, commute, neighborhoods, a
         <div class="guide-section">
           <h2>Lifestyle & Community</h2>
           <div class="info-card">
-            <div class="info-icon">🏘️</div>
             <p>{guide.lifestyle}</p>
           </div>
         </div>
@@ -211,7 +198,6 @@ const metaDesc = `${townName}, NJ city guide: schools, commute, neighborhoods, a
         formName="market-report"
         lastUpdated={DATA_FRESHNESS}
         priceChangeYoY={zipData?.median_sale_price_yoy}
-        marketType={zipData?.market_type}
         prefillTown={townName}
         prefillZipcode={zipcode}
       />
@@ -312,7 +298,6 @@ const metaDesc = `${townName}, NJ city guide: schools, commute, neighborhoods, a
     gap: var(--space-3);
   }
 
-  .info-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
 
   .info-card p { margin: 0 0 var(--space-2); color: var(--text-secondary); line-height: 1.7; font-size: var(--text-sm); }
   .info-card p:last-child { margin: 0; }

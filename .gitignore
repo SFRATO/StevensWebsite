@@ -35,3 +35,6 @@ data/raw/
 
 # Gated downloads. Local master copies only: the repository is public.
 private/
+
+# design-check scratch (screenshots, Chrome profiles)
+.taste-skill/

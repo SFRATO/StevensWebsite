@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+// Attribution required by each photograph's Creative Commons licence.
+const photos = [
+  {
+    title: 'Downtown Mount Holly, NJ, High Street',
+    author: 'Mr. Matt\u00e9',
+    licence: 'CC BY-SA 3.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Downtown_Mount_Holly,_NJ,_High_Street.jpg',
+  },
+  {
+    title: 'Nassau Hall, Princeton University',
+    author: 'Daderot',
+    licence: 'CC0 1.0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Nassau_Hall_-_Princeton_University_-_Princeton,_NJ_-_DSC00807.jpg',
+  },
+  {
+    title: 'Brainerd Lake, Cranbury, NJ',
+    author: 'Mr. Matt\u00e9',
+    licence: 'CC BY 3.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/3.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Brainerd_Lake,_Cranbury,_NJ.jpg',
+  },
+];
+---
+
+<BaseLayout title="Photo Credits" description="Credits and licences for the photographs on this website." noindex={true}>
+  <section class="tile">
+    <div class="container credits">
+      <h1>Photo credits</h1>
+      <p>Photographs from Wikimedia Commons, resized and compressed for the web. They are cropped on screen to fit the layout. The Mount Holly image stays available under its CC BY-SA 3.0 licence.</p>
+      <ul>
+        {photos.map((p) => (
+          <li>
+            <a href={p.source} rel="noopener">{p.title}</a> by {p.author},
+            <a href={p.licenceUrl} rel="license noopener">{p.licence}</a>.
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .credits { max-width: 720px; }
+  li { margin-bottom: var(--space-4); }
+</style>

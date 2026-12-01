@@ -46,43 +46,72 @@ const {
   showDescriptor = false,
   class: className = '',
 } = Astro.props;
+
+// Real's official outline logo (transparent background): black on light
+// surfaces, white on navy. Never trim (the edge is the logo's frame), recolour or redraw.
+const logoSrc = `/images/brand/real-logo-${inverse ? 'white' : 'black'}.png`;
 ---
 
 <div class:list={['lockup', `lockup-${size}`, inverse && 'lockup-inverse', className]}>
-  {link ? (
-    <a class="lockup-brokerage" href={BROKERAGE_URL} target="_blank" rel="noopener">
-      {BROKERAGE_NAME}
-    </a>
-  ) : (
-    <span class="lockup-brokerage">{BROKERAGE_NAME}</span>
-  )}
+  {/* The logo alone does not identify the broker (Real's own compliance note),
+      so the registered business name is always set in text beside it. */}
+  <img class="lockup-logo" src={logoSrc} alt="" width="600" height="276" />
 
-  {showDescriptor && <span class="lockup-descriptor">{BROKERAGE_DESCRIPTOR}</span>}
+  <span class="lockup-text">
+    {link ? (
+      <a class="lockup-brokerage" href={BROKERAGE_URL} target="_blank" rel="noopener">
+        {BROKERAGE_NAME}
+      </a>
+    ) : (
+      <span class="lockup-brokerage">{BROKERAGE_NAME}</span>
+    )}
 
-  <span class="lockup-agent">{AGENT_NAME}</span>
-  <span class="lockup-license">Licensed {LICENSE_TYPE}</span>
+    {showDescriptor && <span class="lockup-descriptor">{BROKERAGE_DESCRIPTOR}</span>}
+
+    <span class="lockup-agent">{AGENT_NAME}</span>
+    <span class="lockup-license">Licensed {LICENSE_TYPE}</span>
+  </span>
 </div>
 
 <style>
+  /* Logo first, the salesperson's details beside it (beneath it at `lg`). */
   .lockup {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
     line-height: 1.15;
   }
 
-  /* The brokerage is deliberately the largest and heaviest element here.
-     See the compliance note in the component docblock. */
+  /* The brokerage (logo plus name) is deliberately the most prominent thing
+     here. See the compliance note in the component docblock. */
   .lockup-brokerage {
     font-family: var(--font-heading);
     font-weight: 800;
     letter-spacing: var(--tracking-tight);
     text-transform: uppercase;
+    white-space: nowrap;
     color: var(--text-primary);
     text-decoration: none;
   }
 
-  a.lockup-brokerage:hover {
-    color: var(--navy-700);
+  a.lockup-brokerage:hover { color: var(--navy-700); }
+
+  .lockup-logo {
+    display: block;
+    flex: none;
+    width: auto;
+    max-width: none;
+  }
+
+  .lockup-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .lockup-lg {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .lockup-descriptor {
@@ -105,19 +134,22 @@ const {
     text-transform: uppercase;
   }
 
-  /* --- sizes. The ratio between brokerage and agent is the compliance-bearing
-         part; the absolute sizes are free to change. -------------------------- */
+  /* --- sizes. The brokerage name staying larger than the agent's name is the
+         compliance-bearing part; the absolute sizes are free to change. ------ */
 
-  .lockup-sm .lockup-brokerage { font-size: var(--text-lg); }
-  .lockup-sm .lockup-agent { font-size: var(--text-xs); }
+  .lockup-sm .lockup-logo { height: 44px; }
+  .lockup-sm .lockup-brokerage { font-size: 1rem; }
+  .lockup-sm .lockup-agent { font-size: 0.75rem; }
   .lockup-sm .lockup-license,
   .lockup-sm .lockup-descriptor { font-size: 0.625rem; }
 
-  .lockup-md .lockup-brokerage { font-size: var(--text-xl); }
-  .lockup-md .lockup-agent { font-size: var(--text-sm); }
+  .lockup-md .lockup-logo { height: 56px; }
+  .lockup-md .lockup-brokerage { font-size: 1.125rem; }
+  .lockup-md .lockup-agent { font-size: 0.8125rem; }
   .lockup-md .lockup-license,
-  .lockup-md .lockup-descriptor { font-size: var(--text-xs); }
+  .lockup-md .lockup-descriptor { font-size: 0.6875rem; }
 
+  .lockup-lg .lockup-logo { height: 72px; }
   .lockup-lg .lockup-brokerage { font-size: var(--text-2xl); }
   .lockup-lg .lockup-agent { font-size: var(--text-base); }
   .lockup-lg .lockup-license,
@@ -127,6 +159,7 @@ const {
 
   .lockup-inverse .lockup-brokerage { color: var(--text-on-inverse); }
   .lockup-inverse a.lockup-brokerage:hover { color: var(--brand-sky); }
+
   .lockup-inverse .lockup-agent { color: var(--text-secondary-inverse); }
   .lockup-inverse .lockup-license,
   .lockup-inverse .lockup-descriptor { color: var(--text-muted-inverse); }

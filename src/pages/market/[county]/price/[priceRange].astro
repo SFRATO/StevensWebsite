@@ -14,7 +14,6 @@ interface ZipData {
   county: string;
   median_sale_price: number | null;
   median_dom: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
   inventory: number | null;
   period_end: string;
 }
@@ -133,7 +132,6 @@ const schema = [
               <div class="result-town">{town}</div>
               <div class="result-price">{fmtCurrency(z.median_sale_price)}</div>
               <div class="result-meta">
-                <span class={`badge badge-${z.market_type}`}>{z.market_type}'s market</span>
                 {z.median_dom !== null && <span class="dom">{Math.round(z.median_dom)}d on market</span>}
               </div>
             </a>
@@ -176,14 +174,10 @@ const schema = [
   @media (max-width: 480px) { .results-grid { grid-template-columns: 1fr; } }
 
   .result-card { display: flex; flex-direction: column; gap: 0.5rem; padding: var(--space-4); background: var(--surface-1); border: 1px solid var(--rule); border-radius: var(--radius-lg); text-decoration: none; transition: all 0.2s; }
-  .result-card: hover { border-color: var(--text-primary); box-shadow: none; transform: translateY(-1px); }
+  .result-card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .result-town { font-weight: 700; color: var(--text-primary); font-size: var(--text-base); }
   .result-price { font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-size: 1.25rem; font-weight: 700; color: var(--text-primary); }
   .result-meta { display: flex; gap: 0.5rem; align-items: center; font-size: 0.75rem; flex-wrap: wrap; }
-  .badge { padding: 0.2rem 0.5rem; border-radius: var(--radius-full); font-weight: 600; text-transform: capitalize; }
-  .badge-seller { background: var(--surface-sunken); color: var(--accent-green); }
-  .badge-buyer { background: var(--surface-sunken); color: var(--text-primary); }
-  .badge-balanced { background: var(--accent-wash); color: var(--text-secondary); }
   .dom { color: var(--text-secondary); }
 
   .price-bands { padding: var(--space-6) 0; border-top: 1px solid var(--rule); }

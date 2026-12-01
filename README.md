@@ -74,17 +74,12 @@ The site generates programmatic SEO pages for:
 ### Data Pipeline
 
 ```bash
-# Fetch raw data from Redfin
-npm run data:fetch
+# Download, check and write the latest Redfin figures (about 2 minutes).
+# GitHub Actions also runs this on the 8th and 18th of each month.
+npm run data:update
 
-# Process and filter for NJ
-npm run data:process
-
-# Generate AI insights (requires ANTHROPIC_API_KEY)
+# Optional AI commentary (requires ANTHROPIC_API_KEY; not run automatically)
 npm run data:insights
-
-# Run all data tasks
-npm run data:all
 ```
 
 ## Environment Variables
@@ -150,8 +145,9 @@ Manual trigger available in GitHub Actions UI.
 
 ### Adding a New Market Page
 
-1. Add county/zip to `data/scripts/process-data.ts`
-2. Run `npm run data:all`
+1. Add the ZIP to `data/processed/zipcodes.json` (new counties also go in
+   `data/scripts/update-market-data.ts`)
+2. Run `npm run data:update`
 3. Pages are auto-generated from JSON data
 
 ### Modifying Email Templates

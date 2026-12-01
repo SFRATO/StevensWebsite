@@ -8,7 +8,6 @@ import MarketHero from '@components/MarketHero.astro';
 import MarketCard from '@components/MarketCard.astro';
 import TrendIndicator from '@components/TrendIndicator.astro';
 import MarketReportForm from '@components/MarketReportForm.astro';
-import UrgencyBanner from '@components/UrgencyBanner.astro';
 import { generateBreadcrumbSchema, generateMarketDataSchema, generateFAQSchema } from '@utils/schema';
 import { getTownsByZipcode, getTownSlug } from '../../data/town-mappings';
 
@@ -39,8 +38,9 @@ interface ZipData {
   homes_sold: number | null;
   homes_sold_yoy: number | null;
   sold_above_list_pct: number | null;
+  sale_to_list_pct: number | null;
   price_drops_pct: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
+  market_type: MarketType;
   trend_direction: 'up' | 'down' | 'stable';
   nearby_zips: string[];
   ai_insight?: string;
@@ -91,9 +91,7 @@ const formatCurrency = (value: number | null): string => {
 };
 
 // Calculate sale-to-list ratio
-const saleToListRatio = (zipData.median_sale_price && zipData.median_list_price)
-  ? (zipData.median_sale_price / zipData.median_list_price * 100)
-  : null;
+const saleToListRatio = zipData.sale_to_list_pct;
 
 // Get current month/year for title
 const currentDate = new Date();
@@ -111,25 +109,15 @@ const heroSubtitleParts: string[] = [];
 if (zipData.median_sale_price) {
   heroSubtitleParts.push(formatCurrency(zipData.median_sale_price) + ' median');
 }
-if (zipData.market_type) {
-  const marketLabels = { seller: "Seller's Market", buyer: "Buyer's Market", balanced: "Balanced Market" };
-  heroSubtitleParts.push(marketLabels[zipData.market_type]);
-}
 if (zipData.median_dom) {
-  heroSubtitleParts.push(`${Math.round(zipData.median_dom)} days average`);
+  heroSubtitleParts.push(`${Math.round(zipData.median_dom)} days median`);
 }
 const heroSubtitle = heroSubtitleParts.join(' | ');
 
 // Generate dynamic context for lead form
 const getFormContext = (): string | null => {
-  if (zipData.market_type === 'seller' && zipData.median_dom && zipData.median_dom < 30) {
-    return `Homes here are selling in just ${Math.round(zipData.median_dom)} days on average`;
-  }
   if (zipData.median_sale_price_yoy && zipData.median_sale_price_yoy > 5) {
     return `Prices are up ${zipData.median_sale_price_yoy.toFixed(1)}% from last year`;
-  }
-  if (zipData.market_type === 'seller') {
-    return `Currently a seller's market with strong demand`;
   }
   return null;
 };
@@ -152,26 +140,9 @@ const marketDataSchema = generateMarketDataSchema({
   inventory: zipData.inventory,
 });
 
-// Generate FAQ schema for "Is Now a Good Time to Sell?" section
+// FAQ schema
 const faqContent = (() => {
   const faqs = [];
-
-  if (zipData.market_type === 'seller') {
-    faqs.push({
-      question: `Is now a good time to sell my home in ${townDisplayName}?`,
-      answer: `Yes, ${townDisplayName} is currently a seller's market with only ${zipData.months_of_supply?.toFixed(1) || 'low'} months of supply and ${zipData.sold_above_list_pct?.toFixed(0) || 'many'}% of homes selling above asking price. Sellers have strong negotiating power right now.`,
-    });
-  } else if (zipData.market_type === 'buyer') {
-    faqs.push({
-      question: `Is now a good time to sell my home in ${townDisplayName}?`,
-      answer: `${townDisplayName} is currently a buyer's market with higher inventory levels. Sellers should focus on competitive pricing and property presentation to stand out. Well-priced homes are still selling successfully.`,
-    });
-  } else {
-    faqs.push({
-      question: `Is now a good time to sell my home in ${townDisplayName}?`,
-      answer: `${townDisplayName} has a balanced market, giving neither buyers nor sellers a distinct advantage. Strategic pricing and timing are important for maximizing your sale price.`,
-    });
-  }
 
   faqs.push({
     question: `What is the median home price in ${townDisplayName}?`,
@@ -181,7 +152,7 @@ const faqContent = (() => {
   if (zipData.median_dom) {
     faqs.push({
       question: `How long do homes take to sell in ${townDisplayName}?`,
-      answer: `Homes in ${townDisplayName} typically sell in ${Math.round(zipData.median_dom)} days on average.`,
+      answer: `Homes in ${townDisplayName} sell in a median of ${Math.round(zipData.median_dom)} days.`,
     });
   }
 
@@ -194,7 +165,12 @@ const combinedSchema = [breadcrumbSchema, marketDataSchema, faqSchema];
 
 // Page meta
 const title = `${locationName}, NJ Housing Market | ${currentMonthYear}`;
-const description = `${locationName} real estate market: median price ${formatCurrency(zipData.median_sale_price)}, ${zipData.inventory ?? 'N/A'} homes for sale, ${zipData.median_dom ?? 'N/A'} days on market. Part of ${zipData.county}.`;
+const descriptionFacts = [
+  zipData.median_sale_price !== null && `median price ${formatCurrency(zipData.median_sale_price)}`,
+  zipData.inventory !== null && `${zipData.inventory} ${zipData.inventory === 1 ? 'home' : 'homes'} for sale`,
+  zipData.median_dom !== null && `median ${Math.round(zipData.median_dom)} days on market`,
+].filter(Boolean);
+const description = `${locationName} real estate market${descriptionFacts.length ? `: ${descriptionFacts.join(', ')}` : ''}. Part of ${zipData.county}.`;
 
 ---
 
@@ -204,7 +180,6 @@ const description = `${locationName} real estate market: median price ${formatCu
     subtitle={heroSubtitle}
     location={`${zipData.zipcode}, ${zipData.county}`}
     lastUpdated={DATA_FRESHNESS}
-    marketType={zipData.market_type}
   />
 
   <!-- Breadcrumb Navigation -->
@@ -218,16 +193,6 @@ const description = `${locationName} real estate market: median price ${formatCu
     </div>
   </nav>
 
-  <!-- Urgency Banner -->
-  <div class="container" style="padding-top: var(--space-4);">
-    <UrgencyBanner
-      location={townDisplayName}
-      lastUpdated={DATA_FRESHNESS}
-      priceChangeYoY={zipData.median_sale_price_yoy}
-      marketType={zipData.market_type}
-    />
-  </div>
-
   <!-- Market Snapshot -->
   <section class="market-snapshot">
     <div class="container">
@@ -240,7 +205,7 @@ const description = `${locationName} real estate market: median price ${formatCu
           icon="price"
         />
         <MarketCard
-          label="Active Listings"
+          label="Homes for Sale"
           value={zipData.inventory?.toString() ?? 'N/A'}
           change={zipData.inventory_yoy}
           icon="inventory"
@@ -249,6 +214,7 @@ const description = `${locationName} real estate market: median price ${formatCu
           label="Days on Market"
           value={zipData.median_dom ? `${zipData.median_dom} days` : 'N/A'}
           change={zipData.median_dom_yoy}
+          changeUnit="days"
           icon="time"
         />
         <MarketCard
@@ -281,7 +247,7 @@ const description = `${locationName} real estate market: median price ${formatCu
             )}
             {zipData.homes_sold !== null && (
               <li>
-                <span class="label">Homes Sold (Monthly)</span>
+                <span class="label">Homes Sold (3 Months)</span>
                 <span class="value">
                   {zipData.homes_sold}
                   {zipData.homes_sold_yoy !== null && (
@@ -313,53 +279,12 @@ const description = `${locationName} real estate market: median price ${formatCu
           </ul>
         </div>
 
-        <!-- Is Now a Good Time? -->
-        <div class="detail-card highlight">
-          <h3>Is Now a Good Time to Sell?</h3>
-          <div class="recommendation">
-            {zipData.market_type === 'seller' && (
-              <>
-                <div class="rec-badge positive">Favorable Conditions</div>
-                <p>
-                  With only {zipData.months_of_supply?.toFixed(1)} months of supply and
-                  {zipData.sold_above_list_pct?.toFixed(0)}% of homes selling above asking,
-                  sellers currently have strong negotiating power in {locationName}.
-                </p>
-                <p class="urgency-note">
-                  <strong>Consider:</strong> Market supply is {zipData.inventory_yoy && zipData.inventory_yoy > 0 ? 'increasing' : 'decreasing'} — conditions may shift.
-                </p>
-              </>
-            )}
-            {zipData.market_type === 'buyer' && (
-              <>
-                <div class="rec-badge cautious">Consider Timing</div>
-                <p>
-                  With higher inventory levels, sellers should focus on competitive pricing
-                  and property presentation to stand out in the current market.
-                </p>
-                <p class="urgency-note">
-                  <strong>Strategy matters:</strong> Well-priced homes are still selling — get the data to price competitively.
-                </p>
-              </>
-            )}
-            {zipData.market_type === 'balanced' && (
-              <>
-                <div class="rec-badge neutral">Balanced Market</div>
-                <p>
-                  The {locationName} market is balanced, giving neither buyers nor sellers
-                  a distinct advantage. Strategic pricing and timing remain important.
-                </p>
-                <p class="urgency-note">
-                  <strong>Opportunity:</strong> Balanced markets reward well-prepared sellers with accurate pricing data.
-                </p>
-              </>
-            )}
-            <a href="#lead-capture" class="btn btn-primary btn-block">
-              See What Your Home Could Sell For
-            </a>
-          </div>
-        </div>
       </div>
+      <p class="data-note">
+        {zipData.median_sale_price === null
+          ? `Redfin has no current figures for ZIP ${zipData.zipcode}. `
+          : `ZIP ${zipData.zipcode} figures from Redfin, based on the latest three months of data and updated monthly. `}
+      </p>
     </div>
   </section>
 
@@ -399,7 +324,6 @@ const description = `${locationName} real estate market: median price ${formatCu
         townName={townDisplayName}
         lastUpdated={DATA_FRESHNESS}
         priceChangeYoY={zipData.median_sale_price_yoy}
-        marketType={zipData.market_type}
         prefillTown={townDisplayName}
         prefillZipcode={zipData.zipcode}
       />
@@ -514,6 +438,8 @@ const description = `${locationName} real estate market: median price ${formatCu
 
   .details-grid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: var(--space-6);
   }
 
@@ -565,63 +491,7 @@ const description = `${locationName} real estate market: median price ${formatCu
     gap: var(--space-2);
   }
 
-  .detail-card.highlight {
-    border: 2px solid var(--rule-strong);
-  }
-
-  .recommendation {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .rec-badge {
-    display: inline-block;
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-full);
-    font-size: var(--text-sm);
-    font-weight: var(--font-semibold);
-    width: fit-content;
-  }
-
-  .rec-badge.positive {
-    background: var(--surface-sunken);
-    color: var(--accent-green);
-  }
-
-  .rec-badge.cautious {
-    background: var(--surface-sunken);
-    color: var(--text-primary);
-  }
-
-  .rec-badge.neutral {
-    background: var(--accent-wash-strong);
-    color: var(--text-primary);
-  }
-
-  .recommendation p {
-    color: var(--text-secondary);
-    line-height: var(--leading-relaxed);
-  }
-
-  .urgency-note {
-    font-size: var(--text-sm);
-    padding: var(--space-3);
-    background: var(--accent-wash-strong);
-    border-radius: var(--radius-sm);
-    margin-top: var(--space-2);
-  }
-
-  .urgency-note strong {
-    color: var(--text-primary);
-  }
-
-  .recommendation .btn-block {
-    display: block;
-    width: 100%;
-    text-align: center;
-    margin-top: var(--space-4);
-  }
+  .data-note { margin: var(--space-5) 0 0; font-size: var(--text-xs); color: var(--text-muted); }
 
   /* AI Insight */
   .ai-insight {
@@ -812,4 +682,8 @@ const description = `${locationName} real estate market: median price ${formatCu
   /* Phone widths: let card rows wrap instead of widening the page. */
   .zip-card, .nearby-card { min-width: 0; }
   .zip-header, .zip-stats, .zip-info, .zip-price { flex-wrap: wrap; column-gap: var(--space-2); }
+
+  /* One metrics card, centred. */
+  .detail-card { grid-column: 1 / -1; width: 100%; max-width: 640px; justify-self: center; }
+  .data-note { max-width: 640px; margin-left: auto; margin-right: auto; text-align: center; }
 </style>

@@ -23,7 +23,6 @@ interface ZipData {
   inventory_yoy: number | null;
   sold_above_list_pct: number | null;
   months_of_supply: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
   trend_direction: 'up' | 'down' | 'stable';
 }
 
@@ -98,11 +97,6 @@ function compareNarrative(): string {
     const faster = zipA.median_dom < zipB.median_dom ? pair.townA : pair.townB;
     text += `${faster} has a faster market with homes selling more quickly. `;
   }
-  if (zipA.market_type !== zipB.market_type) {
-    text += `${pair.townA} is a ${zipA.market_type}'s market while ${pair.townB} is a ${zipB.market_type}'s market.`;
-  } else {
-    text += `Both are ${zipA.market_type}'s markets.`;
-  }
   return text;
 }
 
@@ -136,7 +130,7 @@ const schema = [
 ];
 
 const metaTitle = `${pair.townA} vs ${pair.townB} NJ Real Estate | ${pair.county} Comparison ${currentYear}`;
-const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See side-by-side: median prices, days on market, market type, and price trends. ${pair.county}.`;
+const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See side-by-side: median prices, days on market, homes for sale, and price trends. ${pair.county}.`;
 ---
 
 <BaseLayout title={metaTitle} description={metaDesc} schema={schema}>
@@ -199,16 +193,9 @@ const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See
           winLabel: 'More competitive',
         },
         {
-          label: 'Active Listings',
+          label: 'Homes for Sale',
           valA: zipA?.inventory?.toString() ?? 'N/A',
           valB: zipB?.inventory?.toString() ?? 'N/A',
-          winner: 'tie' as WinSide,
-          winLabel: '',
-        },
-        {
-          label: 'Market Type',
-          valA: zipA ? `${zipA.market_type}'s market` : 'N/A',
-          valB: zipB ? `${zipB.market_type}'s market` : 'N/A',
           winner: 'tie' as WinSide,
           winLabel: '',
         },
@@ -318,7 +305,7 @@ const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See
     transition: background 0.2s;
   }
 
-  .town-header: hover { background: var(--text-primary); }
+  .town-header:hover { text-decoration: underline; }
 
   .town-header.town-b { background: var(--ink-800); }
   .town-header.town-b:hover { background: var(--ink-850); }

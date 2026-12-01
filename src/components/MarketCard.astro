@@ -9,16 +9,20 @@ interface Props {
   value: string;
   change?: number | null;
   changeLabel?: string;
+  /** What the change is measured in. Days and months are not percentages. */
+  changeUnit?: 'percent' | 'days' | 'months';
   icon?: 'price' | 'inventory' | 'time' | 'sale';
 }
 
-const { label, value, change: rawChange, changeLabel, icon = 'price' } = Astro.props;
+const { label, value, change: rawChange, changeLabel, changeUnit = 'percent', icon = 'price' } = Astro.props;
 
 // Data-integrity guard (audit data-integrity P0): a YoY % below -100% is impossible
 // and above +300% is almost certainly a source-data artifact — suppress it (so the
 // arrow, trend class, and label all read 'N/A') rather than render "-1700% YoY".
 const change: number | null | undefined =
-  typeof rawChange === 'number' && (rawChange < -100 || rawChange > 300) ? null : rawChange;
+  changeUnit === 'percent' && typeof rawChange === 'number' && (rawChange < -100 || rawChange > 300)
+    ? null
+    : rawChange;
 
 const icons = {
   price: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
@@ -37,6 +41,8 @@ const getTrendClass = (val: number | null | undefined): string => {
 const formatChange = (val: number | null | undefined): string => {
   if (val === null || val === undefined) return 'N/A';
   const sign = val >= 0 ? '+' : '';
+  if (changeUnit === 'days') return `${sign}${Math.round(val)} days`;
+  if (changeUnit === 'months') return `${sign}${val.toFixed(1)} mo`;
   return `${sign}${val.toFixed(1)}%`;
 };
 ---
@@ -52,7 +58,7 @@ const formatChange = (val: number | null | undefined): string => {
     <div class="card-label">{label}</div>
     <div class="card-value">{value}</div>
 
-    {change !== undefined && (
+    {change !== undefined && change !== null && (
       <div class={`card-change ${getTrendClass(change)}`}>
         {change !== null && change > 0 && (
           <svg class="trend-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none">
@@ -167,4 +173,20 @@ const formatChange = (val: number | null | undefined): string => {
       font-size: var(--text-xl);
     }
   }
+
+  /* One centred figure per tile; the number does the work, so no icon. */
+  .market-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    height: 100%;
+    padding: var(--space-6) var(--space-3);
+    background: var(--surface-sunken);
+    text-align: center;
+  }
+
+  .market-card:hover { transform: none; }
+  .market-card .card-icon { display: none; }
+  .market-card .card-value { font-size: clamp(1.375rem, 3vw, 2.25rem); font-weight: 800; }
+  .market-card .card-change { background: transparent; }
 </style>

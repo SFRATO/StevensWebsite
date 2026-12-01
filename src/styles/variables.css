@@ -155,7 +155,7 @@
   --space-16: 8rem;     /* 128px */
 
   /* ---- Container -------------------------------------------------------- */
-  --container-max: 1280px;
+  --container-max: 1312px;
   --container-padding: var(--space-4);
 
   /* ---- Border Radius ---------------------------------------------------- */
@@ -192,6 +192,10 @@
      was guessing. Header.astro consumes this so the two cannot drift.
      -------------------------------------------------------------------- */
   --header-height: 72px;
+
+  /* Layout flow: full-width tiles, one idea each. */
+  --tile-gap: 12px;
+  --tile-pad: clamp(4rem, 8vw, 7.5rem);
 }
 
 /* Responsive Breakpoints (for media queries) */

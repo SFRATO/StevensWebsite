@@ -12,7 +12,6 @@ interface Town {
   county: string;
   medianPrice: number | null;
   priceYoY: number | null;
-  marketType: 'seller' | 'buyer' | 'balanced';
 }
 
 interface Props {
@@ -250,15 +249,6 @@ export default function TownSearchIsland({ towns }: Props) {
                         <span className="town-price">
                           {formatPrice(town.medianPrice)}
                         </span>
-                        <span
-                          className={`market-badge badge-${town.marketType}`}
-                        >
-                          {town.marketType === 'seller'
-                            ? "Seller's"
-                            : town.marketType === 'buyer'
-                              ? "Buyer's"
-                              : 'Balanced'}
-                        </span>
                       </div>
                     </li>
                   );
@@ -436,28 +426,9 @@ export default function TownSearchIsland({ towns }: Props) {
           font-size: 14px;
         }
 
-        .market-badge {
-          font-family: var(--font-ui);
-          font-size: 10px;
-          font-weight: 600;
-          padding: 2px 8px;
-          border-radius: var(--radius-full);
-        }
 
-        .badge-seller {
-          background: var(--surface-sunken);
-          color: var(--accent-green);
-        }
 
-        .badge-buyer {
-          background: var(--surface-sunken);
-          color: var(--text-primary);
-        }
 
-        .badge-balanced {
-          background: var(--accent-wash-strong);
-          color: var(--accent-bright);
-        }
 
         .no-results {
           font-family: var(--font-ui);

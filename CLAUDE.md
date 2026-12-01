@@ -47,9 +47,8 @@ src/
 
 data/
 ├── scripts/        # TypeScript data processing
-│   ├── fetch-data.ts      # Downloads Redfin TSV files
-│   ├── process-data.ts    # Filters for NJ, transforms to JSON
-│   └── generate-insights.ts  # Claude API for market commentary
+│   ├── update-market-data.ts  # Streams Redfin files into processed JSON
+│   └── generate-insights.ts   # Optional AI commentary (not run automatically)
 └── processed/      # Output JSON files (counties.json, zipcodes.json)
 
 netlify/functions/  # Serverless functions for form handling
@@ -57,10 +56,16 @@ netlify/functions/  # Serverless functions for form handling
 
 ### Data Flow
 
-1. **Data Fetch** (`data:fetch`): Downloads county and zip code market data from Redfin
-2. **Data Process** (`data:process`): Filters for NJ target areas, computes metrics
-3. **AI Insights** (`data:insights`): Generates unique market commentary per location
-4. **Page Generation**: Astro reads JSON and generates static pages at build time
+1. **Data update** (`data:update`): streams Redfin Data Center CSVs, keeps the three
+   counties (monthly) and tracked ZIPs (rolling 3 months), and writes nothing unless
+   its checks pass. If a download fails, check `redfin_data_center/index.json` for new paths.
+2. **Page generation**: Astro reads the JSON at build time.
+3. **Schedule**: `.github/workflows/update-market-data.yml` runs on the 8th and 18th.
+
+**Market labels** come only from `src/utils/marketType.ts`: under 4 months of supply is a
+seller's market, 4 to 6 balanced, over 6 buyer's. Fewer than 10 sales or no supply figure is
+`unknown`: never fall back to "balanced". `market_type` is null in Supabase for these.
+Percent changes arrive as percentages; day and month changes are days and months.
 
 ### Page Types
 
@@ -142,11 +147,23 @@ The site follows Steven's brand guide (Real Estate repo, `CLAUDE.md` and
 
 - h1-h3 are all caps, set globally in `global.css`.
 - Square corners (buttons and inputs 4px). No shadows or gradients.
+- The brokerage shows as Real's official outline logo (`public/images/brand/`, black on
+  light, white on navy) **plus** "Real Broker, LLC" in text: Real says the logo alone is
+  not compliant. Never trim the files (the outer edge is the logo's frame). Source: the Brand Elements portal linked from marketing.onereal.com.
+  Use `BrandLockup`. Do not show market-type labels (seller's/balanced/buyer's) on the site;
+  show the figures only.
 - Anything on navy takes the `.on-navy` class, which re-points the text tokens.
   White panels inside it take `.on-light`. Page heroes and the footer use it,
   and its h1 gets the short violet bar automatically.
 - Signal Blue fails contrast on navy and Sky fails on white; do not swap them.
 - Headshots use `.brand-frame` (white mat, offset outline).
+- Page flow is a stack of full-width tiles: `.tile` (+ `.tile-cloud` or `.on-navy`),
+  a centred `.tile-head`, `--tile-gap` between cards, and `.link-more` for the quiet
+  second action. Inner-page navy openings and FAQ lists are styled once in `global.css`.
+  The footer is light (Cloud).
+- County photos live in `public/images/places/`. They are Creative Commons: any change
+  to them must be reflected on `/photo-credits/`.
+- Do not brighten or retouch the headshot. The home page shows the original in `.brand-frame`.
 - Green and red are not market-direction colours. Red is for form errors.
 
 ### Component Styling Pattern
@@ -215,9 +232,9 @@ export { handler };
 
 ### Adding a New County
 
-1. Edit `COUNTY_ZIPS` in `data/scripts/process-data.ts`
-2. Add county name to `TARGET_COUNTIES` array
-3. Run `npm run data:all`
+1. Add the county to `COUNTIES` in `data/scripts/update-market-data.ts`
+2. Add its ZIP rows to `data/processed/zipcodes.json` (the tracked ZIP list)
+3. Run `npm run data:update`
 4. Pages auto-generate
 
 ### Modifying Market Card Display
@@ -248,9 +265,7 @@ npm run preview  # Preview production build
 ### Data Pipeline Testing
 
 ```bash
-npm run data:fetch    # Test Redfin download
-npm run data:process  # Test JSON generation
-# Check data/processed/*.json for output
+npm run data:update   # Download, check and write the latest figures (about 2 minutes)
 ```
 
 ## Environment Variables
@@ -355,8 +370,8 @@ Matomo is loaded site-wide via the **Matomo Tag Manager** container snippet in `
 1. **Static Generation**: Pages are built at build time. Data changes require rebuild + zipcode sync.
 2. **Netlify Functions**: Use esbuild bundler (configured in `netlify.toml`). `process-email-queue.ts` is a Scheduled Function (v2 API).
 3. **React Email**: Uses inline styles only - no external CSS
-4. **Data Files**: Raw TSV files are gitignored; processed JSON is committed
-5. **Market Types**: Determined by months of supply (<4 = seller, >6 = buyer)
+4. **Data Files**: Processed JSON is committed; source files are never saved
+5. **Market Types**: See `src/utils/marketType.ts` (<4 = seller, >6 = buyer, thin data = unknown)
 6. **No fake testimonials**: `TestimonialCard.astro` exists but only use with real client quotes Steven provides.
 7. **Town page routing**: All town cards/links use `/market/[county-slug]/[town-slug]/` — NOT `/market/[zipcode]/`. `TownPreviewCard`, `TownSearchIsland`, and `Footer` are all updated to use this pattern.
 

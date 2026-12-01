@@ -12,7 +12,6 @@ interface CountyData {
   region: string;
   slug: string;
   median_sale_price: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
 }
 
 const counties = countiesData as CountyData[];
@@ -103,7 +102,7 @@ const phoneHref = 'tel:+16094963330';
             Call {phone}
           </a>
           <a href="/contact/" class="btn btn-outline btn-large" id="ty-calendar-btn">
-            📅 Schedule a Consultation
+            Schedule a Consultation
           </a>
         </div>
 
@@ -117,43 +116,30 @@ const phoneHref = 'tel:+16094963330';
               class="referral-btn"
               id="ty-sms-referral"
             >
-              📱 Text a Friend
+              Text a Friend
             </a>
             <a
               href="mailto:?subject=Free%20NJ%20Home%20Value%20Report&body=I%20thought%20you%20might%20find%20this%20useful%20%E2%80%94%20I%20just%20got%20a%20free%20market%20report%20from%20a%20local%20NJ%20agent%3A%20stevenfrato.com"
               class="referral-btn"
               id="ty-email-referral"
             >
-              ✉️ Email a Friend
+              Email a Friend
             </a>
           </div>
         </div>
 
-        <!-- Market Urgency Note -->
-        {(() => {
-          const sellerCount = counties.filter((c) => c.market_type === 'seller').length;
-          return sellerCount > 0 && (
-            <div class="urgency-note">
-              <strong>{sellerCount} of 3</strong> counties we track are currently Seller's Markets. Conditions change — get your consultation while the market favors sellers.
-            </div>
-          );
-        })()}
       </div>
 
       <!-- Explore Markets Section -->
       <div class="explore-markets">
         <h2>Explore Market Data</h2>
-        <p>While you wait, explore current market conditions in your area:</p>
+        <p>While you wait, explore the latest figures for your area:</p>
 
         <div class="counties-grid">
           {counties.map((county) => (
             <a href={`/market/${county.slug}/`} class="county-card">
               <h3>{county.region}</h3>
               <span class="price">{formatCurrency(county.median_sale_price)}</span>
-              <span class={`market-badge badge-${county.market_type}`}>
-                {county.market_type === 'seller' ? "Seller's Market" :
-                 county.market_type === 'buyer' ? "Buyer's Market" : 'Balanced'}
-              </span>
             </a>
           ))}
         </div>
@@ -382,15 +368,6 @@ const phoneHref = 'tel:+16094963330';
   }
 
   /* Urgency Note */
-  .urgency-note {
-    margin-top: var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    background: var(--accent-wash);
-    border: 1px solid var(--rule-strong);
-    border-radius: var(--radius-md);
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-  }
 
   /* Explore Markets */
   .explore-markets {
@@ -452,28 +429,9 @@ const phoneHref = 'tel:+16094963330';
     color: var(--text-primary);
   }
 
-  .market-badge {
-    font-size: var(--text-xs);
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--radius-sm);
-    font-weight: var(--font-semibold);
-    text-transform: uppercase;
-  }
 
-  .badge-seller {
-    background-color: var(--surface-sunken);
-    color: var(--accent-green);
-  }
 
-  .badge-buyer {
-    background-color: var(--surface-sunken);
-    color: var(--text-primary);
-  }
 
-  .badge-balanced {
-    background-color: var(--accent-wash-strong);
-    color: var(--text-primary);
-  }
 
   .back-home {
     margin-top: var(--space-4);

@@ -4,39 +4,21 @@
  * Hero section for market data pages
  */
 
+
 interface Props {
   title: string;
   subtitle?: string;
   location: string;
   lastUpdated?: string;
-  marketType?: 'seller' | 'buyer' | 'balanced';
 }
 
-const { title, subtitle, location, lastUpdated, marketType } = Astro.props;
+const { title, subtitle, location, lastUpdated } = Astro.props;
 
-const marketTypeLabels = {
-  seller: "Seller's Market",
-  buyer: "Buyer's Market",
-  balanced: "Balanced Market",
-};
-
-// Badge colours resolve on the navy hero.
-const marketTypeColors = {
-  seller: 'var(--accent-green)',
-  buyer: 'var(--text-primary)',
-  balanced: 'var(--text-secondary)',
-};
 ---
 
 <section class="market-hero on-navy">
   <div class="container">
     <div class="hero-content">
-      {marketType && (
-        <div class="market-badge" style={`--badge-color: ${marketTypeColors[marketType]}`}>
-          {marketTypeLabels[marketType]}
-        </div>
-      )}
-
       <h1>{title}</h1>
 
       {subtitle && <p class="subtitle">{subtitle}</p>}
@@ -71,22 +53,6 @@ const marketTypeColors = {
 
   .hero-content {
     max-width: 800px;
-  }
-
-  .market-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-4);
-    background-color: transparent;
-    border: 1px solid var(--badge-color);
-    border-radius: var(--radius-full);
-    font-size: var(--text-sm);
-    font-weight: var(--font-semibold);
-    color: var(--badge-color);
-    margin-bottom: var(--space-4);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
 
   h1 {
@@ -129,6 +95,7 @@ const marketTypeColors = {
 
     .hero-meta {
       flex-direction: column;
+      align-items: center;
       gap: var(--space-2);
     }
   }

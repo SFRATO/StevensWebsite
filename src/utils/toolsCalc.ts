@@ -82,15 +82,28 @@ export function scoreMarketTiming(zipData: ZipData): MarketTimingScore {
   const reasons: string[] = [];
   const warnings: string[] = [];
 
-  // Market type (0–30 pts)
+  // Without enough sales there is no honest verdict: scoring the gaps as zero
+  // would tell a seller conditions are "challenging" when we simply don't know.
+  if (zipData.market_type === 'unknown') {
+    return {
+      score: 0,
+      verdict: 'neutral',
+      label: 'Not Enough Recent Sales',
+      color: '#64748b',
+      reasons: [],
+      warnings: ['Too few recent sales in this ZIP code to rate market timing. A review of comparable homes will tell you more.'],
+    };
+  }
+
+  // Months of supply, by band (0–30 pts)
   if (zipData.market_type === 'seller') {
     score += 30;
-    reasons.push("Seller's market — inventory is tight");
+    reasons.push(`${zipData.months_of_supply?.toFixed(1)} months of supply: few homes for sale`);
   } else if (zipData.market_type === 'balanced') {
     score += 15;
-    reasons.push('Balanced market — reasonable conditions');
+    reasons.push(`${zipData.months_of_supply?.toFixed(1)} months of supply`);
   } else {
-    warnings.push("Buyer's market — more competition from other sellers");
+    warnings.push(`${zipData.months_of_supply?.toFixed(1)} months of supply: more competing listings`);
   }
 
   // Price trend (0–25 pts)
@@ -134,7 +147,7 @@ export function scoreMarketTiming(zipData: ZipData): MarketTimingScore {
       reasons.push(`${aboveList.toFixed(0)}% of homes sell above asking price`);
     } else if (aboveList > 35) {
       score += 8;
-      reasons.push(`${aboveList.toFixed(0)}% of homes sell at or above asking`);
+      reasons.push(`${aboveList.toFixed(0)}% of homes sell above asking`);
     } else if (aboveList > 20) {
       score += 3;
     }

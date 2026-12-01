@@ -31,7 +31,7 @@ export interface ZipData {
   homes_sold_yoy: number | null;
   sold_above_list_pct: number | null;
   price_drops_pct: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
+  market_type: 'seller' | 'buyer' | 'balanced' | 'unknown';
   trend_direction: 'up' | 'down' | 'stable';
   nearby_zips: string[];
   ai_insight?: string;
@@ -48,7 +48,7 @@ export interface EnrichedTown {
   domYoY: number | null;
   inventory: number | null;
   inventoryYoY: number | null;
-  marketType: 'seller' | 'buyer' | 'balanced';
+  marketType: 'seller' | 'buyer' | 'balanced' | 'unknown';
   trendDirection: 'up' | 'down' | 'stable';
 }
 
@@ -189,14 +189,8 @@ export function formatPercent(value: number | null, includeSign: boolean = true)
  * Get market context line for lead forms based on conditions
  */
 export function getMarketContextLine(town: EnrichedTown): string | null {
-  if (town.marketType === 'seller' && town.medianDom !== null && town.medianDom < 30) {
-    return `Homes here are selling in just ${Math.round(town.medianDom)} days on average`;
-  }
   if (town.priceYoY !== null && town.priceYoY > 5) {
     return `Prices are up ${town.priceYoY.toFixed(1)}% from last year`;
-  }
-  if (town.marketType === 'seller') {
-    return `Currently a seller's market with strong demand`;
   }
   return null;
 }
@@ -211,7 +205,6 @@ export function getTownSearchData(): Array<{
   county: string;
   medianPrice: number | null;
   priceYoY: number | null;
-  marketType: 'seller' | 'buyer' | 'balanced';
 }> {
   return getEnrichedTowns().map((t) => ({
     name: t.name,
@@ -219,6 +212,5 @@ export function getTownSearchData(): Array<{
     county: t.county,
     medianPrice: t.medianPrice,
     priceYoY: t.priceYoY,
-    marketType: t.marketType,
   }));
 }

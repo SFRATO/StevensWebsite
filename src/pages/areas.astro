@@ -8,7 +8,6 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import TownSearchIsland from '@components/TownSearchIsland.tsx';
 import MoversAndShakersSection from '@components/MoversAndShakersSection.astro';
 import TownPreviewCard from '@components/TownPreviewCard.astro';
-import MarketTypeBadge from '@components/MarketTypeBadge.astro';
 import MarketReportForm from '@components/MarketReportForm.astro';
 import { generateBreadcrumbSchema } from '@utils/schema';
 import {
@@ -80,7 +79,6 @@ const description = "What's your home worth? Search your town to discover local 
       <div class="counties-grid">
         {sortedCounties.map((county) => {
           const towns = enrichedTownsByCounty[county] || [];
-          const sellerCount = towns.filter((t) => t.marketType === 'seller').length;
           const avgPrice = towns.length > 0
             ? towns.reduce((sum, t) => sum + (t.medianPrice || 0), 0) / towns.filter((t) => t.medianPrice).length
             : null;
@@ -97,9 +95,6 @@ const description = "What's your home worth? Search your town to discover local 
                       </svg>
                     </a>
                   </h3>
-                  {sellerCount > towns.length / 2 && (
-                    <MarketTypeBadge type="seller" size="sm" />
-                  )}
                 </div>
                 <div class="county-meta">
                   <span>{towns.length} towns</span>
@@ -120,7 +115,6 @@ const description = "What's your home worth? Search your town to discover local 
                     county={town.county}
                     medianPrice={town.medianPrice}
                     priceYoY={town.priceYoY}
-                    marketType={town.marketType}
                   />
                 ))}
               </div>
@@ -157,19 +151,15 @@ const description = "What's your home worth? Search your town to discover local 
       <h2>Free NJ Real Estate Tools</h2>
       <div class="tools-row">
         <a href="/tools/home-value-estimator/" class="tool-link">
-          <span class="tool-emoji">🏠</span>
           <span>Estimate My Home's Value</span>
         </a>
         <a href="/tools/should-i-sell-now/" class="tool-link">
-          <span class="tool-emoji">📊</span>
           <span>Should I Sell Now?</span>
         </a>
         <a href="/tools/proceeds-calculator/" class="tool-link">
-          <span class="tool-emoji">💰</span>
           <span>Calculate My Proceeds</span>
         </a>
         <a href="/moving-to/" class="tool-link">
-          <span class="tool-emoji">🗺️</span>
           <span>Moving Guides by Town</span>
         </a>
       </div>
@@ -427,5 +417,4 @@ const description = "What's your home worth? Search your town to discover local 
     color: var(--text-primary);
   }
 
-  .tool-emoji { font-size: 1.1rem; }
 </style>

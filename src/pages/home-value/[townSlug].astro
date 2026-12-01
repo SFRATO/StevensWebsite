@@ -29,7 +29,6 @@ interface ZipData {
   median_dom: number | null;
   sold_above_list_pct: number | null;
   inventory: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
 }
 
 export function getStaticPaths() {
@@ -89,16 +88,10 @@ const faqs = [
   {
     question: `How long does it take to sell a house in ${townName}, NJ?`,
     answer: zipData?.median_dom !== null
-      ? `Homes in ${townName} are currently selling in a median of ${Math.round(zipData!.median_dom!)} days. This can vary significantly based on pricing, condition, and current market conditions.`
+      ? `Homes in ${townName} are currently selling in a median of ${Math.round(zipData!.median_dom!)} days. This can vary significantly based on pricing, condition, and timing.`
       : `Market timing varies. Contact Steven for current days-on-market data for ${townName}.`,
   },
 ];
-
-const marketTypeText = {
-  seller: `${townName} is currently a seller's market — strong demand and limited inventory can help you achieve top dollar.`,
-  buyer: `While ${townName} currently favors buyers, strategic pricing and presentation can still achieve excellent results.`,
-  balanced: `${townName} has a balanced market — the right strategy and pricing are key to maximizing your sale price.`,
-}[zipData?.market_type ?? 'balanced'];
 
 const schema = [
   generateBreadcrumbSchema([
@@ -138,7 +131,6 @@ const schema = [
         formName="market-report"
         lastUpdated={DATA_FRESHNESS}
         priceChangeYoY={zipData?.median_sale_price_yoy}
-        marketType={zipData?.market_type}
         prefillTown={townName}
         prefillZipcode={zipcode}
       />
@@ -174,7 +166,6 @@ const schema = [
         </div>
 
         <div class="market-note">
-          <p>{marketTypeText}</p>
           <a href={`/market/${countySlug}/${slug}/`} class="data-link">
             View detailed {townName} market data →
           </a>
@@ -188,17 +179,14 @@ const schema = [
       <h2>Why Work With a Local Agent?</h2>
       <div class="reasons-grid">
         <div class="reason">
-          <div class="reason-icon">📊</div>
           <h3>Real Data</h3>
           <p>Steven uses actual comparable sales from {townName} and surrounding areas — not national averages.</p>
         </div>
         <div class="reason">
-          <div class="reason-icon">🏡</div>
           <h3>Local Knowledge</h3>
           <p>Understanding of neighborhood nuances, school districts, and buyer demand that algorithms miss.</p>
         </div>
         <div class="reason">
-          <div class="reason-icon">💰</div>
           <h3>Maximized Value</h3>
           <p>Strategic pricing that attracts the right buyers and achieves the best possible outcome for your sale.</p>
         </div>
@@ -303,7 +291,6 @@ const schema = [
   @media (max-width: 640px) { .reasons-grid { grid-template-columns: 1fr; } }
 
   .reason { text-align: center; padding: var(--space-5); }
-  .reason-icon { font-size: 2rem; margin-bottom: var(--space-3); }
   .reason h3 { font-size: var(--text-base); font-weight: 700; color: var(--text-primary); margin: 0 0 var(--space-2); }
   .reason p { font-size: var(--text-sm); color: var(--text-secondary); margin: 0; }
 

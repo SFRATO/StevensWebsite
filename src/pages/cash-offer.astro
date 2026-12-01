@@ -446,6 +446,7 @@ const REASONS = [
   <footer class="compliance">
     <div class="wrap">
       <div class="compliance-brand">
+        <img class="c-logo" src="/images/brand/real-logo-white.png" alt="" width="600" height="276" />
         <span class="c-brokerage">{BROKERAGE_NAME}</span>
         <span class="c-desc">{BROKERAGE_DESCRIPTOR}</span>
         <span class="c-agent">{AGENT_NAME} · Licensed Salesperson</span>
@@ -1101,12 +1102,13 @@ const REASONS = [
   .compliance-brand { display: flex; flex-direction: column; line-height: 1.3; margin-bottom: var(--space-4); }
   /* Brokerage above the agent and larger — N.J.A.C. 11:5-6.1(b)1. Not a style
      choice; see BrandLockup.astro for the same rule elsewhere on the site. */
+  .c-logo { display: block; height: 60px; width: auto; margin: 0 auto var(--space-3); }
   .c-brokerage {
     font-family: var(--font-heading); font-size: var(--text-lg);
     font-weight: var(--font-bold); color: var(--text-on-inverse);
   }
   .c-desc { font-family: var(--font-ui); font-size: var(--text-xs); color: var(--text-muted-inverse); }
-  .c-agent { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--text-secondary-inverse); margin-top: 3px; }
+  .c-agent { font-family: var(--font-ui); font-size: 0.75rem; color: var(--text-secondary-inverse); margin-top: 3px; }
 
   .compliance-eho {
     display: inline-flex; align-items: center; gap: var(--space-2);

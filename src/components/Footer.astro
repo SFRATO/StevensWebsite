@@ -53,7 +53,7 @@ const socialLinks = [
 import BrandLockup from './BrandLockup.astro';
 ---
 
-<footer class="footer on-navy">
+<footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <!-- Contact Information -->
@@ -149,7 +149,7 @@ import BrandLockup from './BrandLockup.astro';
               site — that link is what satisfies N.J.A.C. 11:5-6.1(b)3 in place
               of publishing a main-office telephone number. Removing it makes
               the office number mandatory. */}
-          <BrandLockup size="md" link={true} showDescriptor={true} inverse={true} />
+          <BrandLockup size="md" link={true} showDescriptor={true} />
           <p class="copyright">
             © {currentYear} Steven Frato. All rights reserved.
           </p>
@@ -158,7 +158,7 @@ import BrandLockup from './BrandLockup.astro';
         <div class="footer-logos">
           <div class="equal-housing">
             <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equal Housing Opportunity">
-              <rect width="40" height="40" fill="var(--navy-900)"/>
+              <rect width="40" height="40" fill="var(--brand-navy)"/>
               <path d="M20 8L8 20h4v12h6V24h4v8h6V20h4L20 8z" fill="#FFFFFF"/>
             </svg>
             <span class="eho-text">Equal Housing Opportunity</span>
@@ -171,6 +171,7 @@ import BrandLockup from './BrandLockup.astro';
                 publishing any Bucks County, PA content. */}
             {LICENSE_LINE}<br />
             Information deemed reliable but not guaranteed. Market data provided by Redfin.
+            <a href="/photo-credits/">Photographs via Wikimedia Commons</a>.
           </small>
         </p>
       </div>
@@ -179,191 +180,120 @@ import BrandLockup from './BrandLockup.astro';
 </footer>
 
 <style>
+  /* A compact directory on Cloud: small type, quiet links, the legal block last. */
   .footer {
-    /* One of the deliberate navy areas. The site is light; the footer, the
-       market act and the listing hero overlay are where it goes dark on
-       purpose, so the page has rhythm rather than being uniformly white. */
-    border-top: 1px solid var(--navy-800);
-    color: var(--text-secondary-inverse);
+    background: var(--surface-sunken);
+    border-top: 1px solid var(--rule);
+    color: var(--text-secondary);
     padding: var(--space-10) 0 var(--space-6);
-    margin-top: var(--space-12);
+    font-size: 0.8125rem;
   }
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
     margin-bottom: var(--space-8);
   }
 
-  @media (min-width: 768px) {
-    .footer-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .footer-grid > .footer-section:first-child {
+    grid-column: 1 / -1;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 900px) {
     .footer-grid {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+      gap: var(--space-6);
     }
+    .footer-grid > .footer-section:first-child { grid-column: auto; }
   }
 
   .footer-section {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
 
-  .footer-heading {
-    font-size: var(--text-lg);
-    font-weight: var(--font-bold);
-    color: var(--text-on-inverse);
-    margin-bottom: var(--space-4);
+  .footer .footer-heading {
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
   }
 
-  /* Contact Info */
   .contact-info {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
     gap: var(--space-2);
-    color: var(--text-secondary-inverse);
-    text-decoration: none;
-    transition: color var(--transition-base);
   }
 
-  .contact-link:hover {
-    color: var(--accent-bright);
-    text-decoration: none;
-  }
-
+  .contact-link,
   .address {
     display: flex;
     align-items: flex-start;
     gap: var(--space-2);
-    color: var(--text-secondary-inverse);
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
   }
+
+  .contact-link:hover { color: var(--accent-bright); }
 
   .icon {
     flex-shrink: 0;
+    width: 15px;
+    height: 15px;
     margin-top: 2px;
   }
 
-  /* Quick Links */
-  .footer-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .footer-link {
-    color: var(--text-secondary-inverse);
-    text-decoration: none;
-    transition: color var(--transition-base);
-  }
-
-  .footer-link:hover {
-    color: var(--accent-bright);
-    text-decoration: underline;
-  }
-
-  /* Service Areas */
+  .footer-links,
   .service-areas {
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: var(--space-2);
   }
 
-  .service-area {
-    font-size: var(--text-sm);
-    color: var(--text-muted-inverse);
+  .footer li { margin: 0; }
+
+  .footer-link,
+  .service-area a,
+  .social-link {
+    color: var(--text-secondary);
   }
 
-  .service-area a {
-    color: var(--text-secondary-inverse);
-    text-decoration: none;
-    transition: color var(--transition-base);
-  }
-
-  .service-area a:hover {
+  .footer-link:hover,
+  .service-area a:hover,
+  .social-link:hover {
     color: var(--accent-bright);
-  }
-
-  .service-area:not(:last-child)::after {
-    content: '•';
-    margin-left: var(--space-2);
-    color: var(--rule-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .service-note {
     margin-top: var(--space-3);
-    font-size: var(--text-sm);
-    color: var(--text-muted-inverse);
-    font-weight: var(--font-medium);
+    color: var(--text-muted);
   }
 
-  /* Social Links */
   .social-links {
     display: flex;
     gap: var(--space-4);
-    margin-bottom: var(--space-4);
   }
 
-  .social-link {
-    color: var(--text-secondary-inverse);
-    text-decoration: none;
-    font-weight: var(--font-medium);
-    transition: color var(--transition-base);
-  }
-
-  .social-link:hover {
-    color: var(--accent-bright);
-  }
-
-  /* Footer Branding */
-
-
-
-
-  /* Footer Bottom */
   .footer-bottom {
-    border-top: 1px solid var(--navy-800);
+    border-top: 1px solid var(--rule-strong);
     padding-top: var(--space-6);
   }
 
   .footer-bottom-content {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--space-4);
-    text-align: center;
-  }
-
-  .copyright {
-    font-size: var(--text-sm);
-    color: var(--text-muted-inverse);
-    margin: 0;
-  }
-
-  .footer-logos {
-    display: flex;
-    gap: var(--space-4);
-    align-items: center;
-  }
-
-  .equal-housing {
-    display: flex;
-    align-items: center;
   }
 
   .footer-identity {
@@ -372,22 +302,37 @@ import BrandLockup from './BrandLockup.astro';
     gap: var(--space-3);
   }
 
-  .disclaimer {
-    font-size: var(--text-xs);
-    color: var(--text-secondary-inverse);
-    max-width: 600px;
+  .copyright {
+    color: var(--text-muted);
     margin: 0;
   }
 
-  @media (min-width: 768px) {
+  .footer-logos,
+  .equal-housing {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .disclaimer {
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0;
+  }
+
+  .disclaimer a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (min-width: 900px) {
     .footer-bottom-content {
       flex-direction: row;
+      align-items: center;
       justify-content: space-between;
-      text-align: left;
     }
 
-    .disclaimer {
-      text-align: right;
-    }
+    .disclaimer { text-align: right; }
   }
 </style>

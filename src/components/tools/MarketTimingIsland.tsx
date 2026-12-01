@@ -140,7 +140,7 @@ export default function MarketTimingIsland({ mappings, zipcodes }: Props) {
 
           <div style={s.statsRow}>
             <div style={s.stat}>
-              <div style={s.statValue}>{fmtCurrency(selectedZip.median_sale_price)}</div>
+              <div style={s.statValue}>{selectedZip.median_sale_price != null ? fmtCurrency(selectedZip.median_sale_price) : 'N/A'}</div>
               <div style={s.statLabel}>Median Sale Price</div>
             </div>
             <div style={s.stat}>
@@ -156,16 +156,18 @@ export default function MarketTimingIsland({ mappings, zipcodes }: Props) {
               <div style={s.statLabel}>Price Change YoY</div>
             </div>
             <div style={s.stat}>
-              <div style={{ ...s.statValue, textTransform: 'capitalize' as const }}>{selectedZip.market_type}</div>
-              <div style={s.statLabel}>Market Type</div>
+              <div style={s.statValue}>{selectedZip.months_of_supply != null ? selectedZip.months_of_supply.toFixed(1) : 'N/A'}</div>
+              <div style={s.statLabel}>Months of Supply</div>
             </div>
           </div>
 
           <div style={s.cta}>
             <div style={s.ctaText}>
               {result.verdict === 'great' || result.verdict === 'good'
-                ? `The ${townName} market favors sellers right now. Find out what your home could sell for.`
-                : 'Even in a slower market, the right strategy makes all the difference.'}
+                ? `Find out what your ${townName} home could sell for.`
+                : selectedZip.market_type === 'unknown'
+                  ? 'A review of comparable homes will give you a clearer picture.'
+                  : 'Even in a slower market, the right strategy makes all the difference.'}
             </div>
             <button style={s.ctaBtn} onClick={handleCTA}>
               {result.verdict === 'great' || result.verdict === 'good'

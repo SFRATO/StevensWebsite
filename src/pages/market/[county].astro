@@ -40,7 +40,7 @@ interface CountyData {
   sold_above_list_yoy: number | null;
   price_drops_pct: number | null;
   price_drops_yoy: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
+  market_type: MarketType;
   trend_direction: 'up' | 'down' | 'stable';
   ai_insight?: string;
 }
@@ -125,9 +125,6 @@ const marketDataSchema = generateMarketDataSchema({
 });
 
 // County-level FAQs targeting "[county] house prices" queries
-const marketTypeLabel =
-  county.market_type === 'seller' ? "a seller's market" :
-  county.market_type === 'buyer' ? "a buyer's market" : 'a balanced market';
 const yoyText = county.median_sale_price_yoy !== null
   ? ` That's ${county.median_sale_price_yoy > 0 ? 'up' : 'down'} ${Math.abs(county.median_sale_price_yoy).toFixed(1)}% from last year.`
   : '';
@@ -138,11 +135,7 @@ const countyFaqs = [
   },
   {
     question: `${county.region} NJ houses for sale?`,
-    answer: `There are currently ${county.inventory ?? 'N/A'} active listings in ${county.region}, NJ. Homes are spending an average of ${county.median_dom ?? 'N/A'} days on market. Use the town grid below to browse by neighborhood, or filter by price range.`,
-  },
-  {
-    question: `Is ${county.region} NJ a buyer's or seller's market?`,
-    answer: `${county.region} is currently ${marketTypeLabel}. ${county.months_of_supply !== null ? `With ${county.months_of_supply.toFixed(1)} months of supply, ` : ''}${county.market_type === 'seller' ? 'demand is strong and buyers should be prepared to act quickly.' : county.market_type === 'buyer' ? 'buyers have more negotiating leverage and time to evaluate homes.' : 'conditions are relatively balanced.'} Contact Steven Frato for a free consultation.`,
+    answer: `There are currently ${county.inventory ?? 'N/A'} active listings in ${county.region}, NJ. Homes are spending a median of ${county.median_dom ?? 'N/A'} days on market. Use the town grid below to browse by neighborhood, or filter by price range.`,
   },
   {
     question: `Best value towns in ${county.region} NJ?`,
@@ -166,7 +159,6 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
     subtitle={`Comprehensive market data and trends for home sellers in ${county.region}, New Jersey.`}
     location={`${county.region}, NJ`}
     lastUpdated={DATA_FRESHNESS}
-    marketType={county.market_type}
   />
 
   <!-- Breadcrumb Navigation -->
@@ -200,12 +192,14 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
           label="Median Days on Market"
           value={county.median_dom ? `${county.median_dom} days` : 'N/A'}
           change={county.median_dom_yoy}
+          changeUnit="days"
           icon="time"
         />
         <MarketCard
           label="Months of Supply"
           value={county.months_of_supply?.toFixed(1) ?? 'N/A'}
           change={county.months_of_supply_yoy}
+          changeUnit="months"
           icon="inventory"
         />
       </div>
@@ -228,14 +222,14 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
               <span class="label">Sold Above List</span>
               <span class="value">{county.sold_above_list_pct?.toFixed(0) ?? 'N/A'}%</span>
               {county.sold_above_list_yoy !== null && (
-                <TrendIndicator value={county.sold_above_list_yoy} size="sm" />
+                <TrendIndicator value={county.sold_above_list_yoy} format="points" size="sm" />
               )}
             </div>
             <div class="trend-stat">
               <span class="label">Price Drops</span>
               <span class="value">{county.price_drops_pct?.toFixed(0) ?? 'N/A'}%</span>
               {county.price_drops_yoy !== null && (
-                <TrendIndicator value={county.price_drops_yoy} size="sm" />
+                <TrendIndicator value={county.price_drops_yoy} format="points" size="sm" />
               )}
             </div>
           </div>
@@ -250,13 +244,6 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
               {county.homes_sold_yoy !== null && (
                 <TrendIndicator value={county.homes_sold_yoy} size="sm" />
               )}
-            </div>
-            <div class="trend-stat">
-              <span class="label">Market Balance</span>
-              <span class={`value market-type-${county.market_type}`}>
-                {county.market_type === 'seller' ? "Seller's Market" :
-                 county.market_type === 'buyer' ? "Buyer's Market" : 'Balanced Market'}
-              </span>
             </div>
           </div>
         </div>
@@ -290,7 +277,6 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
         location={county.region}
         lastUpdated={DATA_FRESHNESS}
         priceChangeYoY={county.median_sale_price_yoy}
-        marketType={county.market_type}
       />
     </div>
   </section>
@@ -490,9 +476,7 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
     color: var(--text-primary);
   }
 
-  .market-type-seller { color: var(--accent-green); }
-  .market-type-buyer { color: var(--text-primary); }
-  .market-type-balanced { color: var(--text-primary); }
+  .county-verdict { margin-top: var(--space-6); }
 
   /* Market Insight */
   .market-insight {
@@ -688,7 +672,7 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
   .related-grid {
     display: grid;
     gap: var(--space-4);
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
   }
 
   @media (min-width: 768px) {
@@ -698,6 +682,8 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
   }
 
   .related-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: var(--space-5);
     background: var(--surface-1);
     border-radius: var(--radius-md);
@@ -805,4 +791,7 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
   /* Phone widths: let card rows wrap instead of widening the page. */
   .zip-card, .nearby-card { min-width: 0; }
   .zip-header, .zip-stats, .zip-info, .zip-price { flex-wrap: wrap; column-gap: var(--space-2); }
+
+  /* This band is Cloud, so its figure tiles go white. */
+  .cards-grid :global(.market-card) { background: var(--surface-page); }
 </style>

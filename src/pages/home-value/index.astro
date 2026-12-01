@@ -12,7 +12,6 @@ interface ZipData {
   zipcode: string;
   county: string;
   median_sale_price: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
 }
 
 const allZipcodes = zipcodesData as ZipData[];
@@ -21,7 +20,7 @@ const fmtCurrency = (v: number | null) =>
   v === null ? 'N/A' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
 
 // Build county → towns list with market data
-const byCounty: Record<string, Array<{ name: string; slug: string; median_sale_price: number | null; market_type: string }>> = {};
+const byCounty: Record<string, Array<{ name: string; slug: string; median_sale_price: number | null; }>> = {};
 
 for (const [county, towns] of Object.entries(serviceAreas)) {
   const seen = new Set<string>();
@@ -34,7 +33,6 @@ for (const [county, towns] of Object.entries(serviceAreas)) {
       name: town.name,
       slug: getTownSlug(town.name),
       median_sale_price: zipData?.median_sale_price ?? null,
-      market_type: zipData?.market_type ?? 'balanced',
     });
   }
   byCounty[county].sort((a, b) => a.name.localeCompare(b.name));
@@ -67,7 +65,6 @@ const currentYear = new Date().getFullYear();
   <section class="tool-promo">
     <div class="container">
       <div class="promo-card">
-        <div class="promo-icon">⚡</div>
         <div class="promo-text">
           <h2>Want an Instant Estimate?</h2>
           <p>Try our free Home Value Estimator — select your town, enter property details, and get a price range in 30 seconds based on recent local sales data.</p>
@@ -94,7 +91,6 @@ const currentYear = new Date().getFullYear();
                 {town.median_sale_price && (
                   <span class="town-price">{fmtCurrency(town.median_sale_price)}</span>
                 )}
-                <span class={`market-tag tag-${town.market_type}`}>{town.market_type}'s</span>
               </a>
             ))}
           </div>
@@ -189,7 +185,6 @@ const currentYear = new Date().getFullYear();
 
   @media (max-width: 640px) { .promo-card { flex-direction: column; text-align: center; } }
 
-  .promo-icon { font-size: 2.5rem; flex-shrink: 0; }
 
   .promo-text { flex: 1; }
 
@@ -239,7 +234,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .county-heading a { color: inherit; text-decoration: none; }
-  .county-heading a: hover { color: var(--text-primary); }
+  .county-heading a:hover { color: var(--accent); }
 
   .towns-grid {
     display: grid;
@@ -269,10 +264,6 @@ const currentYear = new Date().getFullYear();
 
   .town-name { font-weight: 600; color: var(--text-primary); font-size: var(--text-sm); }
   .town-price { font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--text-primary); font-weight: 700; }
-  .market-tag { font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: var(--radius-full); font-weight: 600; text-transform: capitalize; align-self: flex-start; }
-  .tag-seller { background: var(--surface-sunken); color: var(--accent-green); }
-  .tag-buyer { background: var(--surface-sunken); color: var(--text-primary); }
-  .tag-balanced { background: var(--accent-wash); color: var(--text-secondary); }
 
   .cma-section { padding: var(--space-12) 0; background: var(--surface-2); border-top: 1px solid var(--rule); }
 

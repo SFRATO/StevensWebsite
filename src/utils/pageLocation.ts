@@ -29,7 +29,7 @@ interface CountyRecord {
   median_sale_price: number | null;
   median_sale_price_yoy: number | null;
   median_dom: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
+  market_type: 'seller' | 'buyer' | 'balanced' | 'unknown';
 }
 
 const allCounties = countiesData as CountyRecord[];
@@ -49,7 +49,7 @@ export interface PageLocation {
   medianPrice: number | null;
   priceYoY: number | null;
   medianDom: number | null;
-  marketType: 'seller' | 'buyer' | 'balanced' | null;
+  marketType: 'seller' | 'buyer' | 'balanced' | 'unknown' | null;
 }
 
 /** Lazily-built slug -> town index. Covers /home-value/ and /moving-to/, whose URLs carry no county. */

@@ -17,7 +17,7 @@ interface CountyData {
   median_sale_price_yoy: number | null;
   median_dom: number | null;
   inventory: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
+  market_type: 'seller' | 'buyer' | 'balanced' | 'unknown';
 }
 
 const counties = countiesData as CountyData[];
@@ -28,11 +28,6 @@ const hotTowns = movers.hotMarkets.length > 0
   ? movers.hotMarkets
   : movers.fastMarkets;
 
-// Aggregate market health across all zipcodes
-const allZipcodes = zipcodesData as Array<{ market_type: string }>;
-const sellerCount = allZipcodes.filter((z) => z.market_type === 'seller').length;
-const buyerCount = allZipcodes.filter((z) => z.market_type === 'buyer').length;
-const balancedCount = allZipcodes.filter((z) => z.market_type === 'balanced').length;
 
 // Format YoY
 const fmtYoY = (v: number | null) => {
@@ -49,7 +44,7 @@ const fmtYoY = (v: number | null) => {
     <div class="section-header">
       <h2>Live Market Data — Updated Monthly</h2>
       <p class="section-subtitle">
-        Real numbers from recent sales across Burlington, Mercer, and Middlesex Counties. Data through monthly.
+        Real numbers from recent sales across Burlington, Mercer, and Middlesex Counties. Updated monthly.
       </p>
     </div>
 
@@ -76,34 +71,6 @@ const fmtYoY = (v: number | null) => {
           ))}
         </div>
         <div class="card-source">View all market data →</div>
-      </a>
-
-      <!-- Card 2: Market Health Breakdown (live) -->
-      <a href="/tools/should-i-sell-now/" class="insight-card">
-        <div class="card-icon">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-            <path d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <h3 class="card-title">Market Conditions Across {allZipcodes.length} Zip Codes</h3>
-        <div class="card-stats">
-          <div class="stat-item">
-            <div class="stat-label">Seller's Markets</div>
-            <div class="stat-value seller-val">{sellerCount}</div>
-            <div class="stat-sublabel">{Math.round((sellerCount / allZipcodes.length) * 100)}% of tracked areas</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-label">Balanced Markets</div>
-            <div class="stat-value">{balancedCount}</div>
-            <div class="stat-sublabel">{Math.round((balancedCount / allZipcodes.length) * 100)}% of tracked areas</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-label">Buyer's Markets</div>
-            <div class="stat-value">{buyerCount}</div>
-            <div class="stat-sublabel">{Math.round((buyerCount / allZipcodes.length) * 100)}% of tracked areas</div>
-          </div>
-        </div>
-        <div class="card-source">Check your area's timing →</div>
       </a>
 
       <!-- Card 3: Hottest Towns (live) -->

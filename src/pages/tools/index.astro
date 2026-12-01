@@ -12,7 +12,6 @@ interface CountyData {
   region: string;
   slug: string;
   median_sale_price: number | null;
-  market_type: 'seller' | 'buyer' | 'balanced';
 }
 
 const counties = countiesData as CountyData[];
@@ -26,7 +25,7 @@ const toolsFaqs = [
   { question: 'How do I find out what my NJ home is worth for free?', answer: 'Use the free Home Value Estimator at stevenfrato.com/tools/home-value-estimator/. Enter your zip code and property details and get an instant estimate based on recent local sales data — no registration required. For a more precise valuation, request a free Comparative Market Analysis (CMA) from Steven Frato.' },
   { question: 'How do I calculate NJ transfer tax and closing costs as a seller?', answer: 'Use the free NJ Transfer Tax & Net Proceeds Calculator at stevenfrato.com/tools/proceeds-calculator/. Enter your expected sale price and it calculates the NJ Realty Transfer Fee (RTF), exit tax (GIT withholding), agent commission, and all closing costs — showing your estimated net proceeds instantly.' },
   { question: 'How much house can I afford to buy in NJ?', answer: 'Use the free NJ Mortgage Affordability Calculator at stevenfrato.com/tools/affordability-calculator/. Enter your gross income, down payment amount, and zip code. It factors in NJ\'s high property taxes (which significantly affect affordability) and shows your maximum home price, monthly payment breakdown, and how you compare to local market prices.' },
-  { question: 'How do I know if it\'s a good time to sell my house in NJ?', answer: 'Use the free Market Timing Tool at stevenfrato.com/tools/should-i-sell-now/. Select your zip code and it analyzes 5 market factors — current market type, year-over-year price trend, days on market, percentage of homes selling above asking price, and inventory levels — and returns a data-backed sell/wait verdict.' },
+  { question: 'How do I know if it\'s a good time to sell my house in NJ?', answer: 'Use the free Market Timing Tool at stevenfrato.com/tools/should-i-sell-now/. Select your zip code and it analyzes 5 market factors — months of supply, year-over-year price trend, days on market, percentage of homes selling above asking price, and inventory levels — and returns a data-backed sell/wait verdict.' },
   { question: 'Are these NJ real estate tools really free?', answer: 'Yes, all four tools are completely free to use with no registration, no sign-up, and no credit card required. They are provided by Steven Frato, a licensed NJ realtor (License #2567370), as a resource for buyers and sellers in Burlington, Mercer, and Middlesex Counties.' },
 ];
 
@@ -35,7 +34,6 @@ const faqSchema = generateFAQSchema(toolsFaqs);
 const tools = [
   {
     href: '/tools/home-value-estimator/',
-    icon: '🏠',
     name: 'Home Value Estimator',
     description: 'Get an instant estimate of your NJ home\'s value based on recent local sales data. Takes 30 seconds.',
     bestFor: 'Homeowners considering selling',
@@ -44,16 +42,14 @@ const tools = [
   },
   {
     href: '/tools/should-i-sell-now/',
-    icon: '📊',
     name: 'Market Timing Tool',
     description: 'See a data-backed verdict on whether now is the right time to sell in your specific area.',
     bestFor: 'Sellers weighing their options',
-    stat: `${counties.filter(c => c.market_type === 'seller').length} of 3 counties are seller\'s markets`,
+    stat: 'Updated monthly',
     cta: 'Check My Market',
   },
   {
     href: '/tools/proceeds-calculator/',
-    icon: '💰',
     name: 'Net Proceeds Calculator',
     description: 'Calculate exactly how much you\'ll walk away with after agent commission, NJ exit tax, and all closing costs.',
     bestFor: 'Sellers ready to crunch numbers',
@@ -62,7 +58,6 @@ const tools = [
   },
   {
     href: '/tools/affordability-calculator/',
-    icon: '🔑',
     name: 'Affordability Calculator',
     description: 'Find out how much home you can realistically afford in Burlington, Mercer, or Middlesex County.',
     bestFor: 'First-time buyers and move-up buyers',
@@ -94,7 +89,6 @@ const tools = [
       <div class="tools-grid">
         {tools.map((tool) => (
           <a href={tool.href} class="tool-card">
-            <div class="tool-icon">{tool.icon}</div>
             <h2 class="tool-name">{tool.name}</h2>
             <p class="tool-desc">{tool.description}</p>
             <div class="tool-meta">
@@ -237,7 +231,6 @@ const tools = [
     transform: translateY(-2px);
   }
 
-  .tool-icon { font-size: 2.5rem; }
 
   .tool-name {
     font-family: var(--font-heading);

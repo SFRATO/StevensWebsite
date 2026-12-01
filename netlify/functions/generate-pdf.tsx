@@ -46,7 +46,7 @@ interface ZipData {
   homes_sold_yoy: number | null;
   sold_above_list_pct: number | null;
   price_drops_pct: number | null;
-  market_type: "seller" | "buyer" | "balanced";
+  market_type: "seller" | "buyer" | "balanced" | "unknown";
   trend_direction: "up" | "down" | "stable";
   nearby_zips: string[];
   ai_insight?: string;
@@ -80,15 +80,6 @@ const formatPercent = (value: number | null): string => {
 const formatDate = (dateStr: string): string => {
   const date = new Date(dateStr);
   return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-};
-
-const getMarketLabel = (type: string): string => {
-  const labels: Record<string, string> = {
-    seller: "Seller's Market",
-    buyer: "Buyer's Market",
-    balanced: "Balanced Market",
-  };
-  return labels[type] || "Unknown";
 };
 
 // PDF Styles
@@ -203,35 +194,6 @@ const styles = StyleSheet.create({
   changeNegative: {
     color: "#E53935",
   },
-  marketBadge: {
-    alignSelf: "flex-start",
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 20,
-    marginBottom: 15,
-  },
-  badgeSeller: {
-    backgroundColor: "rgba(76, 175, 80, 0.15)",
-  },
-  badgeBuyer: {
-    backgroundColor: "rgba(229, 57, 53, 0.15)",
-  },
-  badgeBalanced: {
-    backgroundColor: "rgba(201, 156, 51, 0.15)",
-  },
-  badgeText: {
-    fontSize: 12,
-    fontFamily: "Helvetica-Bold",
-  },
-  badgeTextSeller: {
-    color: "#4CAF50",
-  },
-  badgeTextBuyer: {
-    color: "#E53935",
-  },
-  badgeTextBalanced: {
-    color: "#C99C33",
-  },
   insightBox: {
     backgroundColor: "rgba(201, 156, 51, 0.1)",
     padding: 15,
@@ -316,28 +278,6 @@ const MarketReportPDF = ({
 
   const dataDate = formatDate(zipData.period_end);
 
-  const getBadgeStyle = () => {
-    switch (zipData.market_type) {
-      case "seller":
-        return [styles.marketBadge, styles.badgeSeller];
-      case "buyer":
-        return [styles.marketBadge, styles.badgeBuyer];
-      default:
-        return [styles.marketBadge, styles.badgeBalanced];
-    }
-  };
-
-  const getBadgeTextStyle = () => {
-    switch (zipData.market_type) {
-      case "seller":
-        return [styles.badgeText, styles.badgeTextSeller];
-      case "buyer":
-        return [styles.badgeText, styles.badgeTextBuyer];
-      default:
-        return [styles.badgeText, styles.badgeTextBalanced];
-    }
-  };
-
   return (
     <Document>
       <Page size="LETTER" style={styles.page}>
@@ -365,13 +305,6 @@ const MarketReportPDF = ({
           <Text style={styles.propertyAddress}>{name}</Text>
           <Text style={styles.propertyAddress}>
             {address}, {town}, NJ {zipData.zipcode}
-          </Text>
-        </View>
-
-        {/* Market Type Badge */}
-        <View style={getBadgeStyle()}>
-          <Text style={getBadgeTextStyle()}>
-            {getMarketLabel(zipData.market_type)}
           </Text>
         </View>
 
@@ -414,7 +347,7 @@ const MarketReportPDF = ({
                 ]}
               >
                 {zipData.median_dom_yoy > 0 ? "+" : ""}
-                {Math.round(zipData.median_dom_yoy / 100)} days vs last year
+                {Math.round(zipData.median_dom_yoy)} days vs last year
               </Text>
             )}
           </View>

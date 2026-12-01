@@ -7,7 +7,7 @@
 interface Props {
   value: number | null;
   label?: string;
-  format?: 'percent' | 'number' | 'currency';
+  format?: 'percent' | 'points' | 'number' | 'currency';
   size?: 'sm' | 'md' | 'lg';
   showArrow?: boolean;
 }
@@ -35,6 +35,8 @@ const formatValue = (): string => {
   const sign = value >= 0 ? '+' : '';
 
   switch (format) {
+    case 'points':
+      return `${sign}${value.toFixed(1)} pts`;
     case 'percent':
       return `${sign}${value.toFixed(1)}%`;
     case 'currency':
