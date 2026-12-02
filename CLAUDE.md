@@ -28,7 +28,11 @@ display"), and Steven works as a service-area agent. The site focuses on seller-
 
 ### Core Stack
 
-- **Astro 5** - Static site generator with islands architecture
+- **Astro 7** - Static site generator with islands architecture (needs Node 22.23.4+).
+  `compressHTML: true` is deliberate: the Astro 7 default can join words across inline elements.
+  The compiler rejects unclosed tags.
+- **Server secrets** are read with `getSecret` from `astro:env/server`. Never use
+  `import.meta.env` for them: Astro copies those values into the built server code.
 - **TypeScript** - Type safety throughout
 - **React** - Used for email templates and interactive components
 - **Netlify** - Hosting, functions, and form handling
@@ -146,6 +150,11 @@ The site follows Steven's brand guide (Real Estate repo, `CLAUDE.md` and
 ```
 
 - h1-h3 are all caps, set globally in `global.css`.
+- Fonts are self-hosted through `src/styles/fonts.css`. Keep its weight ranges
+  (Montserrat 600-900, Inter 400-700) or unweighted Montserrat headings turn thin.
+- Overlays use the platform: the phone menu is a `popover`, the exit popup a modal
+  `<dialog>`. `RegistrationGate` is deliberately not a native dialog, because
+  Escape must collapse it without unlocking the listing.
 - Square corners (buttons and inputs 4px). No shadows or gradients.
 - The brokerage shows as Real's official outline logo (`public/images/brand/`, black on
   light, white on navy) **plus** "Real Broker, LLC" in text: Real says the logo alone is
@@ -156,7 +165,7 @@ The site follows Steven's brand guide (Real Estate repo, `CLAUDE.md` and
   White panels inside it take `.on-light`. Page heroes and the footer use it,
   and its h1 gets the short violet bar automatically.
 - Signal Blue fails contrast on navy and Sky fails on white; do not swap them.
-- Headshots use `.brand-frame` (white mat, offset outline).
+- Headshots use `.brand-frame` (plain 4px black border, no offset or shadow).
 - Page flow is a stack of full-width tiles: `.tile` (+ `.tile-cloud` or `.on-navy`),
   a centred `.tile-head`, `--tile-gap` between cards, and `.link-more` for the quiet
   second action. Inner-page navy openings and FAQ lists are styled once in `global.css`.
@@ -339,7 +348,7 @@ Matomo is loaded site-wide via the **Matomo Tag Manager** container snippet in `
 - `initLinkTracking()` — one delegated `document` listener that tracks ALL `tel:`/`mailto:` clicks site-wide, labeled by location (Header/Footer/Sticky CTA/Hero/Body). Called once in `BaseLayout`; do NOT add per-component phone/email handlers.
 
 **Conventions**:
-- Component `<script>` handlers bind on `astro:page-load` (NOT `DOMContentLoaded`, which doesn't re-fire under `<ViewTransitions />`) and guard against double-binding with a `dataset.bound` flag.
+- Component `<script>` handlers bind on `astro:page-load` (NOT `DOMContentLoaded`, which doesn't re-fire under `<ClientRouter />`) and guard against double-binding with a `dataset.bound` flag.
 - Tracking is production-only unless `PUBLIC_ANALYTICS_DEBUG=true`.
 - **Goals** are matched on event Actions in the Matomo UI (idSite 27) — see the integration plan; they must be created manually (no goal-create API).
 

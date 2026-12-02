@@ -72,7 +72,7 @@ const { countyName, countySlug, tier, qualifying: rawQualifying } = Astro.props 
   qualifying: ZipData[];
 };
 
-const qualifying = [...rawQualifying].sort((a, b) => (a.median_sale_price ?? 0) - (b.median_sale_price ?? 0));
+const qualifying = rawQualifying.toSorted((a, b) => (a.median_sale_price ?? 0) - (b.median_sale_price ?? 0));
 
 const fmtCurrency = (v: number | null) =>
   v === null ? 'N/A' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);

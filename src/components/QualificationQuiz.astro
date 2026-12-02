@@ -410,7 +410,7 @@ const formId = `quiz-${Math.random().toString(36).substr(2, 9)}`;
               <input
                 type="text"
                 id={`${formId}-name`}
-                name="name"
+                name="name" autocomplete="name"
                 placeholder="Your full name"
                 required
                 class="form-input"
@@ -422,7 +422,7 @@ const formId = `quiz-${Math.random().toString(36).substr(2, 9)}`;
               <input
                 type="email"
                 id={`${formId}-email`}
-                name="email"
+                name="email" autocomplete="email"
                 placeholder="your@email.com"
                 required
                 class="form-input"
@@ -434,7 +434,7 @@ const formId = `quiz-${Math.random().toString(36).substr(2, 9)}`;
               <input
                 type="tel"
                 id={`${formId}-phone`}
-                name="phone"
+                name="phone" autocomplete="tel"
                 placeholder="(609) 555-1234"
                 class="form-input"
               />
@@ -445,7 +445,7 @@ const formId = `quiz-${Math.random().toString(36).substr(2, 9)}`;
               <input
                 type="text"
                 id={`${formId}-address`}
-                name="address"
+                name="address" autocomplete="street-address"
                 placeholder="123 Main Street"
                 class="form-input"
               />

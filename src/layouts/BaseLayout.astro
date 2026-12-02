@@ -3,8 +3,12 @@
  * BaseLayout - Core layout component with SEO optimization
  * Used across all pages for consistent structure and metadata
  */
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+// Fonts are self-hosted: no third-party request and no swap script.
+import '../styles/fonts.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import StickyCTA from '@components/StickyCTA.astro';
@@ -156,31 +160,11 @@ import MetaPixel from '@components/MetaPixel.astro';
     )}
 
     <!-- View Transitions for smooth page navigation -->
-    <ViewTransitions />
+    <ClientRouter />
 
-    <!-- Preconnect to external domains for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Fonts. Loaded here rather than via an @import in global.css, which
-         chained two blocking requests before the first paint. -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@600;700;800;900&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@600;700;800;900&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@600;700;800;900&display=swap"
-      />
-    </noscript>
+    <!-- The two files every page needs for its first screen. -->
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={montserratLatin} crossorigin />
 
     <!-- Page geography (read by client scripts; no zipcodes.json in the bundle) -->
     {pageLocation?.town && <meta name="sf:town" content={pageLocation.town} />}
@@ -236,11 +220,13 @@ import MetaPixel from '@components/MetaPixel.astro';
       initLeadActivityTracking();
 
       // Scroll-depth tracking for market and tool pages
-      let scrollDepthBound = false;
+      let scrollDepth: AbortController | null = null;
       const initScrollDepth = () => {
+        // Drop the previous page's listener before adding this page's.
+        scrollDepth?.abort();
         const isTrackablePage = /\/(market|tools|home-value|moving-to)\//.test(window.location.pathname);
-        if (!isTrackablePage || scrollDepthBound) return;
-        scrollDepthBound = true;
+        if (!isTrackablePage) return;
+        scrollDepth = new AbortController();
 
         const milestones = [50, 100];
         const reached = new Set<number>();
@@ -257,11 +243,10 @@ import MetaPixel from '@components/MetaPixel.astro';
           }
         };
 
-        window.addEventListener('scroll', checkDepth, { passive: true });
+        window.addEventListener('scroll', checkDepth, { passive: true, signal: scrollDepth.signal });
       };
 
       document.addEventListener('astro:page-load', () => {
-        scrollDepthBound = false;
         initScrollDepth();
         // Scroll reveals + the sticky market scrollytelling scene. No-ops on
         // pages without [data-reveal] / [data-scrolly].
@@ -309,7 +294,7 @@ import MetaPixel from '@components/MetaPixel.astro';
   body {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   main {

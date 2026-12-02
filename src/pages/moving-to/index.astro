@@ -4,11 +4,7 @@ import { generateBreadcrumbSchema } from '@utils/schema';
 import { townGuides } from '../../data/town-guides';
 import { getTownSlug } from '../../data/town-mappings';
 
-const byCounty: Record<string, typeof townGuides> = {};
-for (const guide of townGuides) {
-  if (!byCounty[guide.county]) byCounty[guide.county] = [];
-  byCounty[guide.county].push(guide);
-}
+const byCounty = Object.groupBy(townGuides, (guide) => guide.county) as Record<string, typeof townGuides>;
 
 const schema = generateBreadcrumbSchema([
   { name: 'Home', url: 'https://stevenfrato.com/' },

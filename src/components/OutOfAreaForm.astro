@@ -37,15 +37,15 @@ const formId = `ooa-form-${Math.random().toString(36).slice(2, 9)}`;
       <div class="ooa-grid">
         <div class="ooa-group full">
           <label for={`${formId}-name`}>Name <span class="req">*</span></label>
-          <input id={`${formId}-name`} type="text" name="name" placeholder="Your full name" required />
+          <input id={`${formId}-name`} type="text" name="name" autocomplete="name" placeholder="Your full name" required />
         </div>
         <div class="ooa-group">
           <label for={`${formId}-email`}>Email <span class="req">*</span></label>
-          <input id={`${formId}-email`} type="email" name="email" placeholder="your@email.com" required />
+          <input id={`${formId}-email`} type="email" name="email" autocomplete="email" placeholder="your@email.com" required />
         </div>
         <div class="ooa-group">
           <label for={`${formId}-phone`}>Phone</label>
-          <input id={`${formId}-phone`} type="tel" name="phone" placeholder="(609) 555-1234" />
+          <input id={`${formId}-phone`} type="tel" name="phone" autocomplete="tel" placeholder="(609) 555-1234" />
         </div>
         <div class="ooa-group">
           <label for={`${formId}-town`}>Town / area you're considering</label>
@@ -53,7 +53,7 @@ const formId = `ooa-form-${Math.random().toString(36).slice(2, 9)}`;
         </div>
         <div class="ooa-group">
           <label for={`${formId}-zip`}>ZIP code <span class="req">*</span></label>
-          <input id={`${formId}-zip`} type="text" name="zipcode" placeholder="e.g. 18940" required />
+          <input id={`${formId}-zip`} type="text" name="zipcode" autocomplete="postal-code" inputmode="numeric" placeholder="e.g. 18940" required />
         </div>
       </div>
 

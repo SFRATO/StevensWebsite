@@ -13,16 +13,19 @@
  * listings upsert — and never leaves this module. The browser talks only to our
  * own origin, which keeps `connect-src 'self'` in the site CSP intact.
  */
+// getSecret reads at run time. `import.meta.env` would copy the value into the built
+// server code (Astro 6+ always inlines it).
+import { getSecret } from 'astro:env/server';
 import { defineAction, ActionError } from 'astro:actions';
-import { z } from 'astro:schema';
+import { z } from 'astro/zod';
 import { screenFairHousing } from '../lib/ai/fairHousing';
 import { validateAddress, deriveSlug, SLUG_RE } from '../lib/spw/address';
 import { MLS_EXTRACT_SCHEMA } from '../lib/spw/schema';
 import { buildRow, type BuilderPayload } from '../lib/spw/toListing';
 
-const SUPABASE_URL = () => import.meta.env.SUPABASE_URL ?? process.env.SUPABASE_URL;
+const SUPABASE_URL = () => getSecret('SUPABASE_URL');
 const SERVICE_KEY = () =>
-  import.meta.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
+  getSecret('SUPABASE_SERVICE_ROLE_KEY');
 const BUCKET = 'listing-photos';
 
 /** Re-verify the caller instead of trusting the middleware alone. */
@@ -68,7 +71,7 @@ export const server = {
     }),
     handler: async ({ imageBase64, mediaType }, { locals }) => {
       await requireAdmin(locals);
-      const apiKey = import.meta.env.ANTHROPIC_API_KEY ?? process.env.ANTHROPIC_API_KEY;
+      const apiKey = getSecret('ANTHROPIC_API_KEY');
       if (!apiKey) {
         throw new ActionError({
           code: 'INTERNAL_SERVER_ERROR',
@@ -122,7 +125,7 @@ export const server = {
     input: z.object({ facts: z.string().min(10) }),
     handler: async ({ facts }, { locals }) => {
       await requireAdmin(locals);
-      const apiKey = import.meta.env.ANTHROPIC_API_KEY ?? process.env.ANTHROPIC_API_KEY;
+      const apiKey = getSecret('ANTHROPIC_API_KEY');
       if (!apiKey) throw new ActionError({ code: 'INTERNAL_SERVER_ERROR', message: 'ANTHROPIC_API_KEY is not set.' });
 
       const { default: Anthropic } = await import('@anthropic-ai/sdk');
@@ -279,7 +282,7 @@ export const server = {
   publish: defineAction({
     handler: async (_input, { locals }) => {
       await requireAdmin(locals);
-      const hook = import.meta.env.NETLIFY_BUILD_HOOK ?? process.env.NETLIFY_BUILD_HOOK;
+      const hook = getSecret('NETLIFY_BUILD_HOOK');
       if (!hook) throw new ActionError({ code: 'INTERNAL_SERVER_ERROR', message: 'NETLIFY_BUILD_HOOK is not set.' });
       const res = await fetch(hook, { method: 'POST' });
       if (!res.ok) throw new ActionError({ code: 'INTERNAL_SERVER_ERROR', message: `Build trigger failed (${res.status}).` });

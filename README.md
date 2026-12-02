@@ -134,7 +134,7 @@ Manual trigger available in GitHub Actions UI.
 
 ## Tech Stack
 
-- **Framework**: Astro 5
+- **Framework**: Astro 7
 - **Styling**: CSS Variables + Scoped Styles
 - **Email**: React Email + Amazon SES
 - **Functions**: Netlify Functions

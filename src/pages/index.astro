@@ -95,7 +95,7 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
         <button type="button" id="hero-town-value" class="btn btn-primary">
           What&rsquo;s your town worth?
         </button>
-        <a href="tel:+16094963330" class="link-more">Call (609) 496-3330 (cell)</a>
+        <a href="tel:+16094963330" class="btn btn-secondary">Call (609) 496-3330 (cell)</a>
       </div>
     </div>
 
@@ -164,7 +164,7 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
                   </div>
                 </dl>
 
-                <a href={`/market/${county.slug}/`} class="link-more">
+                <a href={`/market/${county.slug}/`} class="btn btn-primary">
                   See every town in {county.region}
                 </a>
               </div>
@@ -212,7 +212,7 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
           <a href={tool.href} class="tool-card on-light">
             <h3>{tool.label}</h3>
             <p>{tool.copy}</p>
-            <span class="link-more">Open the tool</span>
+            <span class="btn btn-secondary tool-btn">Open the tool</span>
           </a>
         ))}
       </div>
@@ -251,6 +251,7 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
     min-height: calc(100svh - var(--header-height));
     padding: var(--space-10) 0 var(--space-10);
     background: var(--surface-page);
+    border: 1px solid var(--rule-strong);
     text-align: center;
     overflow: hidden;
   }
@@ -305,7 +306,7 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: 54% 28%;
-    border: 5px solid #FFFFFF;
+    border: 4px solid #000000;
   }
 
   @keyframes hero-in {
@@ -334,12 +335,20 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
     flex: 1;
     flex-direction: column;
     align-items: center;
-    padding: var(--space-8) var(--space-5);
+    --pad-y: var(--space-8);
+    --pad-x: var(--space-5);
+    padding: var(--pad-y) var(--pad-x);
   }
 
+  /* County name sits on a navy band so the three counties read as three places. */
   .county-body h3 {
-    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-    margin-bottom: var(--space-2);
+    align-self: stretch;
+    margin: calc(var(--pad-y) * -1) calc(var(--pad-x) * -1) var(--space-5);
+    padding: var(--space-4) var(--pad-x);
+    background: var(--surface-inverse);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--brand-violet);
+    font-size: clamp(1.25rem, 2.2vw, 1.625rem);
   }
 
   .county-story {
@@ -381,7 +390,7 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
     color: var(--text-muted);
   }
 
-  .county-body .link-more { margin-top: auto; }
+  .county-body .btn { margin-top: auto; }
 
   .county-photo {
     display: block;
@@ -405,8 +414,8 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .county-card--wide .county-body { justify-content: center; padding: var(--space-10) var(--space-8); }
-    .county-card--wide .county-body .link-more { margin-top: 0; }
+    .county-card--wide .county-body { --pad-y: var(--space-10); --pad-x: var(--space-8); justify-content: flex-start; }
+    .county-card--wide .county-body .btn { margin-top: 0; }
     .county-card--wide .county-photo { height: auto; position: relative; }
     .county-card--wide .county-photo img { position: absolute; inset: 0; }
   }
@@ -443,7 +452,7 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
     color: var(--text-secondary);
   }
 
-  .tool-card .link-more { margin-top: auto; }
+  .tool-card .tool-btn { margin-top: auto; align-self: flex-start; }
 
   @media (min-width: 768px) {
     .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

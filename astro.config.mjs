@@ -14,6 +14,10 @@ export default defineConfig({
   // `prerender = true` to ~40 page files, putting all 357 marketing pages at risk.
   // Only /admin/* is rendered on demand.
   output: 'static',
+  // Astro 7 defaults to JSX-style whitespace rules, which can join words that sit
+  // in neighbouring inline elements. `true` keeps the behaviour these pages were
+  // written against.
+  compressHTML: true,
   adapter: netlify({
     edgeMiddleware: false,     // middleware runs inside the Node SSR function
     cacheOnDemandPages: false, // never let the CDN cache an authenticated /admin response

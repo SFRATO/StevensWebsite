@@ -117,7 +117,7 @@ const formId = `contact-form-${Math.random().toString(36).substr(2, 9)}`;
             <input
               type="text"
               id="name"
-              name="name"
+              name="name" autocomplete="name"
               class="form-input"
               required
               aria-required="true"
@@ -133,7 +133,7 @@ const formId = `contact-form-${Math.random().toString(36).substr(2, 9)}`;
             <input
               type="email"
               id="email"
-              name="email"
+              name="email" autocomplete="email"
               class="form-input"
               required
               aria-required="true"
@@ -149,7 +149,7 @@ const formId = `contact-form-${Math.random().toString(36).substr(2, 9)}`;
             <input
               type="tel"
               id="phone"
-              name="phone"
+              name="phone" autocomplete="tel"
               class="form-input"
               required
               aria-required="true"

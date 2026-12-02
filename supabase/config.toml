@@ -79,6 +79,11 @@ verify_jwt = true
 [functions.send-buyer-checklist]
 verify_jwt = true
 
+# Called server-to-server by netlify/functions/seller-checklist-lead.ts. Same
+# rule: it mails a caller-supplied address, so it must never be open.
+[functions.send-seller-checklist]
+verify_jwt = true
+
 [functions.handle-form-submission]
 verify_jwt = true
 

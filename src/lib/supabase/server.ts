@@ -11,6 +11,9 @@
  *     raw PostgREST fetch with the service-role key. That code is live, carries
  *     real leads, and gains nothing from being rewritten.
  */
+// getSecret reads at run time. `import.meta.env` would copy the value into the built
+// server code (Astro 6+ always inlines it).
+import { getSecret } from 'astro:env/server';
 import { createServerClient } from '@supabase/ssr';
 import type { APIContext } from 'astro';
 
@@ -44,9 +47,9 @@ function readAll(request: Request): { name: string; value: string }[] {
  * logouts that are miserable to debug.
  */
 export function createSupabaseServerClient(context: APIContext) {
-  const url = import.meta.env.SUPABASE_URL ?? process.env.SUPABASE_URL;
+  const url = getSecret('SUPABASE_URL');
   const anonKey =
-    import.meta.env.SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY;
+    getSecret('SUPABASE_ANON_KEY');
 
   if (!url || !anonKey) {
     throw new Error(

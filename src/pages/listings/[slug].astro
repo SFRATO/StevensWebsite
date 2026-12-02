@@ -370,9 +370,9 @@ const showLegacyDetails = factGroups.length === 0 && detailRows.length > 0;
 
     {totalImages > 0 && (
       <dialog id="listing-gallery" class="gallery-dialog" aria-label={`All ${totalImages} photos`}>
-        <button type="button" class="gallery-close" id="gallery-close" aria-label="Close gallery">
-          Close
-        </button>
+        <form method="dialog">
+          <button class="gallery-close" aria-label="Close gallery">Close</button>
+        </form>
         <div class="gallery-scroll">
           {listing.images.map((src, i) => (
             <img
@@ -402,7 +402,6 @@ const showLegacyDetails = factGroups.length === 0 && detailRows.length > 0;
   function initGallery() {
     const dlg = document.getElementById('listing-gallery') as HTMLDialogElement | null;
     const openBtn = document.getElementById('gallery-open');
-    const closeBtn = document.getElementById('gallery-close');
     if (!dlg || !openBtn || openBtn.dataset.bound) return;
     openBtn.dataset.bound = '1';
 
@@ -412,11 +411,8 @@ const showLegacyDetails = factGroups.length === 0 && detailRows.length > 0;
       // promoted to the top layer is NOT exempt from an inert ancestor, but it
       // would render unblurred if it somehow opened.
       if (document.documentElement.classList.contains('listing-gated')) return;
-      if (typeof dlg.showModal === 'function') dlg.showModal();
-      else dlg.setAttribute('open', '');
+      dlg.showModal();
     });
-
-    closeBtn?.addEventListener('click', () => dlg.close());
   }
 
   document.addEventListener('astro:page-load', initGallery);

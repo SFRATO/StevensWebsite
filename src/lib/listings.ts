@@ -10,6 +10,9 @@
  * NEVER switch this to the service-role key. It would work, and it would mean a
  * draft could be rendered into a public page by a one-word mistake in a filter.
  */
+// getSecret reads at run time. `import.meta.env` would copy the value into the built
+// server code (Astro 6+ always inlines it).
+import { getSecret } from 'astro:env/server';
 import {
   AGENT_NAME,
   PHONE,
@@ -90,8 +93,8 @@ const SELECT_COLUMNS = [
  * The warning is loud so a misconfiguration doesn't pass silently.
  */
 export async function getPublishedListings(): Promise<Listing[]> {
-  const url = import.meta.env.SUPABASE_URL ?? process.env.SUPABASE_URL;
-  const anonKey = import.meta.env.SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY;
+  const url = getSecret('SUPABASE_URL');
+  const anonKey = getSecret('SUPABASE_ANON_KEY');
 
   if (!url || !anonKey) {
     console.warn(

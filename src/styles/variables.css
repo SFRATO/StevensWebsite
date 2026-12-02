@@ -118,9 +118,9 @@
   --cta-secondary-hover: var(--accent-wash);
 
 
-  --font-heading: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  --font-ui: 'Inter', Helvetica, Arial, sans-serif;
-  --font-body: 'Inter', Helvetica, Arial, sans-serif;
+  --font-heading: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: 'Inter Variable', Helvetica, Arial, sans-serif;
+  --font-body: 'Inter Variable', Helvetica, Arial, sans-serif;
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
   --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);

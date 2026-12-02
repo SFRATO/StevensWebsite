@@ -54,12 +54,7 @@ export default function TownSearchIsland({ towns }: Props) {
     );
 
     // Group by county
-    const grouped: Record<string, Town[]> = {};
-    for (const town of matches) {
-      const county = town.county.replace(' County', '');
-      if (!grouped[county]) grouped[county] = [];
-      grouped[county].push(town);
-    }
+    const grouped = Object.groupBy(matches, (town) => town.county.replace(' County', '')) as Record<string, Town[]>;
 
     return Object.entries(grouped)
       .sort(([a], [b]) => a.localeCompare(b))

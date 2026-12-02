@@ -14,6 +14,7 @@
   # failure appears only in the Astro SSR function, never in a local dev run on a
   # newer Node. Node 20 also reached end-of-life in April 2026.
   NODE_VERSION = "22"
+  # Astro 7 needs Node 22.23.4 or newer; "22" takes the latest 22.x. See package.json "engines".
 
 # Redirects for form submissions to function
 [[redirects]]
@@ -41,6 +42,13 @@
 [[redirects]]
   from = "/api/buyer-checklist"
   to = "/.netlify/functions/buyer-checklist-lead"
+  status = 200
+
+# First-Time Home Seller Checklist (/first-time-seller-checklist). Same flow;
+# the send-seller-checklist edge function emails the PDF.
+[[redirects]]
+  from = "/api/seller-checklist"
+  to = "/.netlify/functions/seller-checklist-lead"
   status = 200
 
 # The checklist PDF used to be public here. Send old links to the signup form.
@@ -75,11 +83,11 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     Permissions-Policy = "geolocation=(), camera=(), microphone=(), payment=(), usb=()"
-    # CSP is shipped in Report-Only first so it cannot break Astro islands, Matomo,
-    # GA4, or Google Fonts. Review violation reports, then promote to an enforcing
+    # CSP is shipped in Report-Only first so it cannot break Astro islands, Matomo
+    # or GA4. Review violation reports, then promote to an enforcing
     # `Content-Security-Policy` header before launch.
     # connect-src covers: Matomo, the /api/* Netlify functions ('self', including
     # the sendBeacon to /api/track), and GA4's regional collect endpoints — gtag
     # posts to region1.google-analytics.com and *.analytics.google.com, not just
     # www.google-analytics.com.
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytics.gavinrozzi.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://analytics.gavinrozzi.com https://*.google-analytics.com https://*.analytics.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytics.gavinrozzi.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://analytics.gavinrozzi.com https://*.google-analytics.com https://*.analytics.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"

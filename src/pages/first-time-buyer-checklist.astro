@@ -96,9 +96,6 @@ const FAQS = [
     a: 'The PDF is emailed to the address you enter. I may also follow up about your home search.',
   },
 ];
-
-const FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap';
 ---
 
 <BaseLayout
@@ -111,7 +108,6 @@ const FONTS_URL =
     Styled to Steven's brand guide (Real Estate repo, CLAUDE.md), matching the
     checklist PDF. BrandLockup keeps the brokerage more prominent than Steven.
   -->
-  <link rel="stylesheet" href={FONTS_URL} />
 
   <div class="bc">
     <section class="bc-hero">
@@ -470,8 +466,8 @@ const FONTS_URL =
     --slate: #5B6676;
     --violet: #6C4DF6;
     --line: #DDE2EA;
-    --display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-    --sans: 'Inter', Helvetica, Arial, sans-serif;
+    --display: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
+    --sans: 'Inter Variable', Helvetica, Arial, sans-serif;
     font-family: var(--sans);
     color: var(--ink);
     background: #fff;

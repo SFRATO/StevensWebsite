@@ -226,10 +226,7 @@ const REASONS = [
       <div id="form-shell">
         <div class="form-head">
           <p class="q-count">Question <span id="q-current">1</span> of {QUESTIONS}</p>
-          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax={QUESTIONS}
-               aria-valuenow="1" aria-label="Form progress" id="progressbar">
-            <div class="progress-fill" id="progress-fill"></div>
-          </div>
+          <progress class="progress" id="progressbar" max={QUESTIONS} value="1" aria-label="Form progress"></progress>
         </div>
 
         <form id="seller-form" novalidate>
@@ -498,9 +495,8 @@ const REASONS = [
   const btnNext = document.getElementById('btn-next') as HTMLButtonElement | null;
   const btnBack = document.getElementById('btn-back') as HTMLButtonElement | null;
   const btnSubmit = document.getElementById('btn-submit') as HTMLButtonElement | null;
-  const fill = document.getElementById('progress-fill');
   const counter = document.getElementById('q-current');
-  const bar = document.getElementById('progressbar');
+  const bar = document.getElementById('progressbar') as HTMLProgressElement | null;
 
   if (form && shell && btnNext && btnBack && btnSubmit) {
     let current = 1;
@@ -699,8 +695,10 @@ const REASONS = [
       current = n;
       steps.forEach((s) => s.classList.toggle('active', s.dataset.q === String(n)));
       if (counter) counter.textContent = String(n);
-      if (fill) fill.style.width = `${(n / TOTAL) * 100}%`;
-      bar?.setAttribute('aria-valuenow', String(n));
+      if (bar) {
+        bar.max = TOTAL;
+        bar.value = n;
+      }
       btnBack!.hidden = n === 1;
       btnNext!.hidden = n === TOTAL;
       btnSubmit!.hidden = n !== TOTAL;
@@ -978,11 +976,25 @@ const REASONS = [
     font-family: var(--font-ui); font-size: var(--text-sm);
     color: var(--text-muted); margin: 0 0 var(--space-2);
   }
-  .progress { height: 6px; background: var(--rule); border-radius: var(--radius-full); overflow: hidden; }
-  .progress-fill {
-    height: 100%; width: 11%;
+  .progress {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: var(--radius-full);
+    overflow: clip;
+    background: var(--rule);
+  }
+  /* One rule per engine: a browser drops a whole selector list it half understands. */
+  .progress::-webkit-progress-bar { background: var(--rule); }
+  .progress::-webkit-progress-value {
     background: var(--navy-700);
-    transition: width var(--transition-base);
+    transition: inline-size var(--transition-base);
+  }
+  .progress::-moz-progress-bar {
+    background: var(--navy-700);
+    transition: inline-size var(--transition-base);
   }
 
   #form-shell {

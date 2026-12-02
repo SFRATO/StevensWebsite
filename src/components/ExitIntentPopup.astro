@@ -61,12 +61,9 @@ const displayStat = statLine ?? fallbackStat;
 ---
 
 {!shouldHide && (
-  <div
+  <dialog
     class="exit-popup-overlay"
     id="exit-popup"
-    aria-hidden="true"
-    role="dialog"
-    aria-modal="true"
     aria-labelledby="exit-popup-title"
   >
     <div class="exit-popup">
@@ -220,7 +217,7 @@ const displayStat = statLine ?? fallbackStat;
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 )}
 
 <script>
@@ -236,7 +233,6 @@ const displayStat = statLine ?? fallbackStat;
   let mobileTimeout: ReturnType<typeof setTimeout> | undefined;
 
   /** Element the focus was on before the dialog opened, so we can restore it. */
-  let lastFocused: HTMLElement | null = null;
 
   /** Token + email from step 1, needed to update the lead in step 2. */
   let leadToken: string | null = null;
@@ -244,16 +240,10 @@ const displayStat = statLine ?? fallbackStat;
   let leadZip = '';
 
   // Query fresh each call — the popup element is re-rendered on view transitions.
-  const getPopup = () => document.getElementById('exit-popup');
+  const getPopup = () => document.getElementById('exit-popup') as HTMLDialogElement | null;
 
   const FOCUSABLE =
     'button:not([disabled]), [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
-
-  /** Visible focusable elements inside the dialog (hidden steps are excluded). */
-  const focusables = (popup: HTMLElement): HTMLElement[] =>
-    Array.from(popup.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-      (el) => el.offsetParent !== null || el === document.activeElement
-    );
 
   /**
    * Open the dialog.
@@ -296,10 +286,8 @@ const displayStat = statLine ?? fallbackStat;
       setError(null);
     }
 
-    lastFocused = document.activeElement as HTMLElement | null;
-
-    popup.classList.add('visible');
-    popup.setAttribute('aria-hidden', 'false');
+    // Triggers can fire again while it is already up; showModal() would throw.
+    if (!popup.open) popup.showModal();
 
     const firstInput = popup.querySelector<HTMLElement>('input[type="email"]');
     (firstInput ?? popup.querySelector<HTMLElement>('.popup-close'))?.focus();
@@ -310,18 +298,12 @@ const displayStat = statLine ?? fallbackStat;
   /** Automatic triggers only. Kept as a name so trigger call sites read clearly. */
   const showPopup = () => openPopup();
 
-  const hidePopup = () => {
-    const popup = getPopup();
-    if (!popup) return;
-    popup.classList.remove('visible');
-    popup.setAttribute('aria-hidden', 'true');
-    // Suppress for the rest of the session once dismissed (or auto-closed after a
-    // successful submit) so we don't re-nag the visitor.
-    sessionStorage.setItem(STORAGE_KEY, 'true');
+  /** Every way of closing (button, Escape, auto-close) ends in the `close` event. */
+  const hidePopup = () => getPopup()?.close();
 
-    lastFocused?.focus?.();
-    lastFocused = null;
-  };
+  // Suppress for the rest of the session once dismissed (or auto-closed after a
+  // successful submit) so we don't re-nag the visitor.
+  const rememberDismissal = () => sessionStorage.setItem(STORAGE_KEY, 'true');
 
   /** Swap which step is on screen, retitle the dialog, and move focus into it. */
   const showStep = (id: string) => {
@@ -455,35 +437,6 @@ const displayStat = statLine ?? fallbackStat;
       },
       { passive: true }
     );
-
-    // Escape to close, Tab confined to the dialog while it's open.
-    document.addEventListener('keydown', (e) => {
-      const popup = getPopup();
-      if (!popup?.classList.contains('visible')) return;
-
-      if (e.key === 'Escape') {
-        hidePopup();
-        return;
-      }
-
-      if (e.key !== 'Tab') return;
-
-      const items = focusables(popup);
-      if (items.length === 0) return;
-
-      const first = items[0];
-      const last = items[items.length - 1];
-      const active = document.activeElement as HTMLElement | null;
-
-      // Wrap at both ends, and pull focus back in if it has escaped the dialog.
-      if (e.shiftKey && (active === first || !popup.contains(active))) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (active === last || !popup.contains(active))) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
 
     window.addEventListener('beforeunload', () => {
       if (mobileTimeout) clearTimeout(mobileTimeout);
@@ -684,6 +637,11 @@ const displayStat = statLine ?? fallbackStat;
 
       Only the automatic mobile timer is gated.
     */
+    if (!popup.dataset.bound) {
+      popup.dataset.bound = '1';
+      popup.addEventListener('close', rememberDismissal);
+    }
+
     if (!closeBtn.dataset.bound) {
       closeBtn.dataset.bound = '1';
       closeBtn.addEventListener('click', hidePopup);
@@ -692,7 +650,8 @@ const displayStat = statLine ?? fallbackStat;
     /*
       No backdrop-click dismissal, deliberately. Clicking outside is too easy to
       do by accident on a form a visitor has started filling in; they must use
-      the ✕ or Escape. (Escape stays — removing it would trap keyboard and
+      the ✕ or Escape. A modal <dialog> does exactly that by default, so there is
+      no `closedby` attribute. (Escape stays: removing it would trap keyboard and
       screen-reader users, WCAG 2.1.2.)
     */
 
@@ -722,33 +681,36 @@ const displayStat = statLine ?? fallbackStat;
   .exit-popup-overlay {
     position: fixed;
     inset: 0;
-    background: var(--scrim-strong);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: var(--space-4);
+    overscroll-behavior: contain;
+  }
+
+  /* `display` only while open, or it would override the closed state. */
+  .exit-popup-overlay[open] {
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: var(--z-modal);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-    padding: var(--space-4);
+    animation: popup-fade 0.3s ease;
   }
 
-  /*
-    The hero button can open this while the cookie banner is still up, and that
-    banner sits at --z-popover (600) above this dialog's --z-modal (500). Reserve
-    room for it so the submit button is never covered. Mirrors the existing
-    `html.consent-open .sticky-cta` rule in CookieConsent.astro.
-  */
-  :global(html.consent-open) .exit-popup-overlay {
-    padding-bottom: 180px;
+  .exit-popup-overlay::backdrop {
+    background: var(--scrim-strong);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 
-  .exit-popup-overlay.visible {
-    opacity: 1;
-    visibility: visible;
-  }
+  @keyframes popup-fade { from { opacity: 0; } }
+  @keyframes popup-rise { from { transform: scale(0.95) translateY(16px); } }
 
   .exit-popup {
     background: var(--surface-1);
@@ -760,13 +722,11 @@ const displayStat = statLine ?? fallbackStat;
     max-height: 90dvh;
     overflow-y: auto;
     position: relative;
-    transform: scale(0.95) translateY(16px);
-    transition: transform 0.3s ease;
     box-shadow: var(--shadow-xl);
   }
 
-  .exit-popup-overlay.visible .exit-popup {
-    transform: scale(1) translateY(0);
+  .exit-popup-overlay[open] .exit-popup {
+    animation: popup-rise 0.3s ease;
   }
 
   .popup-close {
@@ -1115,9 +1075,9 @@ const displayStat = statLine ?? fallbackStat;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .exit-popup-overlay,
-    .exit-popup {
-      transition: none;
+    .exit-popup-overlay[open],
+    .exit-popup-overlay[open] .exit-popup {
+      animation: none;
     }
   }
 </style>

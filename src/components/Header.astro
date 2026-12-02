@@ -62,9 +62,11 @@ import BrandLockup from './BrandLockup.astro';
 
     <!-- Mobile Menu Button -->
     <button
+      type="button"
       class="mobile-menu-button hide-desktop"
-      aria-label="Toggle menu"
-      aria-expanded="false"
+      aria-label="Menu"
+      aria-controls="mobile-menu"
+      popovertarget="mobile-menu"
       id="mobile-menu-toggle"
     >
       <span class="hamburger-line"></span>
@@ -74,7 +76,9 @@ import BrandLockup from './BrandLockup.astro';
   </div>
 
   <!-- Mobile Navigation -->
-  <nav class="nav-mobile hide-desktop" id="mobile-menu" aria-label="Mobile navigation">
+  <!-- The browser handles open and close, Escape, outside taps and the button's
+       expanded state. -->
+  <nav class="nav-mobile hide-desktop" id="mobile-menu" aria-label="Mobile navigation" popover="auto">
     <ul class="nav-mobile-list">
       {navLinks.map((link) => (
         <li class="nav-mobile-item">
@@ -179,8 +183,7 @@ import BrandLockup from './BrandLockup.astro';
     text-decoration: none;
     font-weight: var(--font-medium);
     padding: var(--space-2) var(--space-3);
-    transition: color var(--transition-base), border-color var(--transition-base);
-    border-bottom: 2px solid transparent;
+    transition: color var(--transition-base), text-decoration-color var(--transition-base);
   }
 
   .nav-link:hover {
@@ -190,7 +193,10 @@ import BrandLockup from './BrandLockup.astro';
 
   .nav-link.active {
     color: var(--accent-bright);
-    border-bottom-color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.65em;
   }
 
   /* Header Actions */
@@ -249,11 +255,22 @@ import BrandLockup from './BrandLockup.astro';
   /* Mobile Navigation */
   .nav-mobile {
     display: none;
+    position: fixed;
+    inset: calc(var(--header-height) + 1px) 0 auto;
+    width: 100%;
+    max-height: calc(100dvh - var(--header-height) - 1px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
     background-color: var(--ink-850);
     border-bottom: 1px solid var(--chrome-border);
   }
 
-  .nav-mobile.active {
+  /* `:is()` forgives the part a browser does not know; the class is the polyfill's. */
+  .nav-mobile:is(:popover-open, .\:popover-open) {
     display: block;
   }
 
@@ -349,20 +366,8 @@ import BrandLockup from './BrandLockup.astro';
 </style>
 
 <script>
-  // Mobile menu toggle.
-  // Fires on initial load and after every view-transition navigation.
-  // (tel:/mailto: click tracking is handled site-wide in BaseLayout.)
-  document.addEventListener('astro:page-load', () => {
-    const toggleButton = document.getElementById('mobile-menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    if (toggleButton && mobileMenu && !toggleButton.dataset.bound) {
-      toggleButton.dataset.bound = '1';
-      toggleButton.addEventListener('click', () => {
-        const isExpanded = toggleButton.getAttribute('aria-expanded') === 'true';
-        toggleButton.setAttribute('aria-expanded', (!isExpanded).toString());
-        mobileMenu.classList.toggle('active');
-      });
-    }
-  });
+  // The phone menu needs no script. Only browsers without the Popover API load this.
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('@oddbird/popover-polyfill');
+  }
 </script>

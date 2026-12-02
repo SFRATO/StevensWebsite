@@ -275,6 +275,7 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
     <div class="container">
       <MarketReportForm
         location={county.region}
+        hideHeading
         lastUpdated={DATA_FRESHNESS}
         priceChangeYoY={county.median_sale_price_yoy}
       />

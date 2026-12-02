@@ -150,10 +150,7 @@ const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
       <div id="form-shell">
         <div class="form-head">
           <p class="q-count">Question <span id="q-current">1</span> of {QUESTIONS}</p>
-          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax={QUESTIONS}
-               aria-valuenow="1" aria-label="Form progress" id="progressbar">
-            <div class="progress-fill" id="progress-fill"></div>
-          </div>
+          <progress class="progress" id="progressbar" max={QUESTIONS} value="1" aria-label="Form progress"></progress>
         </div>
 
         <form id="tm-form" novalidate>
@@ -393,8 +390,7 @@ const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
     /** The one step a visitor may pass without answering anything. */
     const OPTIONAL_STEP = 9;
     const counter = document.getElementById('q-current');
-    const fill = document.getElementById('progress-fill') as HTMLElement | null;
-    const bar = document.getElementById('progressbar');
+    const bar = document.getElementById('progressbar') as HTMLProgressElement | null;
     const errForm = document.getElementById('err-form') as HTMLElement | null;
     if (!btnNext || !btnBack || !btnSubmit) return;
 
@@ -488,8 +484,10 @@ const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
       current = n;
       steps.forEach((s) => s.classList.toggle('active', s.dataset.q === String(n)));
       if (counter) counter.textContent = String(n);
-      if (fill) fill.style.width = `${(n / TOTAL) * 100}%`;
-      bar?.setAttribute('aria-valuenow', String(n));
+      if (bar) {
+        bar.max = TOTAL;
+        bar.value = n;
+      }
       btnBack!.hidden = n === 1;
       btnNext!.hidden = n === TOTAL;
       btnSubmit!.hidden = n !== TOTAL;
@@ -765,20 +763,26 @@ const subhead = SUBHEADS[variant] ?? DEFAULT_SUBHEAD;
     color: var(--text-muted); margin: 0 0 var(--space-2);
   }
   .progress {
+    appearance: none;
+    display: block;
+    width: 100%;
     height: 8px;
+    border: 0;
+    border-radius: var(--radius-full);
+    overflow: clip;
     background: var(--surface-sunken);
-    border-radius: var(--radius-full);
-    overflow: hidden;
   }
-  .progress-fill {
-    height: 100%;
-    width: 11.1111%;
-    border-radius: var(--radius-full);
+  /* One rule per engine: a browser drops a whole selector list it half understands. */
+  .progress::-webkit-progress-bar { background: var(--surface-sunken); }
+  .progress::-webkit-progress-value {
     background: var(--accent);
-    
-    /* Slower than the step fade so the bar is still travelling as the next
-       question lands — it reads as progress rather than a jump. */
-    transition: width var(--transition-slow) cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: var(--radius-full);
+    transition: inline-size var(--transition-slow) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .progress::-moz-progress-bar {
+    background: var(--accent);
+    border-radius: var(--radius-full);
+    transition: inline-size var(--transition-slow) cubic-bezier(0.22, 1, 0.36, 1);
   }
   .q-count strong { color: var(--navy-700); font-weight: var(--font-semibold); }
 

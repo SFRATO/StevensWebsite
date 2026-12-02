@@ -599,8 +599,7 @@ html.listing-gated #listing-gated {
   }
 }
 
-/* Headshot frame: white mat, offset outline, square corners. Wrap the image;
-   the outline is Sky on navy and Signal Blue on light surfaces. */
+/* Headshot frame: plain black border, square corners. Wrap the image. */
 .brand-frame {
   position: relative;
 }
@@ -614,21 +613,8 @@ html.listing-gated #listing-gated {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 54% 28%;
-  border: 5px solid #FFFFFF;
+  border: 4px solid #000000;
   border-radius: 0;
-}
-
-.brand-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  transform: translate(9px, 9px);
-  border: 2px solid var(--brand-blue);
-  pointer-events: none;
-}
-
-.on-navy .brand-frame::after {
-  border-color: var(--brand-sky);
 }
 
 :root .on-navy .btn-secondary {
