@@ -19,10 +19,10 @@ interface GeneralServicesEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const GeneralServicesEmail: React.FC<GeneralServicesEmailProps> = ({
-  name = "Friend",
-  town = "Burlington",
-  county = "Burlington County",
+export const GeneralServicesEmail: React.FC<GeneralServicesEmailProps> & { PreviewProps?: GeneralServicesEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
   unsubscribeUrl,
 }) => {
   return (
@@ -219,11 +219,9 @@ const serviceItem: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -252,5 +250,12 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+GeneralServicesEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies GeneralServicesEmailProps;
 
 export default GeneralServicesEmail;

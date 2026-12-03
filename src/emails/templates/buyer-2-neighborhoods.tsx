@@ -19,10 +19,10 @@ interface BuyerNeighborhoodsEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const BuyerNeighborhoodsEmail: React.FC<BuyerNeighborhoodsEmailProps> = ({
-  name = "Homebuyer",
-  town = "Burlington",
-  county = "Burlington County",
+export const BuyerNeighborhoodsEmail: React.FC<BuyerNeighborhoodsEmailProps> & { PreviewProps?: BuyerNeighborhoodsEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
   unsubscribeUrl,
 }) => {
   return (
@@ -184,7 +184,7 @@ const tipBox: React.CSSProperties = {
 };
 
 const tipNumber: React.CSSProperties = {
-  backgroundColor: "#C99C33",
+  backgroundColor: "#1F5FD6",
   color: "white",
   width: "30px",
   height: "30px",
@@ -218,18 +218,16 @@ const tipText: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
 const highlightTitle: React.CSSProperties = {
   fontSize: "14px",
   fontWeight: "600",
-  color: "#C99C33",
+  color: "#0B1F3A",
   textTransform: "uppercase" as const,
   letterSpacing: "0.5px",
   margin: "0 0 10px",
@@ -253,5 +251,12 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+BuyerNeighborhoodsEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BuyerNeighborhoodsEmailProps;
 
 export default BuyerNeighborhoodsEmail;

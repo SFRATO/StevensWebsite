@@ -5,7 +5,7 @@
  * run on a separate runtime and cannot import from the Astro source tree — the
  * same reason _shared/tokens.ts exists twice. Keep the two in sync.
  *
- * There is deliberately NO office address and NO brokerage here.
+ * There is deliberately NO office address here. The brokerage IS here (below).
  */
 
 export const AGENT_NAME = "Steven Frato";
@@ -51,7 +51,8 @@ export const PHONE_LABEL = 'Cell';
 
 export const LICENSE_NUMBER = "2567370";
 export const LICENSE_LINE =
-  `${AGENT_NAME}, NJ Licensed Real Estate Salesperson, License #${LICENSE_NUMBER}.`;
+  `${BROKERAGE_NAME} — ${BROKERAGE_DESCRIPTOR}. ` +
+  `${AGENT_NAME}, ${LICENSE_TYPE}, NJ License #${LICENSE_NUMBER}.`;
 
 /**
  * Postal address for email footers.

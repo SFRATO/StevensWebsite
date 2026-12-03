@@ -20,6 +20,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SESClient, SendEmailCommand } from "npm:@aws-sdk/client-ses";
 import { createToken } from "../_shared/tokens.ts";
+import { assertDisclosed, withDisclosure } from "../_shared/compliance.ts";
 
 // Environment
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -595,7 +596,9 @@ serve(async (req) => {
             console.error(`No renderer for template_id '${match.rule.template_id}' — skipping.`);
             continue;
           }
-          rendered = renderer(match, zip, unsubscribeUrl);
+          // Lead-facing mail is advertising: disclosure is mandatory (N.J.A.C. 11:5-6.1).
+          rendered = withDisclosure(renderer(match, zip, unsubscribeUrl));
+          assertDisclosed(rendered);
           recipient = lead.email;
         }
 

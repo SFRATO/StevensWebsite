@@ -20,13 +20,24 @@ interface InvestorRoiEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const InvestorRoiEmail: React.FC<InvestorRoiEmailProps> = ({
-  name = "Investor",
-  town = "Burlington",
-  county = "Burlington County",
-  medianPrice = "$385,000",
+export const InvestorRoiEmail: React.FC<InvestorRoiEmailProps> & { PreviewProps?: InvestorRoiEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
+  medianPrice,
   unsubscribeUrl,
 }) => {
+  // Only run the worked example when we have a real median price to base it on.
+  const price = medianPrice
+    ? parseInt(medianPrice.replace(/[^0-9]/g, ""), 10)
+    : NaN;
+  const hasPrice = Boolean(medianPrice) && Number.isFinite(price) && price > 0;
+  const usd = (n: number) =>
+    new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    }).format(n);
   return (
     <Html>
       <Head />
@@ -81,80 +92,57 @@ export const InvestorRoiEmail: React.FC<InvestorRoiEmailProps> = ({
                 Monthly Rent / Purchase Price = 1% or higher
               </Text>
               <Text style={metricInsight}>
-                A {medianPrice} property should ideally rent for{" "}
-                {(() => {
-                  const price = parseInt(medianPrice.replace(/[^0-9]/g, ""));
-                  return new Intl.NumberFormat("en-US", {
-                    style: "currency",
-                    currency: "USD",
-                    maximumFractionDigits: 0,
-                  }).format(price * 0.01);
-                })()}
-                /month or more. In {county}, this can be challenging at median
-                prices but achievable with below-market opportunities.
+                {hasPrice
+                  ? `A ${medianPrice} property should ideally rent for ${usd(price * 0.01)}/month or more.`
+                  : "A property should ideally rent for at least 1% of its purchase price each month."}{" "}
+                In {county}, this can be challenging at median prices but
+                achievable with below-market opportunities.
               </Text>
             </Section>
 
-            <Heading as="h3" style={subheading}>
-              Sample Investment Analysis
-            </Heading>
+            {hasPrice && (
+              <>
+                <Heading as="h3" style={subheading}>
+                  Sample Investment Analysis
+                </Heading>
 
-            <Section style={analysisBox}>
-              <Text style={analysisTitle}>
-                Hypothetical Single-Family Rental in {town}
-              </Text>
-              <table style={analysisTable}>
-                <tbody>
-                  <tr>
-                    <td style={analysisLabel}>Purchase Price:</td>
-                    <td style={analysisValue}>{medianPrice}</td>
-                  </tr>
-                  <tr>
-                    <td style={analysisLabel}>Down Payment (25%):</td>
-                    <td style={analysisValue}>
-                      {(() => {
-                        const price = parseInt(medianPrice.replace(/[^0-9]/g, ""));
-                        return new Intl.NumberFormat("en-US", {
-                          style: "currency",
-                          currency: "USD",
-                          maximumFractionDigits: 0,
-                        }).format(price * 0.25);
-                      })()}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style={analysisLabel}>Est. Monthly Rent:</td>
-                    <td style={analysisValue}>
-                      {(() => {
-                        const price = parseInt(medianPrice.replace(/[^0-9]/g, ""));
-                        return new Intl.NumberFormat("en-US", {
-                          style: "currency",
-                          currency: "USD",
-                          maximumFractionDigits: 0,
-                        }).format(price * 0.007);
-                      })()}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style={analysisLabel}>Est. Monthly Expenses:</td>
-                    <td style={analysisValue}>
-                      {(() => {
-                        const price = parseInt(medianPrice.replace(/[^0-9]/g, ""));
-                        return new Intl.NumberFormat("en-US", {
-                          style: "currency",
-                          currency: "USD",
-                          maximumFractionDigits: 0,
-                        }).format(price * 0.005);
-                      })()}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-              <Text style={analysisNote}>
-                *Expenses include mortgage, taxes, insurance, maintenance reserves,
-                and property management
-              </Text>
-            </Section>
+                <Section style={analysisBox}>
+                  <Text style={analysisTitle}>
+                    Hypothetical Single-Family Rental in {town}
+                  </Text>
+                  <table style={analysisTable}>
+                    <tbody>
+                      <tr>
+                        <td style={analysisLabel}>Purchase Price:</td>
+                        <td style={analysisValue}>{medianPrice}</td>
+                      </tr>
+                      <tr>
+                        <td style={analysisLabel}>Down Payment (25%):</td>
+                        <td style={analysisValue}>
+                          {usd(price * 0.25)}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style={analysisLabel}>Est. Monthly Rent:</td>
+                        <td style={analysisValue}>
+                          {usd(price * 0.007)}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style={analysisLabel}>Est. Monthly Expenses:</td>
+                        <td style={analysisValue}>
+                          {usd(price * 0.005)}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <Text style={analysisNote}>
+                    *Expenses include mortgage, taxes, insurance, maintenance reserves,
+                    and property management
+                  </Text>
+                </Section>
+              </>
+            )}
 
             <Section style={highlightBox}>
               <Text style={highlightTitle}>The Numbers Tell Part of the Story</Text>
@@ -230,11 +218,10 @@ const paragraph: React.CSSProperties = {
 };
 
 const metricCard: React.CSSProperties = {
-  backgroundColor: "#f9f9f9",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
+  borderRadius: "0",
   marginBottom: "15px",
-  borderLeft: "3px solid #C99C33",
 };
 
 const metricTitle: React.CSSProperties = {
@@ -246,7 +233,7 @@ const metricTitle: React.CSSProperties = {
 
 const metricDescription: React.CSSProperties = {
   fontSize: "13px",
-  color: "#C99C33",
+  color: "#0B1F3A",
   fontFamily: "monospace",
   margin: "0 0 10px",
 };
@@ -267,7 +254,7 @@ const analysisBox: React.CSSProperties = {
 
 const analysisTitle: React.CSSProperties = {
   fontSize: "14px",
-  color: "#C99C33",
+  color: "#0B1F3A",
   textTransform: "uppercase" as const,
   letterSpacing: "0.5px",
   margin: "0 0 20px",
@@ -300,11 +287,9 @@ const analysisNote: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -333,5 +318,13 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+InvestorRoiEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  medianPrice: "$512,000",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies InvestorRoiEmailProps;
 
 export default InvestorRoiEmail;

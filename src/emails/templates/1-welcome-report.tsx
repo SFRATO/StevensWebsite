@@ -8,33 +8,35 @@ import {
   Text,
   Heading,
 } from "@react-email/components";
+import { PHONE, PHONE_LABEL } from "../../data/contact";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Button } from "../components/Button";
 
 interface WelcomeReportEmailProps {
   name: string;
-  address: string;
+  address?: string;
   town: string;
-  zipcode: string;
+  zipcode?: string;
+  unsubscribeUrl?: string;
 }
 
-export const WelcomeReportEmail: React.FC<WelcomeReportEmailProps> = ({
-  name = "Homeowner",
-  address = "123 Main Street",
-  town = "Burlington",
-  zipcode = "08016",
+export const WelcomeReportEmail: React.FC<WelcomeReportEmailProps> & { PreviewProps?: WelcomeReportEmailProps } = ({
+  name = "there",
+  address,
+  town = "your area",
+  zipcode,
+  unsubscribeUrl,
 }) => {
-  // Generate the PDF download URL
-  const pdfParams = new URLSearchParams({
-    zipcode,
-    name,
-    address,
-    town,
-  });
+  // Generate the PDF download URL. Only pass the fields we actually have.
+  const pdfParams = new URLSearchParams({ name, town });
+  if (zipcode) pdfParams.set("zipcode", zipcode);
+  if (address) pdfParams.set("address", address);
   const pdfUrl = `https://stevenfrato.com/.netlify/functions/generate-pdf?${pdfParams.toString()}`;
 
-  const fullAddress = `${address}, ${town}, NJ ${zipcode}`;
+  const fullAddress = address
+    ? `${address}, ${town}, NJ${zipcode ? ` ${zipcode}` : ""}`
+    : undefined;
 
   return (
     <Html>
@@ -52,13 +54,16 @@ export const WelcomeReportEmail: React.FC<WelcomeReportEmailProps> = ({
 
             <Text style={paragraph}>
               Thank you for your interest in the {town}, NJ real estate market.
-              I've prepared a personalized market analysis based on your
-              property at:
+              {fullAddress
+                ? " I've prepared a personalized market analysis based on your property at:"
+                : " I've prepared a personalized market analysis for you."}
             </Text>
 
-            <Section style={addressBox}>
-              <Text style={addressText}>{fullAddress}</Text>
-            </Section>
+            {fullAddress && (
+              <Section style={addressBox}>
+                <Text style={addressText}>{fullAddress}</Text>
+              </Section>
+            )}
 
             <Section style={ctaSection}>
               <Button href={pdfUrl}>Download Your Market Report (PDF)</Button>
@@ -70,7 +75,8 @@ export const WelcomeReportEmail: React.FC<WelcomeReportEmailProps> = ({
 
             <ul style={list}>
               <li style={listItem}>
-                Current market conditions for {town} ({zipcode})
+                Current market conditions for {town}
+                {zipcode ? ` (${zipcode})` : ""}
               </li>
               <li style={listItem}>
                 Median sale price and year-over-year trends
@@ -102,11 +108,11 @@ export const WelcomeReportEmail: React.FC<WelcomeReportEmailProps> = ({
               <br />
               <strong>Steven Frato</strong>
               <br />
-              (609) 496-3330
+              {PHONE_LABEL} {PHONE}
             </Text>
           </Section>
 
-          <Footer />
+          <Footer unsubscribeUrl={unsubscribeUrl} />
         </Container>
       </Body>
     </Html>
@@ -182,10 +188,9 @@ const ctaSection: React.CSSProperties = {
 };
 
 const consultationBox: React.CSSProperties = {
-  background: "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -209,5 +214,13 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+WelcomeReportEmail.PreviewProps = {
+  name: "Pat",
+  address: "1 Main St",
+  town: "Edison",
+  zipcode: "08817",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies WelcomeReportEmailProps;
 
 export default WelcomeReportEmail;

@@ -8,6 +8,7 @@
 
 import type { Handler, HandlerEvent, HandlerContext } from "@netlify/functions";
 import { checkEmail } from "./_shared/emailCheck";
+import { handleFormSubmission } from "./_shared/intake/form-submission";
 
 interface FormSubmission {
   "form-name": string;
@@ -228,9 +229,11 @@ const handler: Handler = async (event: HandlerEvent, context: HandlerContext) =>
     // Forward to Supabase Edge Function for lead management and email campaigns
     if (SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY) {
       try {
-        const supabaseResponse = await fetch(
-          `${SUPABASE_URL}/functions/v1/handle-form-submission`,
-          {
+        // INTAKE_IN_NODE=1: the same handler runs in this process (ported from
+        // the handle-form-submission edge function). Unset: the edge function,
+        // over HTTP, as before. Both take the same Request and return the same
+        // Response, so everything below is shared.
+        const init: RequestInit = {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -265,8 +268,11 @@ const handler: Handler = async (event: HandlerEvent, context: HandlerContext) =>
               message: formData.message,
               source_path: formData["source-path"],
             }),
-          }
-        );
+          };
+        const supabaseResponse =
+          process.env.INTAKE_IN_NODE === "1"
+            ? await handleFormSubmission(new Request("http://in-process/handle-form-submission", init))
+            : await fetch(`${SUPABASE_URL}/functions/v1/handle-form-submission`, init);
 
         if (!supabaseResponse.ok) {
           const errorText = await supabaseResponse.text();
@@ -282,81 +288,14 @@ const handler: Handler = async (event: HandlerEvent, context: HandlerContext) =>
         // Continue with PDF generation even if Supabase fails
       }
     } else {
-      console.warn("Supabase not configured - skipping lead management");
-
-      // Fallback: Call the legacy trigger-email-sequence function
-      try {
-        const emailResponse = await fetch(
-          `${process.env.URL}/.netlify/functions/trigger-email-sequence`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              email: formData.email,
-              name: formData.name,
-              location: formData["source-location"],
-              address: formData.address,
-              town: formData.town,
-              zipcode: formData.zipcode,
-              phone: formData.phone,
-            }),
-          }
-        );
-
-        if (!emailResponse.ok) {
-          console.error("Failed to trigger email sequence:", await emailResponse.text());
-        }
-        // NOTE: leadPersisted is deliberately NOT set here.
-        //
-        // trigger-email-sequence writes to no database — it sends two emails and
-        // console.logs the sequence it "would" schedule. It also swallows its own
-        // SES errors and returns 200 regardless, so `emailResponse.ok` says nothing
-        // about whether the lead was stored. Treating it as persistence produced a
-        // "thank you" for leads that existed nowhere, which is the exact failure the
-        // leadPersisted guard below was written to prevent.
-        //
-        // Reaching this branch at all means SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY
-        // are unset, which is a misconfiguration. Returning 502 surfaces it instead
-        // of hiding it behind a success message.
-      } catch (emailError) {
-        console.error("Error calling trigger-email-sequence:", emailError);
-      }
+      // Misconfiguration. Falls through to the 502 below rather than showing a
+      // "thank you" for a lead that exists nowhere.
+      console.error("Supabase not configured - lead cannot be stored");
     }
 
-    // Trigger PDF generation (runs independently of email system).
-    // Skipped for qualification follow-ups — step 2 of the popup is updating a
-    // lead whose report was already generated seconds earlier — and for contact
-    // submissions, which asked a question rather than requesting a report and may
-    // carry no address or zipcode to build one from.
-    if (formData.qualify !== "1" && submissionType !== "contact") {
-      try {
-        const pdfResponse = await fetch(
-          `${process.env.URL}/.netlify/functions/generate-pdf`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              location: formData["source-location"],
-              email: formData.email,
-              name: formData.name,
-              address: formData.address,
-              town: formData.town,
-              zipcode: formData.zipcode,
-            }),
-          }
-        );
-
-        if (!pdfResponse.ok) {
-          console.error("Failed to generate PDF:", await pdfResponse.text());
-        }
-      } catch (pdfError) {
-        console.error("Error calling generate-pdf:", pdfError);
-      }
-    }
+    // No PDF is generated here. This used to POST to generate-pdf and discard
+    // the result; the welcome email links to generate-pdf (GET), which renders
+    // the report when it is opened.
 
     // Only report success if the lead was durably persisted. Otherwise return a
     // non-2xx so the client shows a real error and the visitor can retry — never a

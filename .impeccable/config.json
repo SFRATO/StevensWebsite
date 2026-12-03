@@ -14,6 +14,24 @@
         "value": "montserrat",
         "createdAt": "2026-12-01T13:00:35.595Z",
         "reason": "Brand typeface: CLAUDE.md brand guide sets Montserrat for headlines; fonts.css only self-hosts it"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "supabase/functions/_shared/compliance.ts"
+        ],
+        "createdAt": "2026-12-03T01:17:08.262Z",
+        "reason": "agent decision: email HTML; mail clients do not reliably load web fonts, Arial is the standard fallback (brand checklist email uses Inter,Helvetica,Arial)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "netlify/functions/_shared/email/legacy-disclosure.ts"
+        ],
+        "createdAt": "2026-12-03T01:17:08.281Z",
+        "reason": "agent decision: email HTML; mail clients do not reliably load web fonts, Arial is the standard fallback (brand checklist email uses Inter,Helvetica,Arial)"
       }
     ]
   }

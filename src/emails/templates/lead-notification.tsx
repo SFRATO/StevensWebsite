@@ -15,21 +15,21 @@ interface LeadNotificationEmailProps {
   name: string;
   email: string;
   phone?: string;
-  address: string;
-  town: string;
-  zipcode: string;
+  address?: string;
+  town?: string;
+  zipcode?: string;
   sourceUrl?: string;
   submittedAt?: string;
 }
 
-export const LeadNotificationEmail: React.FC<LeadNotificationEmailProps> = ({
-  name = "John Doe",
-  email = "john@example.com",
+export const LeadNotificationEmail: React.FC<LeadNotificationEmailProps> & { PreviewProps?: LeadNotificationEmailProps } = ({
+  name,
+  email,
   phone,
-  address = "123 Main Street",
-  town = "Burlington",
-  zipcode = "08016",
-  sourceUrl = "https://stevenfrato.com/market/08016/",
+  address,
+  town,
+  zipcode,
+  sourceUrl,
   submittedAt = new Date().toLocaleString("en-US", {
     dateStyle: "full",
     timeStyle: "short",
@@ -57,14 +57,113 @@ export const LeadNotificationEmail: React.FC<LeadNotificationEmailProps> = ({
               <tbody>
                 <tr>
                   <td style={labelCell}>Name:</td>
-                  <td style={valueCell}>{name}</td>
+                  <td style={valueCell}>{name || "Not provided"}</td>
                 </tr>
                 <tr>
                   <td style={labelCell}>Email:</td>
                   <td style={valueCell}>
-                    <Link href={`mailto:${email}`} style={link}>
-                      {email}
-                    </Link>
+                    {email ? (
+                      <Link href={`mailto:${email}`} style={link}>
+                        {email}
+                      </Link>
+                    ) : (
+                      "Not provided"
+                    )}
+                  </td>
+                </tr>
+                {phone && (
+                  <tr>
+                    <td style={labelCell}>Phone:</td>
+                    <td style={valueCell}>
+                      <Link href={`tel:${phone}`} style={link}>
+                        {phone}
+                      </Link>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+
+            {(address || town || zipcode) && (
+              <>
+                <Hr style={sectionDivider} />
+
+                <Heading as="h3" style={sectionHeading}>
+                  Property Details
+                </Heading>
+
+                <table style={table}>
+                  <tbody>
+                    {address && (
+                      <tr>
+                        <td style={labelCell}>Address:</td>
+                        <td style={valueCell}>{address}</td>
+                      </tr>
+                    )}
+                    {town && (
+                      <tr>
+                        <td style={labelCell}>Town:</td>
+                        <td style={valueCell}>{town}</td>
+                      </tr>
+                    )}
+                    {zipcode && (
+                      <tr>
+                        <td style={labelCell}>Zip Code:</td>
+                        <td style={valueCell}>{zipcode}</td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </>
+            )}
+
+            {sourceUrl && (
+              <>
+                <Hr style={sectionDivider} />
+
+                <Heading as="h3" style={sectionHeading}>
+                  Source
+                </Heading>
+
+                <table style={table}>
+                  <tbody>
+                    <tr>
+                      <td style={labelCell}>Page:</td>
+                      <td style={valueCell}>
+                        <Link href={sourceUrl} style={link}>
+                          {sourceUrl}
+                        </Link>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </>
+            )}
+          </Section>
+
+          <Hr style={divider} />
+
+          <Section style={content}>
+            <Heading as="h3" style={sectionHeading}>
+              Contact Information
+            </Heading>
+
+            <table style={table}>
+              <tbody>
+                <tr>
+                  <td style={labelCell}>Name:</td>
+                  <td style={valueCell}>{name || "Not provided"}</td>
+                </tr>
+                <tr>
+                  <td style={labelCell}>Email:</td>
+                  <td style={valueCell}>
+                    {email ? (
+                      <Link href={`mailto:${email}`} style={link}>
+                        {email}
+                      </Link>
+                    ) : (
+                      "Not provided"
+                    )}
                   </td>
                 </tr>
                 {phone && (
@@ -156,7 +255,7 @@ const header: React.CSSProperties = {
 
 const alertBadge: React.CSSProperties = {
   display: "inline-block",
-  backgroundColor: "#4CAF50",
+  backgroundColor: "#0B1F3A",
   color: "#ffffff",
   padding: "6px 16px",
   borderRadius: "20px",
@@ -180,7 +279,7 @@ const timestamp: React.CSSProperties = {
 };
 
 const divider: React.CSSProperties = {
-  borderTop: "2px solid #C99C33",
+  borderTop: "2px solid #1F5FD6",
   margin: "20px 0",
 };
 
@@ -196,7 +295,7 @@ const content: React.CSSProperties = {
 const sectionHeading: React.CSSProperties = {
   fontSize: "16px",
   fontWeight: "600",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0 0 15px",
   textTransform: "uppercase" as const,
   letterSpacing: "0.5px",
@@ -223,7 +322,7 @@ const valueCell: React.CSSProperties = {
 };
 
 const link: React.CSSProperties = {
-  color: "#C99C33",
+  color: "#1F5FD6",
   textDecoration: "none",
 };
 
@@ -237,5 +336,15 @@ const footerText: React.CSSProperties = {
   color: "#999",
   margin: "0",
 };
+
+LeadNotificationEmail.PreviewProps = {
+  name: "Pat Example",
+  email: "pat@example.test",
+  phone: "(732) 555-0100",
+  address: "1 Main St",
+  town: "Edison",
+  zipcode: "08817",
+  sourceUrl: "https://stevenfrato.com/market/middlesex/edison/",
+} satisfies LeadNotificationEmailProps;
 
 export default LeadNotificationEmail;

@@ -14,10 +14,12 @@ import { Button } from "../components/Button";
 
 interface PreparationTipsEmailProps {
   location: string;
+  unsubscribeUrl?: string;
 }
 
-export const PreparationTipsEmail: React.FC<PreparationTipsEmailProps> = ({
-  location = "Burlington County",
+export const PreparationTipsEmail: React.FC<PreparationTipsEmailProps> & { PreviewProps?: PreparationTipsEmailProps } = ({
+  location = "your area",
+  unsubscribeUrl,
 }) => {
   return (
     <Html>
@@ -118,7 +120,7 @@ export const PreparationTipsEmail: React.FC<PreparationTipsEmailProps> = ({
             </Text>
           </Section>
 
-          <Footer />
+          <Footer unsubscribeUrl={unsubscribeUrl} />
         </Container>
       </Body>
     </Html>
@@ -165,7 +167,7 @@ const tipSection: React.CSSProperties = {
 const tipNumber: React.CSSProperties = {
   width: "36px",
   height: "36px",
-  backgroundColor: "#C99C33",
+  backgroundColor: "#1F5FD6",
   color: "#fff",
   borderRadius: "50%",
   fontSize: "16px",
@@ -220,5 +222,10 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+PreparationTipsEmail.PreviewProps = {
+  location: "Edison",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies PreparationTipsEmailProps;
 
 export default PreparationTipsEmail;

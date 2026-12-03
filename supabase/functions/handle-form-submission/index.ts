@@ -14,6 +14,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SESClient, SendEmailCommand } from "npm:@aws-sdk/client-ses";
 import { createToken } from "../_shared/tokens.ts";
+import { assertDisclosed, withDisclosure } from "../_shared/compliance.ts";
 import { EMAIL as AGENT_EMAIL_DEFAULT } from "../_shared/contact.ts";
 import {
   AGENT_NAME,
@@ -812,7 +813,11 @@ sf@stevenfrato.com
 Unsubscribe: ${unsubscribeUrl}
   `.trim();
 
+  // N.J.A.C. 11:5-6.1: brokerage-first header + disclosure, checked before send.
+  const welcome = withDisclosure({ subject: `Your ${lead.town} Market Report is Ready`, html: htmlBody, text: textBody });
+
   try {
+    assertDisclosed(welcome);
     const command = new SendEmailCommand({
       Source: `Steven Frato <${SES_SENDER_EMAIL}>`,
       Destination: {
@@ -824,8 +829,8 @@ Unsubscribe: ${unsubscribeUrl}
           Charset: "UTF-8",
         },
         Body: {
-          Html: { Data: htmlBody, Charset: "UTF-8" },
-          Text: { Data: textBody, Charset: "UTF-8" },
+          Html: { Data: welcome.html, Charset: "UTF-8" },
+          Text: { Data: welcome.text, Charset: "UTF-8" },
         },
       },
       ReplyToAddresses: [AGENT_NOTIFY_EMAILS[0]],

@@ -17,14 +17,17 @@ interface MarketDeepDiveEmailProps {
   medianPrice?: string;
   priceChange?: string;
   daysOnMarket?: string;
+  unsubscribeUrl?: string;
 }
 
-export const MarketDeepDiveEmail: React.FC<MarketDeepDiveEmailProps> = ({
-  location = "Burlington County",
-  medianPrice = "$385,000",
-  priceChange = "+4.2%",
-  daysOnMarket = "28",
+export const MarketDeepDiveEmail: React.FC<MarketDeepDiveEmailProps> & { PreviewProps?: MarketDeepDiveEmailProps } = ({
+  location = "your area",
+  medianPrice,
+  priceChange,
+  daysOnMarket,
+  unsubscribeUrl,
 }) => {
+  const hasMetrics = Boolean(medianPrice || daysOnMarket);
   return (
     <Html>
       <Head />
@@ -43,40 +46,55 @@ export const MarketDeepDiveEmail: React.FC<MarketDeepDiveEmailProps> = ({
               selling timeline.
             </Text>
 
-            <Heading as="h3" style={subheading}>
-              The Key Metrics
-            </Heading>
+            {hasMetrics && (
+              <>
+                <Heading as="h3" style={subheading}>
+                  The Key Metrics
+                </Heading>
 
-            <Section style={metricsGrid}>
-              <Section style={metricBox}>
-                <Text style={metricLabel}>Median Price</Text>
-                <Text style={metricValue}>{medianPrice}</Text>
-                <Text style={metricChange}>{priceChange} YoY</Text>
-              </Section>
+                <Section style={metricsGrid}>
+                  {medianPrice && (
+                    <Section style={metricBox}>
+                      <Text style={metricLabel}>Median Price</Text>
+                      <Text style={metricValue}>{medianPrice}</Text>
+                      {priceChange && (
+                        <Text style={metricChange}>{priceChange} YoY</Text>
+                      )}
+                    </Section>
+                  )}
 
-              <Section style={metricBox}>
-                <Text style={metricLabel}>Days on Market</Text>
-                <Text style={metricValue}>{daysOnMarket}</Text>
-                <Text style={metricSubtext}>Average</Text>
-              </Section>
-            </Section>
+                  {daysOnMarket && (
+                    <Section style={metricBox}>
+                      <Text style={metricLabel}>Days on Market</Text>
+                      <Text style={metricValue}>{daysOnMarket}</Text>
+                      <Text style={metricSubtext}>Median</Text>
+                    </Section>
+                  )}
+                </Section>
+              </>
+            )}
 
             <Heading as="h3" style={subheading}>
               What This Means for Sellers
             </Heading>
 
-            <Text style={paragraph}>
-              <strong>Prices are up.</strong> Home values in {location} have
-              increased {priceChange} compared to last year. If you've owned
-              your home for a few years, you've likely built significant equity.
-            </Text>
+            {priceChange && (
+              <Text style={paragraph}>
+                <strong>Prices have moved {priceChange} year over year.</strong>{" "}
+                That is the change in the median sale price in {location}
+                compared to last year. If you've owned your home for a few
+                years, you may have built significant equity.
+              </Text>
+            )}
 
-            <Text style={paragraph}>
-              <strong>Homes are selling quickly.</strong> With an average of{" "}
-              {daysOnMarket} days on market, well-priced homes are finding
-              buyers fast. This reduces the carrying costs and stress of a
-              prolonged sale.
-            </Text>
+            {daysOnMarket && (
+              <Text style={paragraph}>
+                <strong>Time on market matters.</strong> The median home in{" "}
+                {location} is currently taking {daysOnMarket} days to sell.
+                Well-priced homes sell faster, which reduces the carrying costs
+                and stress of a prolonged sale.
+              </Text>
+            )}
 
             <Text style={paragraph}>
               <strong>Buyer demand remains strong.</strong> Even with changing
@@ -104,7 +122,7 @@ export const MarketDeepDiveEmail: React.FC<MarketDeepDiveEmailProps> = ({
             </Text>
           </Section>
 
-          <Footer />
+          <Footer unsubscribeUrl={unsubscribeUrl} />
         </Container>
       </Body>
     </Html>
@@ -175,13 +193,13 @@ const metricLabel: React.CSSProperties = {
 const metricValue: React.CSSProperties = {
   fontSize: "28px",
   fontWeight: "bold",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0",
 };
 
 const metricChange: React.CSSProperties = {
   fontSize: "14px",
-  color: "#4CAF50",
+  color: "#0B1F3A",
   margin: "5px 0 0",
 };
 
@@ -202,5 +220,13 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+MarketDeepDiveEmail.PreviewProps = {
+  location: "Edison",
+  medianPrice: "$512,000",
+  priceChange: "-1.3%",
+  daysOnMarket: "19",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies MarketDeepDiveEmailProps;
 
 export default MarketDeepDiveEmail;

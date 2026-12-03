@@ -8,6 +8,7 @@ import {
   Text,
   Heading,
 } from "@react-email/components";
+import { PHONE, PHONE_LABEL } from "../../data/contact";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Button } from "../components/Button";
@@ -15,20 +16,19 @@ import { Button } from "../components/Button";
 interface BothWelcomeEmailProps {
   name: string;
   town: string;
-  zipcode: string;
+  zipcode?: string;
   county: string;
   medianPrice?: string;
   marketType?: "seller" | "buyer" | "balanced";
   unsubscribeUrl?: string;
 }
 
-export const BothWelcomeEmail: React.FC<BothWelcomeEmailProps> = ({
-  name = "Homeowner",
-  town = "Burlington",
-  zipcode = "08016",
-  county = "Burlington County",
-  medianPrice = "$385,000",
-  marketType = "balanced",
+export const BothWelcomeEmail: React.FC<BothWelcomeEmailProps> & { PreviewProps?: BothWelcomeEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
+  medianPrice,
+  marketType,
   unsubscribeUrl,
 }) => {
   const marketTypeLabel =
@@ -36,7 +36,9 @@ export const BothWelcomeEmail: React.FC<BothWelcomeEmailProps> = ({
       ? "Seller's Market"
       : marketType === "buyer"
       ? "Buyer's Market"
-      : "Balanced Market";
+      : marketType === "balanced"
+      ? "Balanced Market"
+      : undefined;
 
   return (
     <Html>
@@ -58,21 +60,29 @@ export const BothWelcomeEmail: React.FC<BothWelcomeEmailProps> = ({
               I'm here to help you navigate both transactions successfully.
             </Text>
 
-            <Section style={dualBox}>
-              <div style={dualColumn}>
-                <Text style={dualTitle}>Selling</Text>
-                <Text style={dualSubtitle}>Your Current Home</Text>
-                <Text style={dualStat}>{medianPrice}</Text>
-                <Text style={dualLabel}>Median in {town}</Text>
-              </div>
-              <div style={dualDivider}></div>
-              <div style={dualColumn}>
-                <Text style={dualTitle}>Buying</Text>
-                <Text style={dualSubtitle}>Your Next Home</Text>
-                <Text style={dualStat}>{marketTypeLabel}</Text>
-                <Text style={dualLabel}>Current Conditions</Text>
-              </div>
-            </Section>
+            {(medianPrice || marketTypeLabel) && (
+              <Section style={dualBox}>
+                {medianPrice && (
+                  <div style={dualColumn}>
+                    <Text style={dualTitle}>Selling</Text>
+                    <Text style={dualSubtitle}>Your Current Home</Text>
+                    <Text style={dualStat}>{medianPrice}</Text>
+                    <Text style={dualLabel}>Median in {town}</Text>
+                  </div>
+                )}
+                {medianPrice && marketTypeLabel && (
+                  <div style={dualDivider}></div>
+                )}
+                {marketTypeLabel && (
+                  <div style={dualColumn}>
+                    <Text style={dualTitle}>Buying</Text>
+                    <Text style={dualSubtitle}>Your Next Home</Text>
+                    <Text style={dualStat}>{marketTypeLabel}</Text>
+                    <Text style={dualLabel}>Current Conditions</Text>
+                  </div>
+                )}
+              </Section>
+            )}
 
             <Heading as="h3" style={subheading}>
               The Key Questions We'll Answer Together
@@ -124,7 +134,7 @@ export const BothWelcomeEmail: React.FC<BothWelcomeEmailProps> = ({
               <br />
               <strong>Steven Frato</strong>
               <br />
-              (609) 496-3330
+              {PHONE_LABEL} {PHONE}
             </Text>
           </Section>
 
@@ -196,7 +206,7 @@ const dualDivider: React.CSSProperties = {
 const dualTitle: React.CSSProperties = {
   fontSize: "12px",
   fontWeight: "600",
-  color: "#C99C33",
+  color: "#0B1F3A",
   textTransform: "uppercase" as const,
   letterSpacing: "1px",
   margin: "0 0 5px",
@@ -233,11 +243,9 @@ const listItem: React.CSSProperties = {
 };
 
 const consultationBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -266,5 +274,15 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+BothWelcomeEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  zipcode: "08817",
+  county: "Middlesex County",
+  medianPrice: "$512,000",
+  marketType: "seller",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BothWelcomeEmailProps;
 
 export default BothWelcomeEmail;

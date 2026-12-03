@@ -118,7 +118,7 @@ const links: React.CSSProperties = {
 };
 
 const link: React.CSSProperties = {
-  color: "#C99C33",
+  color: "#1F5FD6",
   textDecoration: "none",
 };
 

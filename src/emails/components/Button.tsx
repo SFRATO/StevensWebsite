@@ -24,7 +24,7 @@ export const Button: React.FC<ButtonProps> = ({
 const baseButton: React.CSSProperties = {
   display: "inline-block",
   padding: "12px 30px",
-  borderRadius: "6px",
+  borderRadius: "4px",
   fontWeight: "600",
   fontSize: "16px",
   textDecoration: "none",
@@ -33,7 +33,7 @@ const baseButton: React.CSSProperties = {
 
 const primaryButton: React.CSSProperties = {
   ...baseButton,
-  backgroundColor: "#C99C33",
+  backgroundColor: "#1F5FD6",
   color: "#ffffff",
 };
 

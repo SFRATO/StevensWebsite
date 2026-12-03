@@ -9,6 +9,7 @@ import {
   Heading,
   Link,
 } from "@react-email/components";
+import { PHONE, PHONE_LABEL } from "../../data/contact";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Button } from "../components/Button";
@@ -20,10 +21,10 @@ interface GeneralAvailableEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const GeneralAvailableEmail: React.FC<GeneralAvailableEmailProps> = ({
-  name = "Friend",
-  town = "Burlington",
-  county = "Burlington County",
+export const GeneralAvailableEmail: React.FC<GeneralAvailableEmailProps> & { PreviewProps?: GeneralAvailableEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
   unsubscribeUrl,
 }) => {
   return (
@@ -75,7 +76,7 @@ export const GeneralAvailableEmail: React.FC<GeneralAvailableEmailProps> = ({
                     <td style={contactLabel}>Phone:</td>
                     <td style={contactValue}>
                       <Link href="tel:6094963330" style={contactLink}>
-                        (609) 496-3330
+                        {PHONE_LABEL} {PHONE}
                       </Link>
                     </td>
                   </tr>
@@ -184,11 +185,9 @@ const paragraph: React.CSSProperties = {
 };
 
 const openInvitation: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "25px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -240,7 +239,7 @@ const contactValue: React.CSSProperties = {
 };
 
 const contactLink: React.CSSProperties = {
-  color: "#C99C33",
+  color: "#1F5FD6",
   textDecoration: "none",
 };
 
@@ -283,5 +282,12 @@ const psText: React.CSSProperties = {
   lineHeight: "1.6",
   margin: "0",
 };
+
+GeneralAvailableEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies GeneralAvailableEmailProps;
 
 export default GeneralAvailableEmail;

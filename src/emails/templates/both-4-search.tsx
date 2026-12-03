@@ -20,11 +20,11 @@ interface BothSearchEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const BothSearchEmail: React.FC<BothSearchEmailProps> = ({
-  name = "Homeowner",
-  town = "Burlington",
-  county = "Burlington County",
-  inventory = 45,
+export const BothSearchEmail: React.FC<BothSearchEmailProps> & { PreviewProps?: BothSearchEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
+  inventory,
   unsubscribeUrl,
 }) => {
   return (
@@ -47,12 +47,14 @@ export const BothSearchEmail: React.FC<BothSearchEmailProps> = ({
               simultaneously, your search strategy matters.
             </Text>
 
-            <Section style={inventoryBox}>
-              <Text style={inventoryNumber}>{inventory}</Text>
-              <Text style={inventoryLabel}>
-                Active listings in {town} area
-              </Text>
-            </Section>
+            {inventory != null && (
+              <Section style={inventoryBox}>
+                <Text style={inventoryNumber}>{inventory}</Text>
+                <Text style={inventoryLabel}>
+                  Active listings in {town} area
+                </Text>
+              </Section>
+            )}
 
             <Heading as="h3" style={subheading}>
               Search Strategy for Buy-Sell Situations
@@ -217,7 +219,7 @@ const inventoryBox: React.CSSProperties = {
 const inventoryNumber: React.CSSProperties = {
   fontSize: "48px",
   fontWeight: "bold",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0",
   lineHeight: "1",
 };
@@ -239,7 +241,7 @@ const tipCard: React.CSSProperties = {
 };
 
 const tipNumber: React.CSSProperties = {
-  backgroundColor: "#C99C33",
+  backgroundColor: "#1F5FD6",
   color: "white",
   width: "30px",
   height: "30px",
@@ -284,11 +286,9 @@ const listItem: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -317,5 +317,13 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+BothSearchEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  inventory: 61,
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BothSearchEmailProps;
 
 export default BothSearchEmail;

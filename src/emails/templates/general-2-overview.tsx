@@ -22,29 +22,36 @@ interface GeneralOverviewEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const GeneralOverviewEmail: React.FC<GeneralOverviewEmailProps> = ({
-  name = "Friend",
-  town = "Burlington",
-  county = "Burlington County",
-  medianPrice = "$385,000",
-  priceChange = "+4.2%",
-  marketType = "balanced",
+export const GeneralOverviewEmail: React.FC<GeneralOverviewEmailProps> & { PreviewProps?: GeneralOverviewEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
+  medianPrice,
+  priceChange,
+  marketType,
   unsubscribeUrl,
 }) => {
-  const isPositive = priceChange.startsWith("+");
-  const marketTypeLabel =
+  // Named marketTypeName (not marketTypeLabel) so it does not shadow the
+  // marketTypeLabel style object below.
+  const marketTypeName =
     marketType === "seller"
       ? "Seller's Market"
       : marketType === "buyer"
       ? "Buyer's Market"
-      : "Balanced Market";
+      : marketType === "balanced"
+      ? "Balanced Market"
+      : undefined;
 
   const marketDescription =
     marketType === "seller"
       ? "Demand exceeds supply, giving sellers an advantage in negotiations and often resulting in multiple offers."
       : marketType === "buyer"
       ? "More homes are available than buyers, giving purchasers more options and negotiating power."
-      : "Supply and demand are relatively equal, creating fair conditions for both buyers and sellers.";
+      : marketType === "balanced"
+      ? "Supply and demand are relatively equal, creating fair conditions for both buyers and sellers."
+      : undefined;
+
+  const hasMetrics = Boolean(medianPrice || priceChange || marketTypeName);
 
   return (
     <Html>
@@ -66,30 +73,33 @@ export const GeneralOverviewEmail: React.FC<GeneralOverviewEmailProps> = ({
               the {county} market right now.
             </Text>
 
-            <Section style={metricsBox}>
-              <Section style={metricRow}>
-                <Section style={metric}>
-                  <Text style={metricLabel}>Median Price</Text>
-                  <Text style={metricValue}>{medianPrice}</Text>
-                </Section>
-                <Section style={metric}>
-                  <Text style={metricLabel}>YoY Change</Text>
-                  <Text
-                    style={{
-                      ...metricValue,
-                      color: isPositive ? "#4CAF50" : "#f44336",
-                    }}
-                  >
-                    {priceChange}
-                  </Text>
-                </Section>
+            {hasMetrics && (
+              <Section style={metricsBox}>
+                {(medianPrice || priceChange) && (
+                  <Section style={metricRow}>
+                    {medianPrice && (
+                      <Section style={metric}>
+                        <Text style={metricLabel}>Median Price</Text>
+                        <Text style={metricValue}>{medianPrice}</Text>
+                      </Section>
+                    )}
+                    {priceChange && (
+                      <Section style={metric}>
+                        <Text style={metricLabel}>YoY Change</Text>
+                        <Text style={metricValue}>{priceChange}</Text>
+                      </Section>
+                    )}
+                  </Section>
+                )}
+                {marketTypeName && (
+                  <Section style={marketTypeBox}>
+                    <Text style={marketTypeLabel}>Current Conditions</Text>
+                    <Text style={marketTypeValue}>{marketTypeName}</Text>
+                    <Text style={marketTypeDesc}>{marketDescription}</Text>
+                  </Section>
+                )}
               </Section>
-              <Section style={marketTypeBox}>
-                <Text style={marketTypeLabel}>Current Conditions</Text>
-                <Text style={marketTypeValue}>{marketTypeLabel}</Text>
-                <Text style={marketTypeDesc}>{marketDescription}</Text>
-              </Section>
-            </Section>
+            )}
 
             <Heading as="h3" style={subheading}>
               What This Means
@@ -98,9 +108,9 @@ export const GeneralOverviewEmail: React.FC<GeneralOverviewEmailProps> = ({
             <Section style={insightCard}>
               <Text style={insightTitle}>For Potential Sellers</Text>
               <Text style={insightText}>
-                {isPositive
-                  ? `Home values in ${county} have increased ${priceChange} over the past year. If you've owned your home for a while, you may have built more equity than you realize.`
-                  : `While values have adjusted slightly, ${county} remains a strong market. The key is pricing accurately and presenting your home well.`}
+                {priceChange
+                  ? `The median sale price in ${county} has changed ${priceChange} over the past year. Whichever way prices are moving, the key is pricing accurately and presenting your home well.`
+                  : `In ${county}, the key to a successful sale is pricing accurately and presenting your home well.`}
               </Text>
             </Section>
 
@@ -111,7 +121,9 @@ export const GeneralOverviewEmail: React.FC<GeneralOverviewEmailProps> = ({
                   ? "Competition is strong, so being pre-approved and ready to act quickly is important. I can help you navigate competitive situations."
                   : marketType === "buyer"
                   ? "You have more options and negotiating room than sellers have seen in recent years. It's a good time to explore what's available."
-                  : "Conditions are fair for both sides. Focus on finding the right home rather than trying to time the market perfectly."}
+                  : marketType === "balanced"
+                  ? "Conditions are fair for both sides. Focus on finding the right home rather than trying to time the market perfectly."
+                  : "Focus on finding the right home rather than trying to time the market perfectly. I can help you read local conditions as they change."}
               </Text>
             </Section>
 
@@ -216,7 +228,7 @@ const metricLabel: React.CSSProperties = {
 const metricValue: React.CSSProperties = {
   fontSize: "28px",
   fontWeight: "bold",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0",
 };
 
@@ -258,7 +270,7 @@ const insightCard: React.CSSProperties = {
 const insightTitle: React.CSSProperties = {
   fontSize: "15px",
   fontWeight: "600",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0 0 8px",
 };
 
@@ -280,5 +292,15 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+GeneralOverviewEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  medianPrice: "$512,000",
+  priceChange: "-1.3%",
+  marketType: "seller",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies GeneralOverviewEmailProps;
 
 export default GeneralOverviewEmail;

@@ -1,11 +1,24 @@
 import * as React from "react";
-import { Section, Text, Hr } from "@react-email/components";
+import { Section, Text, Hr, Link } from "@react-email/components";
+import { AGENT_NAME, BROKERAGE_NAME, BROKERAGE_URL, LICENSE_TYPE } from "../../data/contact";
 
+/**
+ * N.J.A.C. 11:5-6.1(b)1: the brokerage must appear "in larger print or more
+ * prominently" than the salesperson. It leads the header and is set larger and
+ * heavier than Steven's name. The sizes are load-bearing: do not make the
+ * salesperson line the bigger one. The Footer carries the rest of the disclosure.
+ */
 export const Header: React.FC = () => {
   return (
     <Section style={header}>
-      <Text style={logoName}>Steven Frato</Text>
-      <Text style={logoTagline}>NJ Real Estate</Text>
+      <Text style={brokerage}>
+        <Link href={BROKERAGE_URL} style={brokerageLink}>
+          {BROKERAGE_NAME}
+        </Link>
+      </Text>
+      <Text style={agent}>
+        {AGENT_NAME}, Real Estate {LICENSE_TYPE}
+      </Text>
       <Hr style={divider} />
     </Section>
   );
@@ -16,23 +29,29 @@ const header: React.CSSProperties = {
   padding: "20px 0",
 };
 
-const logoName: React.CSSProperties = {
+const brokerage: React.CSSProperties = {
   fontSize: "24px",
-  fontWeight: "bold",
-  color: "#1a1a1a",
+  fontWeight: 800,
+  letterSpacing: "0.04em",
+  textTransform: "uppercase" as const,
+  color: "#0B1F3A",
   margin: "0",
 };
 
-const logoTagline: React.CSSProperties = {
-  fontSize: "14px",
-  fontWeight: "600",
-  color: "#666",
-  margin: "5px 0 0",
-  letterSpacing: "1px",
+const brokerageLink: React.CSSProperties = {
+  color: "#0B1F3A",
+  textDecoration: "none",
+};
+
+const agent: React.CSSProperties = {
+  fontSize: "15px",
+  fontWeight: 600,
+  color: "#465063",
+  margin: "6px 0 0",
 };
 
 const divider: React.CSSProperties = {
-  borderTop: "2px solid #C99C33",
+  borderTop: "2px solid #1F5FD6",
   margin: "20px 0 0",
 };
 

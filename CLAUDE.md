@@ -189,31 +189,57 @@ The site follows Steven's brand guide (Real Estate repo, `CLAUDE.md` and
 
 ## Email System
 
+**Every lead-facing email is advertising under N.J.A.C. 11:5-6.1.** In Node, mail goes
+out only through `sendEmail()` in `netlify/functions/_shared/email/send.ts`, which refuses
+an `audience: "lead"` message unless both the HTML and text parts carry "Real Broker, LLC",
+"Licensed Real Estate Broker" and Steven's name, and refuses any email whose `<h1>` is
+Steven's name ((b)1). Do not call SES directly. The React Email `Header` (brokerage first and
+larger) and `Footer` (the full disclosure) satisfy it; `npm run test:backend` checks all 25
+drip templates through the gate.
+
 ### React Email Templates
 
 Located in `src/emails/templates/`. Each template:
 - Imports shared components (Header, Footer, Button)
 - Accepts props for personalization (location, recipient name)
 - Uses inline styles (email client compatibility)
+- **Never invents a figure.** Market props are optional and the block that shows one is left
+  out when it is missing. Sample values live in `Template.PreviewProps`, not in defaults.
+- Phone numbers come from `src/data/contact.ts` with their label (`{PHONE_LABEL} {PHONE}`).
 
 ### Email Sequence
 
-5 emails over 14 days, triggered by form submission:
-1. Day 0: Welcome + PDF delivery
-2. Day 3: Market deep dive
-3. Day 7: Pricing strategy
-4. Day 11: Preparation tips
-5. Day 14: Consultation CTA
+Drip steps live in `campaign_steps` (subject and `template_id` per step). `template_id` maps
+to a React template in `netlify/functions/_shared/email/drip.ts`. Market figures come from
+the bundled `data/processed/zipcodes.json`, so emails and pages always agree.
+
+### Backend migration (in progress, Dec 2026)
+
+Lead intake and email are moving from Supabase edge functions (Deno) into the Netlify
+functions (Node). Supabase stays as the database, auth and storage. Switches, all off by
+default, so a deploy changes nothing until one is set:
+
+| Switch (Netlify env) | Effect |
+|---|---|
+| `INTAKE_IN_NODE=1` | The five forms (market report, contact/popup/quiz, checklists, town matcher, cash offer) run in Node instead of calling their edge function. Unset = rollback. |
+| `DRIP_SHADOW=1` | `process-drip` (hourly) renders every due drip email with the React templates and runs the gate. Read-only; logs a summary. |
+| `DRIP_NODE_TRACKS=seller,…` | `process-drip` sends those tracks. Set the **same value** in the Supabase function secrets so `send-scheduled-emails` skips them. |
+
+The drip queue is claimed atomically by `claim_due_emails()` (migration 018); both senders use
+it, so a row is sent by exactly one of them even if the switches disagree.
 
 ## Netlify Functions
 
 ### Form Handling
 
-Forms use Netlify Forms with a serverless function handler:
-- Form submits to Netlify Forms (built-in)
-- `handle-market-report.ts` processes submission
-- `generate-pdf.ts` creates personalized market report PDF
-- `trigger-email-sequence.ts` sends welcome email via Amazon SES and initiates the 5-email drip campaign
+Each `/api/*` endpoint is a thin file in `netlify/functions/` over a module in
+`netlify/functions/_shared/intake/` (shared validation, rate limiting and agent alerts live in
+`intake/common.ts`):
+- `handle-market-report.ts` validates and runs `intake/form-submission.ts` (ported verbatim from the `handle-form-submission` edge function; `tests/backend/parity.test.mjs` proves identical behaviour)
+- `buyer-checklist-lead.ts` / `seller-checklist-lead.ts` → `intake/checklist.ts` (one pipeline, two configs; PDFs in the private `lead-magnets` bucket)
+- `town-matcher-lead.ts` → `intake/town-matcher.ts`; `cash-offer-lead.ts` → `intake/cash-offer.ts` (emails Steven **before** saving: a failed send must suppress the Meta Lead event)
+- `generate-pdf.tsx` renders the market report PDF on GET (the link in the welcome email)
+- `process-drip.ts` hourly drip sender (see the switches above); `process-email-queue.ts` still triggers the Deno sender for the tracks Node does not own
 - `unsubscribe.ts` proxies to the Supabase `unsubscribe` edge function. It exists because every email links to `/.netlify/functions/unsubscribe` and no such Netlify function existed — do not delete it or every unsubscribe link 404s again.
 - `track-activity.ts` (`/api/track`) records per-lead page views; requires a valid signed visitor token.
 
@@ -256,10 +282,10 @@ Edit `src/components/MarketCard.astro`. The component accepts:
 
 ### Adding Email Template
 
-1. Create new `.tsx` in `src/emails/templates/`
-2. Import shared components
-3. Export React component with props interface
-4. Add to sequence in `trigger-email-sequence.ts`
+1. Create new `.tsx` in `src/emails/templates/` using `Header` and `Footer`
+2. Export the component with a props interface; figures optional, samples in `PreviewProps`
+3. For a drip step: add a `campaign_steps` row and register the `template_id` in `netlify/functions/_shared/email/drip.ts`
+4. Run `npm run test:backend`
 
 ## Testing
 
@@ -269,6 +295,12 @@ Edit `src/components/MarketCard.astro`. The component accepts:
 npm run dev      # Start dev server at localhost:4321
 npm run build    # Full production build
 npm run preview  # Preview production build
+```
+
+### Backend Tests
+
+```bash
+npm run test:backend   # intake, drip runner and Deno-vs-Node parity, against in-memory fakes
 ```
 
 ### Data Pipeline Testing
@@ -284,10 +316,12 @@ Required for full functionality:
 | Variable | Purpose | Required For |
 |----------|---------|--------------|
 | `ANTHROPIC_API_KEY` | AI insight generation | `data:insights` |
-| `AWS_ACCESS_KEY_ID` | AWS authentication | Email sending |
-| `AWS_SECRET_ACCESS_KEY` | AWS authentication | Email sending |
-| `AWS_REGION` | AWS region (default: us-east-1) | Email sending |
-| `SES_SENDER_EMAIL` | Verified sender email | Email sending |
+| `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` / `AWS_REGION` | SES credentials, **Supabase edge functions only** | Email sending (Deno) |
+| `SES_ACCESS_KEY_ID` / `SES_SECRET_ACCESS_KEY` / `SES_REGION` | The same SES credentials for **Netlify**. Netlify reserves the `AWS_*` names (functions run on Lambda), and the SDK's default chain would pick up Netlify's own account, so they are named differently and passed explicitly | Email sending (Node) |
+| `SES_SENDER_EMAIL` | Verified sender email (both runtimes) | Email sending |
+| `AGENT_NOTIFY_EMAILS` / `AGENT_NOTIFY_EMAIL` | Who gets lead alerts (comma list); defaults to Steven | Lead alerts (both runtimes) |
+| `DRIP_AUTO_ENROLL` | `true` to create drip rows for new leads (go-live gate, default off) | Drip (both runtimes) |
+| `INTAKE_IN_NODE`, `DRIP_SHADOW`, `DRIP_NODE_TRACKS` | Migration switches, see "Backend migration" | Netlify |
 | `NETLIFY_BUILD_HOOK` | Auto-rebuild trigger | GitHub Actions |
 | `PUBLIC_GA4_ID` | GA4 Measurement ID (optional; injected only after cookie consent) | Analytics |
 | `PUBLIC_ANALYTICS_DEBUG` | `true` to enable + log analytics in `npm run dev` | Analytics (local) |

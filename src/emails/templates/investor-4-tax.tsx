@@ -19,10 +19,10 @@ interface InvestorTaxEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const InvestorTaxEmail: React.FC<InvestorTaxEmailProps> = ({
-  name = "Investor",
-  town = "Burlington",
-  county = "Burlington County",
+export const InvestorTaxEmail: React.FC<InvestorTaxEmailProps> & { PreviewProps?: InvestorTaxEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
   unsubscribeUrl,
 }) => {
   return (
@@ -198,11 +198,10 @@ const paragraph: React.CSSProperties = {
 };
 
 const disclaimerBox: React.CSSProperties = {
-  backgroundColor: "#fff3cd",
+  backgroundColor: "#F4F6FA",
   padding: "15px 20px",
-  borderRadius: "8px",
+  borderRadius: "0",
   margin: "20px 0",
-  borderLeft: "4px solid #ffc107",
 };
 
 const disclaimerText: React.CSSProperties = {
@@ -213,11 +212,10 @@ const disclaimerText: React.CSSProperties = {
 };
 
 const benefitCard: React.CSSProperties = {
-  backgroundColor: "#f9f9f9",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
+  borderRadius: "0",
   marginBottom: "15px",
-  borderLeft: "3px solid #C99C33",
 };
 
 const benefitTitle: React.CSSProperties = {
@@ -236,7 +234,7 @@ const benefitText: React.CSSProperties = {
 
 const benefitExample: React.CSSProperties = {
   fontSize: "13px",
-  color: "#C99C33",
+  color: "#0B1F3A",
   marginTop: "10px",
   fontStyle: "italic",
 };
@@ -253,11 +251,9 @@ const listItem: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -286,5 +282,12 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+InvestorTaxEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies InvestorTaxEmailProps;
 
 export default InvestorTaxEmail;

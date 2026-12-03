@@ -8,6 +8,7 @@ import {
   Text,
   Heading,
 } from "@react-email/components";
+import { PHONE, PHONE_LABEL } from "../../data/contact";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Button } from "../components/Button";
@@ -15,7 +16,7 @@ import { Button } from "../components/Button";
 interface BuyerWelcomeEmailProps {
   name: string;
   town: string;
-  zipcode: string;
+  zipcode?: string;
   county: string;
   medianPrice?: string;
   inventory?: number;
@@ -23,14 +24,13 @@ interface BuyerWelcomeEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const BuyerWelcomeEmail: React.FC<BuyerWelcomeEmailProps> = ({
-  name = "Homebuyer",
-  town = "Burlington",
-  zipcode = "08016",
-  county = "Burlington County",
-  medianPrice = "$385,000",
-  inventory = 45,
-  marketType = "balanced",
+export const BuyerWelcomeEmail: React.FC<BuyerWelcomeEmailProps> & { PreviewProps?: BuyerWelcomeEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
+  medianPrice,
+  inventory,
+  marketType,
   unsubscribeUrl,
 }) => {
   const marketTypeLabel =
@@ -38,14 +38,20 @@ export const BuyerWelcomeEmail: React.FC<BuyerWelcomeEmailProps> = ({
       ? "Seller's Market"
       : marketType === "buyer"
       ? "Buyer's Market"
-      : "Balanced Market";
+      : marketType === "balanced"
+      ? "Balanced Market"
+      : undefined;
 
   const marketAdvice =
     marketType === "seller"
       ? "Homes are selling quickly, so being prepared to act fast is essential."
       : marketType === "buyer"
       ? "You have more options and negotiating power in the current market."
-      : "Supply and demand are balanced, giving you good options without excessive pressure.";
+      : marketType === "balanced"
+      ? "Supply and demand are balanced, giving you good options without excessive pressure."
+      : undefined;
+
+  const hasSnapshot = Boolean(medianPrice || inventory != null || marketTypeLabel);
 
   return (
     <Html>
@@ -67,33 +73,45 @@ export const BuyerWelcomeEmail: React.FC<BuyerWelcomeEmailProps> = ({
               place to call home.
             </Text>
 
-            <Section style={marketSnapshot}>
-              <Text style={snapshotTitle}>Current Market Snapshot</Text>
-              <table style={snapshotTable}>
-                <tbody>
-                  <tr>
-                    <td style={snapshotLabel}>Median Price:</td>
-                    <td style={snapshotValue}>{medianPrice}</td>
-                  </tr>
-                  <tr>
-                    <td style={snapshotLabel}>Active Listings:</td>
-                    <td style={snapshotValue}>{inventory} homes</td>
-                  </tr>
-                  <tr>
-                    <td style={snapshotLabel}>Market Conditions:</td>
-                    <td style={snapshotValue}>{marketTypeLabel}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </Section>
+            {hasSnapshot && (
+              <Section style={marketSnapshot}>
+                <Text style={snapshotTitle}>Current Market Snapshot</Text>
+                <table style={snapshotTable}>
+                  <tbody>
+                    {medianPrice && (
+                      <tr>
+                        <td style={snapshotLabel}>Median Price:</td>
+                        <td style={snapshotValue}>{medianPrice}</td>
+                      </tr>
+                    )}
+                    {inventory != null && (
+                      <tr>
+                        <td style={snapshotLabel}>Active Listings:</td>
+                        <td style={snapshotValue}>{inventory} homes</td>
+                      </tr>
+                    )}
+                    {marketTypeLabel && (
+                      <tr>
+                        <td style={snapshotLabel}>Market Conditions:</td>
+                        <td style={snapshotValue}>{marketTypeLabel}</td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </Section>
+            )}
 
-            <Heading as="h3" style={subheading}>
-              What This Means for You
-            </Heading>
+            {marketAdvice && (
+              <>
+                <Heading as="h3" style={subheading}>
+                  What This Means for You
+                </Heading>
 
-            <Text style={paragraph}>
-              {marketAdvice}
-            </Text>
+                <Text style={paragraph}>
+                  {marketAdvice}
+                </Text>
+              </>
+            )}
 
             <Text style={paragraph}>
               Over the next two weeks, I'll send you valuable information about:
@@ -135,7 +153,7 @@ export const BuyerWelcomeEmail: React.FC<BuyerWelcomeEmailProps> = ({
               <br />
               <strong>Steven Frato</strong>
               <br />
-              (609) 496-3330
+              {PHONE_LABEL} {PHONE}
             </Text>
           </Section>
 
@@ -195,7 +213,7 @@ const marketSnapshot: React.CSSProperties = {
 const snapshotTitle: React.CSSProperties = {
   fontSize: "14px",
   fontWeight: "600",
-  color: "#C99C33",
+  color: "#0B1F3A",
   textTransform: "uppercase" as const,
   letterSpacing: "0.5px",
   margin: "0 0 15px",
@@ -237,11 +255,9 @@ const ctaSection: React.CSSProperties = {
 };
 
 const consultationBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -265,5 +281,16 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+BuyerWelcomeEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  zipcode: "08817",
+  county: "Middlesex County",
+  medianPrice: "$512,000",
+  inventory: 61,
+  marketType: "seller",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BuyerWelcomeEmailProps;
 
 export default BuyerWelcomeEmail;

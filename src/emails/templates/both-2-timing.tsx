@@ -20,11 +20,11 @@ interface BothTimingEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const BothTimingEmail: React.FC<BothTimingEmailProps> = ({
-  name = "Homeowner",
-  town = "Burlington",
-  marketType = "balanced",
-  medianDom = 30,
+export const BothTimingEmail: React.FC<BothTimingEmailProps> & { PreviewProps?: BothTimingEmailProps } = ({
+  name = "there",
+  town = "your area",
+  marketType,
+  medianDom,
   unsubscribeUrl,
 }) => {
   return (
@@ -47,15 +47,17 @@ export const BothTimingEmail: React.FC<BothTimingEmailProps> = ({
               once? Each approach has pros and cons.
             </Text>
 
-            <Section style={statBox}>
-              <Text style={statNumber}>{medianDom}</Text>
-              <Text style={statLabel}>
-                Average days on market in {town}
-              </Text>
-              <Text style={statNote}>
-                This helps estimate how long your sale might take
-              </Text>
-            </Section>
+            {medianDom != null && (
+              <Section style={statBox}>
+                <Text style={statNumber}>{medianDom}</Text>
+                <Text style={statLabel}>
+                  Median days on market in {town}
+                </Text>
+                <Text style={statNote}>
+                  This helps estimate how long your sale might take
+                </Text>
+              </Section>
+            )}
 
             <Heading as="h3" style={subheading}>
               Option 1: Sell First
@@ -121,7 +123,9 @@ export const BothTimingEmail: React.FC<BothTimingEmailProps> = ({
                   ? "In the current seller's market, your home should sell quickly. Consider listing first to lock in a strong price, then use that momentum to negotiate favorable terms on your purchase - possibly with a rent-back agreement."
                   : marketType === "buyer"
                   ? "With more inventory available, you have time to find the right next home. Consider buying first if your finances allow, or coordinate both transactions with sale contingencies that buyers may accept in this market."
-                  : "The balanced market gives you flexibility. I often recommend listing your home and starting your search simultaneously, then coordinating the closings. This works well when neither party has all the leverage."}
+                  : marketType === "balanced"
+                  ? "The balanced market gives you flexibility. I often recommend listing your home and starting your search simultaneously, then coordinating the closings. This works well when neither party has all the leverage."
+                  : "I often recommend listing your home and starting your search simultaneously, then coordinating the closings. The right order depends on how quickly homes are selling when you're ready to move, and I'll check the latest local figures with you."}
               </Text>
             </Section>
 
@@ -200,7 +204,7 @@ const statBox: React.CSSProperties = {
 const statNumber: React.CSSProperties = {
   fontSize: "48px",
   fontWeight: "bold",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0",
   lineHeight: "1",
 };
@@ -240,11 +244,9 @@ const proConList: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -273,5 +275,13 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+BothTimingEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  marketType: "seller",
+  medianDom: 19,
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BothTimingEmailProps;
 
 export default BothTimingEmail;

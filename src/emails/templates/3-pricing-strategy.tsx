@@ -14,10 +14,12 @@ import { Button } from "../components/Button";
 
 interface PricingStrategyEmailProps {
   location: string;
+  unsubscribeUrl?: string;
 }
 
-export const PricingStrategyEmail: React.FC<PricingStrategyEmailProps> = ({
-  location = "Burlington County",
+export const PricingStrategyEmail: React.FC<PricingStrategyEmailProps> & { PreviewProps?: PricingStrategyEmailProps } = ({
+  location = "your area",
+  unsubscribeUrl,
 }) => {
   return (
     <Html>
@@ -74,9 +76,8 @@ export const PricingStrategyEmail: React.FC<PricingStrategyEmailProps> = ({
             <Section style={tipBox}>
               <Text style={tipTitle}>Pro Tip:</Text>
               <Text style={tipText}>
-                In a seller's market like {location} right now, slightly
-                underpricing can generate multiple offers and drive the final
-                price above asking. But this strategy isn't right for every
+                When buyer demand is strong, slightly underpricing can generate
+                multiple offers and drive the final price above asking. But this strategy isn't right for every
                 home—it depends on your property and goals.
               </Text>
             </Section>
@@ -100,7 +101,7 @@ export const PricingStrategyEmail: React.FC<PricingStrategyEmailProps> = ({
             </Text>
           </Section>
 
-          <Footer />
+          <Footer unsubscribeUrl={unsubscribeUrl} />
         </Container>
       </Body>
     </Html>
@@ -146,8 +147,7 @@ const paragraph: React.CSSProperties = {
 };
 
 const tipBox: React.CSSProperties = {
-  backgroundColor: "#FFF9E6",
-  borderLeft: "4px solid #C99C33",
+  backgroundColor: "#F4F6FA",
   padding: "15px 20px",
   margin: "25px 0",
 };
@@ -155,7 +155,7 @@ const tipBox: React.CSSProperties = {
 const tipTitle: React.CSSProperties = {
   fontSize: "14px",
   fontWeight: "bold",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0 0 5px",
 };
 
@@ -177,5 +177,10 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+PricingStrategyEmail.PreviewProps = {
+  location: "Edison",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies PricingStrategyEmailProps;
 
 export default PricingStrategyEmail;

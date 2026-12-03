@@ -8,6 +8,7 @@ import {
   Text,
   Heading,
 } from "@react-email/components";
+import { PHONE, PHONE_LABEL } from "../../data/contact";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Button } from "../components/Button";
@@ -22,16 +23,16 @@ interface InvestorWelcomeEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const InvestorWelcomeEmail: React.FC<InvestorWelcomeEmailProps> = ({
-  name = "Investor",
-  town = "Burlington",
-  county = "Burlington County",
-  medianPrice = "$385,000",
-  priceChange = "+4.2%",
-  inventory = 45,
+export const InvestorWelcomeEmail: React.FC<InvestorWelcomeEmailProps> & { PreviewProps?: InvestorWelcomeEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
+  medianPrice,
+  priceChange,
+  inventory,
   unsubscribeUrl,
 }) => {
-  const isPositive = priceChange.startsWith("+");
+  const hasMetrics = Boolean(medianPrice || priceChange || inventory != null);
 
   return (
     <Html>
@@ -53,27 +54,28 @@ export const InvestorWelcomeEmail: React.FC<InvestorWelcomeEmailProps> = ({
               local market dynamics. Let me share what the data shows.
             </Text>
 
-            <Section style={metricsRow}>
-              <Section style={metricBox}>
-                <Text style={metricLabel}>Median Price</Text>
-                <Text style={metricValue}>{medianPrice}</Text>
+            {hasMetrics && (
+              <Section style={metricsRow}>
+                {medianPrice && (
+                  <Section style={metricBox}>
+                    <Text style={metricLabel}>Median Price</Text>
+                    <Text style={metricValue}>{medianPrice}</Text>
+                  </Section>
+                )}
+                {priceChange && (
+                  <Section style={metricBox}>
+                    <Text style={metricLabel}>YoY Change</Text>
+                    <Text style={metricValue}>{priceChange}</Text>
+                  </Section>
+                )}
+                {inventory != null && (
+                  <Section style={metricBox}>
+                    <Text style={metricLabel}>Inventory</Text>
+                    <Text style={metricValue}>{inventory}</Text>
+                  </Section>
+                )}
               </Section>
-              <Section style={metricBox}>
-                <Text style={metricLabel}>YoY Change</Text>
-                <Text
-                  style={{
-                    ...metricValue,
-                    color: isPositive ? "#4CAF50" : "#f44336",
-                  }}
-                >
-                  {priceChange}
-                </Text>
-              </Section>
-              <Section style={metricBox}>
-                <Text style={metricLabel}>Inventory</Text>
-                <Text style={metricValue}>{inventory}</Text>
-              </Section>
-            </Section>
+            )}
 
             <Heading as="h3" style={subheading}>
               Why {county} for Investment?
@@ -125,7 +127,7 @@ export const InvestorWelcomeEmail: React.FC<InvestorWelcomeEmailProps> = ({
               <br />
               <strong>Steven Frato</strong>
               <br />
-              (609) 496-3330
+              {PHONE_LABEL} {PHONE}
             </Text>
           </Section>
 
@@ -199,7 +201,7 @@ const metricLabel: React.CSSProperties = {
 const metricValue: React.CSSProperties = {
   fontSize: "22px",
   fontWeight: "bold",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0",
 };
 
@@ -215,11 +217,9 @@ const listItem: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -248,5 +248,15 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+InvestorWelcomeEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  medianPrice: "$512,000",
+  priceChange: "-1.3%",
+  inventory: 61,
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies InvestorWelcomeEmailProps;
 
 export default InvestorWelcomeEmail;

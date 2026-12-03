@@ -9,6 +9,7 @@ import {
   Heading,
   Link,
 } from "@react-email/components";
+import { PHONE, PHONE_LABEL } from "../../data/contact";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Button } from "../components/Button";
@@ -21,11 +22,10 @@ interface BothConsultationEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const BothConsultationEmail: React.FC<BothConsultationEmailProps> = ({
-  name = "Homeowner",
-  town = "Burlington",
-  county = "Burlington County",
-  marketType = "balanced",
+export const BothConsultationEmail: React.FC<BothConsultationEmailProps> & { PreviewProps?: BothConsultationEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
   unsubscribeUrl,
 }) => {
   return (
@@ -91,7 +91,7 @@ export const BothConsultationEmail: React.FC<BothConsultationEmailProps> = ({
                     <td style={contactLabel}>Phone:</td>
                     <td style={contactValue}>
                       <Link href="tel:6094963330" style={contactLink}>
-                        (609) 496-3330
+                        {PHONE_LABEL} {PHONE}
                       </Link>
                     </td>
                   </tr>
@@ -109,16 +109,6 @@ export const BothConsultationEmail: React.FC<BothConsultationEmailProps> = ({
                   </tr>
                 </tbody>
               </table>
-            </Section>
-
-            <Section style={testimonialBox}>
-              <Text style={testimonialQuote}>
-                "Steven coordinated the sale of our home and purchase of our new
-                one seamlessly. We closed on both the same day and moved directly
-                from one house to the other. What could have been incredibly
-                stressful was actually smooth and well-organized."
-              </Text>
-              <Text style={testimonialAuthor}>— Recent {county} Client</Text>
             </Section>
 
             <Text style={paragraph}>
@@ -193,11 +183,9 @@ const paragraph: React.CSSProperties = {
 };
 
 const invitationBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "25px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -247,30 +235,12 @@ const contactValue: React.CSSProperties = {
 };
 
 const contactLink: React.CSSProperties = {
-  color: "#C99C33",
+  color: "#1F5FD6",
   textDecoration: "none",
 };
 
-const testimonialBox: React.CSSProperties = {
-  backgroundColor: "#1a1a1a",
-  padding: "25px",
-  borderRadius: "8px",
-  margin: "25px 0",
-};
 
-const testimonialQuote: React.CSSProperties = {
-  fontSize: "15px",
-  fontStyle: "italic",
-  color: "#ffffff",
-  lineHeight: "1.6",
-  margin: "0 0 15px",
-};
 
-const testimonialAuthor: React.CSSProperties = {
-  fontSize: "13px",
-  color: "#C99C33",
-  margin: "0",
-};
 
 const ctaSection: React.CSSProperties = {
   textAlign: "center" as const,
@@ -296,5 +266,13 @@ const psText: React.CSSProperties = {
   lineHeight: "1.6",
   margin: "0",
 };
+
+BothConsultationEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  marketType: "seller",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BothConsultationEmailProps;
 
 export default BothConsultationEmail;

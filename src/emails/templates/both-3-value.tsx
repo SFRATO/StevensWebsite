@@ -21,16 +21,13 @@ interface BothValueEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const BothValueEmail: React.FC<BothValueEmailProps> = ({
-  name = "Homeowner",
-  town = "Burlington",
-  medianPrice = "$385,000",
-  priceChange = "+4.2%",
-  marketType = "balanced",
+export const BothValueEmail: React.FC<BothValueEmailProps> & { PreviewProps?: BothValueEmailProps } = ({
+  name = "there",
+  town = "your area",
+  medianPrice,
+  priceChange,
   unsubscribeUrl,
 }) => {
-  const isPositive = priceChange.startsWith("+");
-
   return (
     <Html>
       <Head />
@@ -51,18 +48,15 @@ export const BothValueEmail: React.FC<BothValueEmailProps> = ({
               your next home and what financing you might need.
             </Text>
 
-            <Section style={valueBox}>
-              <Text style={valueLabel}>{town} Median Sale Price</Text>
-              <Text style={valueAmount}>{medianPrice}</Text>
-              <Text
-                style={{
-                  ...valueChange,
-                  color: isPositive ? "#4CAF50" : "#f44336",
-                }}
-              >
-                {priceChange} vs. last year
-              </Text>
-            </Section>
+            {medianPrice && (
+              <Section style={valueBox}>
+                <Text style={valueLabel}>{town} Median Sale Price</Text>
+                <Text style={valueAmount}>{medianPrice}</Text>
+                {priceChange && (
+                  <Text style={valueChange}>{priceChange} vs. last year</Text>
+                )}
+              </Section>
+            )}
 
             <Heading as="h3" style={subheading}>
               What Affects Your Home's Value
@@ -219,13 +213,14 @@ const valueLabel: React.CSSProperties = {
 const valueAmount: React.CSSProperties = {
   fontSize: "42px",
   fontWeight: "bold",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0",
 };
 
 const valueChange: React.CSSProperties = {
   fontSize: "16px",
   fontWeight: "600",
+  color: "#0B1F3A",
   margin: "10px 0 0",
 };
 
@@ -259,11 +254,9 @@ const factorText: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -303,5 +296,14 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+BothValueEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  medianPrice: "$512,000",
+  priceChange: "-1.3%",
+  marketType: "seller",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BothValueEmailProps;
 
 export default BothValueEmail;

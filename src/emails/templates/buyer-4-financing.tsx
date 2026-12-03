@@ -20,11 +20,11 @@ interface BuyerFinancingEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const BuyerFinancingEmail: React.FC<BuyerFinancingEmailProps> = ({
-  name = "Homebuyer",
-  town = "Burlington",
-  county = "Burlington County",
-  medianPrice = "$385,000",
+export const BuyerFinancingEmail: React.FC<BuyerFinancingEmailProps> & { PreviewProps?: BuyerFinancingEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
+  medianPrice,
   unsubscribeUrl,
 }) => {
   return (
@@ -48,10 +48,12 @@ export const BuyerFinancingEmail: React.FC<BuyerFinancingEmailProps> = ({
               buying power.
             </Text>
 
-            <Section style={priceBox}>
-              <Text style={priceLabel}>Median Home Price in {town}</Text>
-              <Text style={priceValue}>{medianPrice}</Text>
-            </Section>
+            {medianPrice && (
+              <Section style={priceBox}>
+                <Text style={priceLabel}>Median Home Price in {town}</Text>
+                <Text style={priceValue}>{medianPrice}</Text>
+              </Section>
+            )}
 
             <Heading as="h3" style={subheading}>
               Financing Options to Explore
@@ -211,16 +213,15 @@ const priceLabel: React.CSSProperties = {
 const priceValue: React.CSSProperties = {
   fontSize: "36px",
   fontWeight: "bold",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0",
 };
 
 const optionCard: React.CSSProperties = {
-  backgroundColor: "#f9f9f9",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
+  borderRadius: "0",
   marginBottom: "15px",
-  borderLeft: "3px solid #C99C33",
 };
 
 const optionTitle: React.CSSProperties = {
@@ -249,11 +250,9 @@ const listItem: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -282,5 +281,13 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+BuyerFinancingEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  medianPrice: "$512,000",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BuyerFinancingEmailProps;
 
 export default BuyerFinancingEmail;

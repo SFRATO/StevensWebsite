@@ -9,6 +9,7 @@ import {
   Heading,
   Link,
 } from "@react-email/components";
+import { PHONE, PHONE_LABEL } from "../../data/contact";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Button } from "../components/Button";
@@ -21,11 +22,11 @@ interface BuyerConsultationEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const BuyerConsultationEmail: React.FC<BuyerConsultationEmailProps> = ({
-  name = "Homebuyer",
-  town = "Burlington",
-  county = "Burlington County",
-  marketType = "balanced",
+export const BuyerConsultationEmail: React.FC<BuyerConsultationEmailProps> & { PreviewProps?: BuyerConsultationEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
+  marketType,
   unsubscribeUrl,
 }) => {
   const marketTypeLabel =
@@ -33,7 +34,9 @@ export const BuyerConsultationEmail: React.FC<BuyerConsultationEmailProps> = ({
       ? "seller's market"
       : marketType === "buyer"
       ? "buyer's market"
-      : "balanced market";
+      : marketType === "balanced"
+      ? "balanced market"
+      : undefined;
 
   return (
     <Html>
@@ -94,7 +97,7 @@ export const BuyerConsultationEmail: React.FC<BuyerConsultationEmailProps> = ({
                     <td style={contactLabel}>Phone:</td>
                     <td style={contactValue}>
                       <Link href="tel:6094963330" style={contactLink}>
-                        (609) 496-3330
+                        {PHONE_LABEL} {PHONE}
                       </Link>
                     </td>
                   </tr>
@@ -131,13 +134,23 @@ export const BuyerConsultationEmail: React.FC<BuyerConsultationEmailProps> = ({
 
             <Section style={psSection}>
               <Text style={psText}>
-                <strong>P.S.</strong> {town}'s {marketTypeLabel} conditions create
-                unique opportunities.{" "}
-                {marketType === "buyer"
-                  ? "With more inventory available, now is a great time to find your ideal home."
-                  : marketType === "seller"
-                  ? "Having a knowledgeable agent on your side is essential in today's competitive environment."
-                  : "The balanced market means good options without excessive pressure - a favorable time to buy."}{" "}
+                <strong>P.S.</strong>{" "}
+                {marketTypeLabel ? (
+                  <>
+                    {town}'s {marketTypeLabel} conditions create unique
+                    opportunities.{" "}
+                    {marketType === "buyer"
+                      ? "With more inventory available, now is a great time to find your ideal home."
+                      : marketType === "seller"
+                      ? "Having a knowledgeable agent on your side is essential in today's competitive environment."
+                      : "The balanced market means good options without excessive pressure - a favorable time to buy."}
+                  </>
+                ) : (
+                  <>
+                    Whatever the {town} market is doing, having a knowledgeable
+                    agent on your side makes a real difference.
+                  </>
+                )}{" "}
                 I'm here when you're ready.
               </Text>
             </Section>
@@ -189,11 +202,9 @@ const paragraph: React.CSSProperties = {
 };
 
 const invitationBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "25px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -242,7 +253,7 @@ const contactValue: React.CSSProperties = {
 };
 
 const contactLink: React.CSSProperties = {
-  color: "#C99C33",
+  color: "#1F5FD6",
   textDecoration: "none",
 };
 
@@ -270,5 +281,13 @@ const psText: React.CSSProperties = {
   lineHeight: "1.6",
   margin: "0",
 };
+
+BuyerConsultationEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  marketType: "seller",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BuyerConsultationEmailProps;
 
 export default BuyerConsultationEmail;

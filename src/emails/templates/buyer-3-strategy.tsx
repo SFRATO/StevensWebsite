@@ -20,11 +20,11 @@ interface BuyerStrategyEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const BuyerStrategyEmail: React.FC<BuyerStrategyEmailProps> = ({
-  name = "Homebuyer",
-  town = "Burlington",
-  marketType = "balanced",
-  soldAboveListPct = 42,
+export const BuyerStrategyEmail: React.FC<BuyerStrategyEmailProps> & { PreviewProps?: BuyerStrategyEmailProps } = ({
+  name = "there",
+  town = "your area",
+  marketType,
+  soldAboveListPct,
   unsubscribeUrl,
 }) => {
   const marketTypeLabel =
@@ -32,7 +32,10 @@ export const BuyerStrategyEmail: React.FC<BuyerStrategyEmailProps> = ({
       ? "seller's market"
       : marketType === "buyer"
       ? "buyer's market"
-      : "balanced market";
+      : marketType === "balanced"
+      ? "balanced market"
+      : undefined;
+  const isBalanced = marketType === "balanced";
 
   return (
     <Html>
@@ -49,12 +52,15 @@ export const BuyerStrategyEmail: React.FC<BuyerStrategyEmailProps> = ({
             <Text style={paragraph}>Hi {name},</Text>
 
             <Text style={paragraph}>
-              In today's {marketTypeLabel} in {town}, knowing how to structure your
+              {marketTypeLabel
+                ? `In today's ${marketTypeLabel} in ${town}`
+                : `In today's ${town} market`}
+              , knowing how to structure your
               offer can make the difference between getting your dream home and
               missing out. Here's what I've learned helps buyers succeed.
             </Text>
 
-            {soldAboveListPct > 0 && (
+            {soldAboveListPct != null && soldAboveListPct > 0 && (
               <Section style={statBox}>
                 <Text style={statNumber}>{soldAboveListPct.toFixed(0)}%</Text>
                 <Text style={statLabel}>
@@ -68,7 +74,9 @@ export const BuyerStrategyEmail: React.FC<BuyerStrategyEmailProps> = ({
                 ? "Competing in a Seller's Market"
                 : marketType === "buyer"
                 ? "Leveraging a Buyer's Market"
-                : "Navigating a Balanced Market"}
+                : isBalanced
+                ? "Navigating a Balanced Market"
+                : "Making a Strong Offer"}
             </Heading>
 
             {marketType === "seller" ? (
@@ -122,9 +130,10 @@ export const BuyerStrategyEmail: React.FC<BuyerStrategyEmailProps> = ({
                   to offer over asking, but lowball offers likely won't work either.
                 </Text>
                 <Text style={paragraph}>
-                  <strong>Get your timing right.</strong> Neither party has all the
-                  leverage, so being ready to close when the seller prefers can
-                  help your offer stand out.
+                  <strong>Get your timing right.</strong>{" "}
+                  {isBalanced
+                    ? "Neither party has all the leverage, so being ready to close when the seller prefers can help your offer stand out."
+                    : "Being ready to close when the seller prefers can help your offer stand out."}
                 </Text>
                 <Text style={paragraph}>
                   <strong>Focus on the whole package.</strong> A clean offer with
@@ -132,9 +141,10 @@ export const BuyerStrategyEmail: React.FC<BuyerStrategyEmailProps> = ({
                   complications.
                 </Text>
                 <Text style={paragraph}>
-                  <strong>Don't skip the inspection.</strong> Even in a balanced
-                  market, protecting yourself with a thorough inspection is worth
-                  any minor negotiating ground it might cost.
+                  <strong>Don't skip the inspection.</strong>{" "}
+                  {isBalanced ? "Even in a balanced market" : "In any market"},
+                  protecting yourself with a thorough inspection is worth any
+                  minor negotiating ground it might cost.
                 </Text>
               </>
             )}
@@ -225,7 +235,7 @@ const statBox: React.CSSProperties = {
 const statNumber: React.CSSProperties = {
   fontSize: "48px",
   fontWeight: "bold",
-  color: "#C99C33",
+  color: "#0B1F3A",
   margin: "0",
   lineHeight: "1",
 };
@@ -237,18 +247,16 @@ const statLabel: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
 const highlightTitle: React.CSSProperties = {
   fontSize: "14px",
   fontWeight: "600",
-  color: "#C99C33",
+  color: "#0B1F3A",
   textTransform: "uppercase" as const,
   letterSpacing: "0.5px",
   margin: "0 0 10px",
@@ -272,5 +280,13 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+BuyerStrategyEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  marketType: "seller",
+  soldAboveListPct: 55,
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BuyerStrategyEmailProps;
 
 export default BuyerStrategyEmail;

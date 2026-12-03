@@ -8,6 +8,7 @@ import {
   Text,
   Heading,
 } from "@react-email/components";
+import { PHONE, PHONE_LABEL } from "../../data/contact";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Button } from "../components/Button";
@@ -19,10 +20,10 @@ interface GeneralWelcomeEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const GeneralWelcomeEmail: React.FC<GeneralWelcomeEmailProps> = ({
-  name = "Friend",
-  town = "Burlington",
-  county = "Burlington County",
+export const GeneralWelcomeEmail: React.FC<GeneralWelcomeEmailProps> & { PreviewProps?: GeneralWelcomeEmailProps } = ({
+  name = "there",
+  town = "your area",
+  county = "your county",
   unsubscribeUrl,
 }) => {
   return (
@@ -110,7 +111,7 @@ export const GeneralWelcomeEmail: React.FC<GeneralWelcomeEmailProps> = ({
               <br />
               <strong>Steven Frato</strong>
               <br />
-              (609) 496-3330
+              {PHONE_LABEL} {PHONE}
             </Text>
           </Section>
 
@@ -160,17 +161,16 @@ const paragraph: React.CSSProperties = {
 };
 
 const introBox: React.CSSProperties = {
-  backgroundColor: "#f9f9f9",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
+  borderRadius: "0",
   margin: "25px 0",
-  borderLeft: "3px solid #C99C33",
 };
 
 const introTitle: React.CSSProperties = {
   fontSize: "14px",
   fontWeight: "600",
-  color: "#C99C33",
+  color: "#0B1F3A",
   textTransform: "uppercase" as const,
   letterSpacing: "0.5px",
   margin: "0 0 10px",
@@ -223,5 +223,12 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+GeneralWelcomeEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  county: "Middlesex County",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies GeneralWelcomeEmailProps;
 
 export default GeneralWelcomeEmail;

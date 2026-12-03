@@ -18,9 +18,9 @@ interface BothCoordinationEmailProps {
   unsubscribeUrl?: string;
 }
 
-export const BothCoordinationEmail: React.FC<BothCoordinationEmailProps> = ({
-  name = "Homeowner",
-  town = "Burlington",
+export const BothCoordinationEmail: React.FC<BothCoordinationEmailProps> & { PreviewProps?: BothCoordinationEmailProps } = ({
+  name = "there",
+  town = "your area",
   unsubscribeUrl,
 }) => {
   return (
@@ -207,7 +207,7 @@ const paragraph: React.CSSProperties = {
 const timelineBox: React.CSSProperties = {
   margin: "25px 0",
   paddingLeft: "20px",
-  borderLeft: "2px solid #C99C33",
+  borderLeft: "2px solid #1F5FD6",
 };
 
 const timelineItem: React.CSSProperties = {
@@ -222,7 +222,7 @@ const timelineDot: React.CSSProperties = {
   top: "0",
   width: "12px",
   height: "12px",
-  backgroundColor: "#C99C33",
+  backgroundColor: "#1F5FD6",
   borderRadius: "50%",
   border: "3px solid #ffffff",
 };
@@ -265,11 +265,9 @@ const backupText: React.CSSProperties = {
 };
 
 const highlightBox: React.CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%)",
+  backgroundColor: "#F4F6FA",
   padding: "20px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #C99C33",
+  borderRadius: "0",
   margin: "25px 0",
 };
 
@@ -298,5 +296,11 @@ const signature: React.CSSProperties = {
   color: "#333",
   margin: "30px 0 0",
 };
+
+BothCoordinationEmail.PreviewProps = {
+  name: "Pat",
+  town: "Edison",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies BothCoordinationEmailProps;
 
 export default BothCoordinationEmail;

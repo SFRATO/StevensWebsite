@@ -14,6 +14,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SESClient, SendEmailCommand } from "npm:@aws-sdk/client-ses";
 import { createToken } from "../_shared/tokens.ts";
+import { assertDisclosed, withDisclosure } from "../_shared/compliance.ts";
 
 // Types
 interface ScheduledEmailWithDetails {
@@ -2686,11 +2687,12 @@ async function sendEmail(
   const templateRenderer = emailTemplates[scheduledEmail.campaign_step.template_id];
 
   // Render the email
-  const emailContent = templateRenderer
+  const emailContent = withDisclosure(templateRenderer
     ? templateRenderer(scheduledEmail.lead, zipData, unsubscribeUrl)
-    : defaultTemplate(scheduledEmail.lead, scheduledEmail.campaign_step, zipData, unsubscribeUrl);
+    : defaultTemplate(scheduledEmail.lead, scheduledEmail.campaign_step, zipData, unsubscribeUrl));
 
   try {
+    assertDisclosed(emailContent);
     const command = new SendEmailCommand({
       Source: `Steven Frato <${SES_SENDER_EMAIL}>`,
       Destination: {
@@ -2745,24 +2747,25 @@ serve(async (req) => {
   };
 
   try {
-    // Recovery sweep: reclaim emails orphaned in "sending" by a prior crash (the
-    // status is flipped to "sending" before the SES send completes; the main query
-    // only picks "pending", so a crash mid-send would strand the row forever). Reset
-    // rows that have been "sending" past their scheduled time by >15 min to "pending".
-    const staleCutoff = new Date(Date.now() - 15 * 60 * 1000).toISOString();
-    const { error: sweepError } = await supabase
-      .from("scheduled_emails")
-      .update({ status: "pending" })
-      .eq("status", "sending")
-      .lt("scheduled_for", staleCutoff);
-    if (sweepError) {
-      console.error("Recovery sweep for stuck 'sending' emails failed:", sweepError);
-    } else {
-      console.log("Recovery sweep: any emails stuck in 'sending' (>15m) reset to 'pending'.");
-    }
+    // Claim the batch atomically (migration 018). Each returned row is now
+    // 'sending', belongs to this run alone, and has had attempts incremented.
+    // Stale claims from a crashed run are retaken by the same call, so there is
+    // no separate recovery sweep to race with a run that is still sending.
+    // Tracks the Node sender owns (netlify/functions/process-drip.ts) are left
+    // to it. Set DRIP_NODE_TRACKS to the same value in Netlify and here.
+    const nodeTracks = (Deno.env.get("DRIP_NODE_TRACKS") ?? "")
+      .split(",").map((t) => t.trim()).filter(Boolean);
+    const { data: claimedIds, error: claimError } = await supabase.rpc("claim_due_emails", {
+      p_limit: BATCH_SIZE,
+      p_skip_tracks: nodeTracks.length ? nodeTracks : null,
+    });
+    if (claimError) throw new Error(`claim_due_emails failed: ${claimError.message}`);
+    const ids = ((claimedIds ?? []) as unknown[]).map((r) =>
+      typeof r === "string" ? r : (r as Record<string, string>).claim_due_emails
+    );
 
-    // Query pending emails that are due
-    const { data: pendingEmails, error: queryError } = await supabase
+    const { data: pendingEmails, error: queryError } = ids.length
+      ? await supabase
       .from("scheduled_emails")
       .select(`
         id,
@@ -2794,10 +2797,8 @@ serve(async (req) => {
           campaign_id
         )
       `)
-      .eq("status", "pending")
-      .lte("scheduled_for", new Date().toISOString())
-      .lt("attempts", 3)
-      .limit(BATCH_SIZE);
+      .in("id", ids)
+      : { data: [], error: null };
 
     if (queryError) {
       throw new Error(`Failed to query pending emails: ${queryError.message}`);
@@ -2833,12 +2834,6 @@ serve(async (req) => {
           .eq("id", email.id);
         continue;
       }
-
-      // Mark as sending
-      await supabase
-        .from("scheduled_emails")
-        .update({ status: "sending", attempts: email.attempts + 1 })
-        .eq("id", email.id);
 
       // Fetch zipcode data for personalization
       let zipData: ZipcodeData | null = null;
@@ -2906,7 +2901,8 @@ serve(async (req) => {
         stats.errors.push(`Email ${email.id}: ${result.error}`);
 
         // Update as failed if max attempts reached
-        const newStatus = email.attempts + 1 >= email.max_attempts ? "failed" : "pending";
+        // attempts was already incremented by claim_due_emails.
+        const newStatus = email.attempts >= email.max_attempts ? "failed" : "pending";
 
         await supabase
           .from("scheduled_emails")

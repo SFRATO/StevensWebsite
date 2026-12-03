@@ -16,7 +16,8 @@
     "listing:add": "tsx data/scripts/add-listing.ts",
     "listing:publish": "curl -fsS -X POST \"$NETLIFY_BUILD_HOOK\" && echo 'Build triggered — live in ~2 min.'",
     "listing:import": "tsx data/scripts/import-mls.ts",
-    "listing:photos": "tsx data/scripts/upload-listing-photos.ts"
+    "listing:photos": "tsx data/scripts/upload-listing-photos.ts",
+    "test:backend": "node tests/backend/build.mjs && node tests/backend/intake.test.mjs && node tests/backend/drip.test.mjs && node tests/backend/parity.test.mjs"
   },
   "dependencies": {
     "@astrojs/netlify": "^8.2.14",

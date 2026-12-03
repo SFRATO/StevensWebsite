@@ -8,18 +8,21 @@ import {
   Text,
   Heading,
 } from "@react-email/components";
+import { PHONE, PHONE_LABEL } from "../../data/contact";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Button } from "../components/Button";
 
 interface ConsultationCtaEmailProps {
   location: string;
+  unsubscribeUrl?: string;
   recipientName?: string;
 }
 
-export const ConsultationCtaEmail: React.FC<ConsultationCtaEmailProps> = ({
-  location = "Burlington County",
+export const ConsultationCtaEmail: React.FC<ConsultationCtaEmailProps> & { PreviewProps?: ConsultationCtaEmailProps } = ({
+  location = "your area",
   recipientName,
+  unsubscribeUrl,
 }) => {
   return (
     <Html>
@@ -97,7 +100,7 @@ export const ConsultationCtaEmail: React.FC<ConsultationCtaEmailProps> = ({
                 Schedule Your Free Consultation
               </Button>
               <Text style={ctaSubtext}>
-                Or call me directly: (609) 496-3330
+                Or call me directly: {PHONE_LABEL} {PHONE}
               </Text>
             </Section>
 
@@ -112,7 +115,7 @@ export const ConsultationCtaEmail: React.FC<ConsultationCtaEmailProps> = ({
               <br />
               <strong>Steven Frato</strong>
               <br />
-              (609) 496-3330
+              {PHONE_LABEL} {PHONE}
             </Text>
 
             <Section style={psSection}>
@@ -124,7 +127,7 @@ export const ConsultationCtaEmail: React.FC<ConsultationCtaEmailProps> = ({
             </Section>
           </Section>
 
-          <Footer />
+          <Footer unsubscribeUrl={unsubscribeUrl} />
         </Container>
       </Body>
     </Html>
@@ -184,7 +187,7 @@ const checkItem: React.CSSProperties = {
 };
 
 const checkIcon: React.CSSProperties = {
-  color: "#C99C33",
+  color: "#1F5FD6",
   fontSize: "18px",
   fontWeight: "bold",
   margin: "0",
@@ -233,5 +236,11 @@ const psText: React.CSSProperties = {
   fontStyle: "italic",
   margin: "0",
 };
+
+ConsultationCtaEmail.PreviewProps = {
+  location: "Edison",
+  recipientName: "Pat",
+  unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
+} satisfies ConsultationCtaEmailProps;
 
 export default ConsultationCtaEmail;
