@@ -8,11 +8,10 @@
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BrandLockup from '@components/BrandLockup.astro';
-import { PHONE_HREF, PHONE_LABEL, EMAIL, EMAIL_HREF, BROKERAGE_NAME } from '../data/contact';
+import { PHONE_HREF, PHONE_LABEL, EMAIL, EMAIL_HREF } from '../data/contact';
 
-// Brand guide formats: dotted numbers, plus the brokerage's office line.
+// Brand guide format: dotted numbers.
 const PHONE = '609.496.3330';
-const OFFICE_PHONE = '855.450.0422';
 
 // Everything below mirrors the checklist PDF; update both together.
 const PHASES = [
@@ -68,10 +67,6 @@ const PITFALLS = [
     text: 'A fill or vent pipe near an older home is a clue. Know when to plan a tank sweep.',
   },
   {
-    title: 'Not being ready for attorney review',
-    text: 'In New Jersey it is typically a 3-business-day window. Choose your attorney before you make an offer.',
-  },
-  {
     title: 'Trusting emailed wiring instructions',
     text: 'Always verify them by phone with your attorney, using a number you already know.',
   },
@@ -79,14 +74,6 @@ const PITFALLS = [
 
 // Answers to the doubts that stop someone from entering an email address.
 const FAQS = [
-  {
-    q: 'Is it really free?',
-    a: 'Yes. There is nothing to pay.',
-  },
-  {
-    q: 'Do I need to give a phone number?',
-    a: 'No. Just your first name, last name, and email address.',
-  },
   {
     q: 'I’m not ready to buy yet. Is this still useful?',
     a: 'Yes. The first phase covers what to do before you ever tour a home, like checking your credit and setting a budget.',
@@ -117,10 +104,10 @@ const FAQS = [
           <h1>First-Time <br />Homebuyer <br />Checklist</h1>
           <div class="bc-bar" aria-hidden="true"></div>
           <p class="bc-sub">
-            Know what to do next, from pre-approval to the day you get your keys.
+            Know your real budget, what to check on every tour, and what happens after you make an offer.
           </p>
           <ul class="bc-proof">
-            <li>Written for New Jersey buyers</li>
+            <li>Includes New Jersey steps: attorney review, oil tank and radon checks</li>
             <li>3 pages, check each box as you go</li>
             <li>No phone number needed</li>
           </ul>
@@ -194,7 +181,7 @@ const FAQS = [
           <p class="err" id="bc-err-form" role="alert" hidden></p>
 
           <button type="submit" class="bc-button bc-submit">
-            Send My Free Checklist
+            Send Me the Free Checklist
           </button>
           <p class="bc-assure">Free PDF, emailed to you. No phone number needed.</p>
           <p class="bc-fine">
@@ -204,6 +191,44 @@ const FAQS = [
         </form>
       </div>
 
+      </div>
+    </section>
+
+    <section class="bc-inside">
+      <div class="container">
+        <h2 class="bc-heading">See what you’ll get</h2>
+        <div class="bc-bar" aria-hidden="true"></div>
+
+        {/* Blurred in the image file itself: a sharp page here is the checklist
+            given away without the form. Never swap in a readable render. */}
+        <div class="bc-inside-grid">
+          <img class="bc-cover" src="/images/checklist/page-1-preview.webp" alt="Blurred preview of the checklist"
+               width="480" height="621" loading="lazy" />
+          <ol class="bc-phases">
+          {PHASES.map((phase) => (
+            <li>
+              <span class="bc-tag">{phase.tag}</span>
+              <h3>{phase.title}</h3>
+              <ul>
+                {phase.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </li>
+          ))}
+          </ol>
+        </div>
+
+        <ul class="bc-figures">
+          {FIGURES.map((f) => (
+            <li>
+              <strong>{f.value}</strong>
+              <span>{f.label}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="bc-note">
+          Figures are general guidelines; your loan program and lender set the actual requirements.
+        </p>
+        <a class="bc-button bc-mid-cta" href="#bc-form" data-bc-cta="inside">Send me the free checklist</a>
       </div>
     </section>
 
@@ -219,49 +244,7 @@ const FAQS = [
             </li>
           ))}
         </ul>
-        <a class="bc-button bc-mid-cta" href="#bc-form" data-bc-cta="pitfalls">Send my free checklist</a>
-      </div>
-    </section>
-
-    <section class="bc-inside">
-      <div class="container">
-        <h2 class="bc-heading">See what you’ll get</h2>
-        <div class="bc-bar" aria-hidden="true"></div>
-
-        {/* Blurred in the image file itself: a sharp page here is the checklist
-            given away without the form. Never swap in a readable render. */}
-        <ul class="bc-pages">
-          {[1, 2, 3].map((n) => (
-            <li>
-              <img src={`/images/checklist/page-${n}-preview.webp`} alt={`Blurred preview of checklist page ${n}`}
-                   width="480" height="621" loading="lazy" />
-            </li>
-          ))}
-        </ul>
-
-        <ol class="bc-phases">
-          {PHASES.map((phase) => (
-            <li>
-              <span class="bc-tag">{phase.tag}</span>
-              <h3>{phase.title}</h3>
-              <ul>
-                {phase.items.map((item) => <li>{item}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ol>
-
-        <ul class="bc-figures">
-          {FIGURES.map((f) => (
-            <li>
-              <strong>{f.value}</strong>
-              <span>{f.label}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="bc-note">
-          Figures are general guidelines; your loan program and lender set the actual requirements.
-        </p>
+        <a class="bc-button bc-mid-cta" href="#bc-form" data-bc-cta="pitfalls">Send me the free checklist</a>
       </div>
     </section>
 
@@ -283,31 +266,20 @@ const FAQS = [
         <div>
           <h2>Start with a clear plan.</h2>
           <p>Get the checklist now, so you know what’s coming before it gets here.</p>
-          <a class="bc-button bc-close-cta" href="#bc-form" data-bc-cta="closing">Send my free checklist</a>
+          <a class="bc-button bc-close-cta" href="#bc-form" data-bc-cta="closing">Send me the free checklist</a>
           <p class="bc-talk">
-            Rather talk first? Call or text <a href={PHONE_HREF}>{PHONE}</a> ({PHONE_LABEL}) or email
-            <a href={EMAIL_HREF}>{EMAIL}</a>.
+            Rather talk first? Call or text <a href={PHONE_HREF}>{PHONE}</a> ({PHONE_LABEL}), email
+            <a href={EMAIL_HREF}>{EMAIL}</a>, or DM me on
+            <a href="https://www.instagram.com/steven_frato_realestate/" target="_blank" rel="noopener">Instagram</a>.
           </p>
         </div>
 
-        <div class="bc-broker">
-          <svg viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M20 3 L37 15 H33 V36 H7 V15 H3 Z" fill="none" stroke="currentColor" stroke-width="2.6" />
-            <rect x="13" y="19" width="14" height="3.2" fill="currentColor" />
-            <rect x="13" y="25" width="14" height="3.2" fill="currentColor" />
-          </svg>
-          <p>
-            <strong>{BROKERAGE_NAME}</strong>
-            <span>Office: {OFFICE_PHONE}</span>
-            <span>Equal Housing Opportunity</span>
-          </p>
-        </div>
       </div>
     </section>
 
     <!-- Phones only: appears once the form has scrolled out of view. -->
     <div class="bc-sticky" id="bc-sticky" hidden>
-      <a class="bc-button" href="#bc-form" data-bc-cta="sticky">Send my free checklist</a>
+      <a class="bc-button" href="#bc-form" data-bc-cta="sticky">Send me the free checklist</a>
     </div>
   </div>
 </BaseLayout>
@@ -621,8 +593,11 @@ const FAQS = [
   /* ---- what's inside ------------------------------------------------- */
   .bc .bc-heading { margin: 0; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 900; color: var(--navy); }
   .bc-phases, .bc-figures { list-style: none; margin: 0; padding: 0; }
+  .bc-inside-grid { display: grid; gap: var(--space-6); margin-top: var(--space-6); align-items: start; }
+  .bc-cover { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto; border: 1px solid var(--line); }
+  @media (min-width: 800px) { .bc-inside-grid { grid-template-columns: 240px 1fr; } .bc-cover { margin: 0; } }
   .bc-phases { display: grid; gap: var(--space-5); }
-  @media (min-width: 800px) { .bc-phases { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1000px) { .bc-phases { grid-template-columns: repeat(3, 1fr); } }
   .bc-phases > li { margin: 0; padding: var(--space-6); background: var(--cloud); }
   .bc-tag {
     display: inline-block;
@@ -675,11 +650,6 @@ const FAQS = [
   .bc .bc-close p { max-width: 36rem; line-height: 1.6; color: #fff; }
   .bc-close p a { color: var(--sky); font-weight: 600; overflow-wrap: anywhere; }
   .bc-close-cta { margin-top: var(--space-3); }
-  .bc-broker { display: flex; align-items: center; gap: var(--space-4); }
-  .bc-broker svg { flex: none; width: 48px; height: 48px; color: #fff; }
-  .bc .bc-broker p { margin: 0; }
-  .bc-broker strong { display: block; font-family: var(--display); font-size: 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
-  .bc-broker span { display: block; font-size: 0.85rem; color: var(--sky); }
 
   /* Sit the closing band flush against the site footer. */
   :global(body:has(.bc) footer.footer) { margin-top: 0; }
@@ -725,7 +695,6 @@ const FAQS = [
   .bc-pages li { margin: 0; }
   .bc-pages img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0; }
 
-  .bc .bc-faq { padding-top: 0; }
   .bc-faq details { max-width: 48rem; border-bottom: 1px solid var(--line); }
   .bc-faq summary { padding: var(--space-4) 0; font-weight: 600; color: var(--navy); cursor: pointer; }
   .bc-faq summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }

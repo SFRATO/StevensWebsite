@@ -9,11 +9,10 @@
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BrandLockup from '@components/BrandLockup.astro';
-import { PHONE_HREF, PHONE_LABEL, EMAIL, EMAIL_HREF, BROKERAGE_NAME } from '../data/contact';
+import { PHONE_HREF, PHONE_LABEL, EMAIL, EMAIL_HREF } from '../data/contact';
 
-// Brand guide formats: dotted numbers, plus the brokerage's office line.
+// Brand guide format: dotted numbers.
 const PHONE = '609.496.3330';
-const OFFICE_PHONE = '855.450.0422';
 
 // Everything below mirrors the checklist PDF; update both together.
 const PHASES = [
@@ -57,10 +56,6 @@ const PITFALLS = [
     text: 'Your payoff, agent fees, and the NJ realty transfer fee come out of the price. Request a payoff statement early.',
   },
   {
-    title: 'Missing the town paperwork',
-    text: 'NJ requires a smoke alarm, CO alarm, and fire extinguisher certificate for most 1- and 2-family sales. Many towns also require a certificate of occupancy.',
-  },
-  {
     title: 'Not being ready for attorney review',
     text: 'In New Jersey it is typically a 3-business-day window. Choose your attorney before you accept an offer.',
   },
@@ -72,14 +67,6 @@ const PITFALLS = [
 
 // Answers to the doubts that stop someone from entering an email address.
 const FAQS = [
-  {
-    q: 'Is it really free?',
-    a: 'Yes. There is nothing to pay.',
-  },
-  {
-    q: 'Do I need to give a phone number?',
-    a: 'No. Just your first name, last name, and email address.',
-  },
   {
     q: 'I’m not ready to sell yet. Is this still useful?',
     a: 'Yes. The first phase covers what to do before you ever list, like finding your payoff and getting the home ready.',
@@ -206,16 +193,10 @@ const FAQS = [
 
         {/* Blurred in the image file itself: a sharp page here is the checklist
             given away without the form. Never swap in a readable render. */}
-        <ul class="bc-pages">
-          {[1, 2, 3].map((n) => (
-            <li>
-              <img src={`/images/checklist/seller-page-${n}-preview.webp`} alt={`Blurred preview of checklist page ${n}`}
-                   width="480" height="621" loading="lazy" />
-            </li>
-          ))}
-        </ul>
-
-        <ol class="bc-phases">
+        <div class="bc-inside-grid">
+          <img class="bc-cover" src="/images/checklist/seller-page-1-preview.webp" alt="Blurred preview of the checklist"
+               width="480" height="621" loading="lazy" />
+          <ol class="bc-phases">
           {PHASES.map((phase) => (
             <li>
               <span class="bc-tag">{phase.tag}</span>
@@ -225,7 +206,8 @@ const FAQS = [
               </ul>
             </li>
           ))}
-        </ol>
+          </ol>
+        </div>
 
         <a class="bc-button bc-mid-cta" href="#bc-form" data-bc-cta="inside">Send me the free checklist</a>
       </div>
@@ -267,23 +249,12 @@ const FAQS = [
           <p>Get the checklist now, so you know what’s coming before you list.</p>
           <a class="bc-button bc-close-cta" href="#bc-form" data-bc-cta="closing">Send me the free checklist</a>
           <p class="bc-talk">
-            Rather talk first? Call or text <a href={PHONE_HREF}>{PHONE}</a> ({PHONE_LABEL}) or email
-            <a href={EMAIL_HREF}>{EMAIL}</a>.
+            Rather talk first? Call or text <a href={PHONE_HREF}>{PHONE}</a> ({PHONE_LABEL}), email
+            <a href={EMAIL_HREF}>{EMAIL}</a>, or DM me on
+            <a href="https://www.instagram.com/steven_frato_realestate/" target="_blank" rel="noopener">Instagram</a>.
           </p>
         </div>
 
-        <div class="bc-broker">
-          <svg viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M20 3 L37 15 H33 V36 H7 V15 H3 Z" fill="none" stroke="currentColor" stroke-width="2.6" />
-            <rect x="13" y="19" width="14" height="3.2" fill="currentColor" />
-            <rect x="13" y="25" width="14" height="3.2" fill="currentColor" />
-          </svg>
-          <p>
-            <strong>{BROKERAGE_NAME}</strong>
-            <span>Office: {OFFICE_PHONE}</span>
-            <span>Equal Housing Opportunity</span>
-          </p>
-        </div>
       </div>
     </section>
 
@@ -603,8 +574,11 @@ const FAQS = [
   /* ---- what's inside ------------------------------------------------- */
   .bc .bc-heading { margin: 0; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 900; color: var(--navy); }
   .bc-phases { list-style: none; margin: 0; padding: 0; }
+  .bc-inside-grid { display: grid; gap: var(--space-6); margin-top: var(--space-6); align-items: start; }
+  .bc-cover { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto; border: 1px solid var(--line); }
+  @media (min-width: 800px) { .bc-inside-grid { grid-template-columns: 240px 1fr; } .bc-cover { margin: 0; } }
   .bc-phases { display: grid; gap: var(--space-5); }
-  @media (min-width: 800px) { .bc-phases { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1000px) { .bc-phases { grid-template-columns: repeat(3, 1fr); } }
   .bc-phases > li { margin: 0; padding: var(--space-6); background: var(--cloud); }
   .bc-tag {
     display: inline-block;
@@ -647,11 +621,6 @@ const FAQS = [
   .bc .bc-close p { max-width: 36rem; line-height: 1.6; color: #fff; }
   .bc-close p a { color: var(--sky); font-weight: 600; overflow-wrap: anywhere; }
   .bc-close-cta { margin-top: var(--space-3); }
-  .bc-broker { display: flex; align-items: center; gap: var(--space-4); }
-  .bc-broker svg { flex: none; width: 48px; height: 48px; color: #fff; }
-  .bc .bc-broker p { margin: 0; }
-  .bc-broker strong { display: block; font-family: var(--display); font-size: 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
-  .bc-broker span { display: block; font-size: 0.85rem; color: var(--sky); }
 
   /* Sit the closing band flush against the site footer. */
   :global(body:has(.bc) footer.footer) { margin-top: 0; }
