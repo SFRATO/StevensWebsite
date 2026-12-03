@@ -74,8 +74,7 @@ const INSIDE = [
   ["After you accept", "Attorney review through closing day."],
 ];
 
-// Brand guide colours. LOGO_BG must match the logo file's own background.
-const LOGO_BG = "#161618";
+// Brand guide colours.
 const NAVY = "#0B1F3A";
 const BLUE = "#1F5FD6";
 const SKY = "#8FB8FF";
@@ -106,13 +105,16 @@ function ChecklistEmail({ fullName, siteUrl }: { fullName: string; siteUrl: stri
           <Section style={header}>
             <Link href={BROKERAGE_URL}>
               <Img
-                src={`${assets}/email/real-broker-logo.png`}
+                src={`${assets}/email/real-logo-white-email.png`}
                 width="182"
-                height="104"
+                height="84"
                 alt={BROKERAGE_NAME}
                 style={logo}
               />
             </Link>
+            {/* Live text: the outline logo alone is not compliant, and this also
+                survives blocked images. Larger than the 18px agent name. */}
+            <Text style={brokerName}>{BROKERAGE_NAME}</Text>
           </Section>
 
           {/* Steven's name and headshot, below and smaller than the brokerage */}
@@ -120,7 +122,7 @@ function ChecklistEmail({ fullName, siteUrl }: { fullName: string; siteUrl: stri
             <Row>
               <Column width="132" style={{ verticalAlign: "middle" }}>
                 <Img
-                  src={`${assets}/email/steven-frato-header.png`}
+                  src={`${assets}/email/steven-frato-header-clean.png`}
                   width="113"
                   height="137"
                   alt=""
@@ -240,7 +242,18 @@ export async function buildChecklistEmail(fullName: string, siteUrl: string) {
 }
 
 const card = { width: "100%", maxWidth: "600px", backgroundColor: "#FFFFFF" };
-const header = { backgroundColor: LOGO_BG, padding: "22px 20px", textAlign: "center" as const };
+// Same navy as the agent band below, so the logo and background are one colour.
+const header = { backgroundColor: NAVY, padding: "24px 20px 6px", textAlign: "center" as const };
+const brokerName = {
+  margin: "10px 0 0",
+  fontFamily: HEADLINE,
+  fontSize: "22px",
+  lineHeight: "1.2",
+  fontWeight: 900,
+  letterSpacing: "1.6px",
+  textTransform: "uppercase" as const,
+  color: "#FFFFFF",
+};
 /* font* and color here style the alt text when images are blocked. */
 const logo = {
   display: "block",
