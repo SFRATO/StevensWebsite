@@ -1,102 +1,108 @@
 /**
- * Unsubscribe Proxy
+ * Unsubscribe (/.netlify/functions/unsubscribe and /unsubscribe).
  *
- * Every email we have ever sent links to `/.netlify/functions/unsubscribe`,
- * but the handler only ever existed as a Supabase edge function and no redirect
- * pointed at it — so every unsubscribe link 404'd. This proxies the request to
- * the real handler and returns its confirmation page verbatim.
+ * Every email ever sent links here, including emails already in inboxes, so
+ * this path must keep working and must accept the old unsigned tokens
+ * (verifyToken allowLegacy). CAN-SPAM requires a working link.
  *
- * Proxying rather than rewriting the email templates is deliberate: it repairs
- * the links in messages that are already sitting in people's inboxes.
+ * This used to proxy to the Supabase `unsubscribe` edge function. It now does
+ * the same two writes itself (lead -> unsubscribed, pending drip emails ->
+ * cancelled; see _shared/lifecycle.ts), so unsubscribing no longer depends on a
+ * second platform being up.
  */
-
 import type { Handler, HandlerEvent } from "@netlify/functions";
+import { verifyToken } from "./_shared/tokens";
+import { rest } from "./_shared/supabase";
+import { suppressLead } from "./_shared/lifecycle";
+import {
+  AGENT_NAME,
+  BROKERAGE_DESCRIPTOR,
+  BROKERAGE_NAME,
+  BROKERAGE_URL,
+  EMAIL,
+  LICENSE_TYPE,
+} from "../../src/data/contact";
 
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const SITE_URL = (process.env.URL || "https://stevenfrato.com").replace(/\/$/, "");
 
-const CONTACT_EMAIL = "sf@stevenfrato.com";
+const INVALID = "That unsubscribe link is incomplete or has been changed. Please use the link from the email again.";
 
-/** Minimal standalone page for the cases where we can't reach the real handler. */
-function fallbackPage(message: string): string {
+function page(title: string, message: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unsubscribe - Steven Frato Real Estate</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-           background: #f5f5f5; color: #333; display: flex; align-items: center;
-           justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
-    .card { background: #fff; border-radius: 12px; padding: 40px 30px; max-width: 500px;
-            text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,.1); }
-    h1 { font-size: 22px; margin: 0 0 15px; color: #1a1a1a; }
-    p { color: #666; line-height: 1.6; }
-    a { color: #8A6A12; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>${title} | ${AGENT_NAME}</title>
+<style>
+  body { margin: 0; padding: 24px; background: #F4F6FA; color: #0B1F3A;
+         font: 16px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 10vh auto 0; background: #FFFFFF; border: 1px solid #D9DEE7; padding: 32px; }
+  .brokerage { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .brokerage a { color: #0B1F3A; text-decoration: none; }
+  .agent { margin: 4px 0 24px; font-size: 14px; color: #465063; }
+  h1 { margin: 0 0 12px; font-size: 22px; text-transform: uppercase; }
+  p { margin: 0 0 16px; color: #465063; }
+  .button { display: inline-block; background: #1F5FD6; color: #FFFFFF; padding: 12px 24px;
+            border-radius: 4px; text-decoration: none; font-weight: 600; }
+  .fine { margin: 24px 0 0; font-size: 13px; color: #5B6676; }
+  .fine a { color: #1F5FD6; }
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>We couldn't process that right now</h1>
-    <p>${message}</p>
-    <p>Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> and we'll remove you manually — you will not be emailed again either way.</p>
-  </div>
+<main>
+  <p class="brokerage"><a href="${BROKERAGE_URL}">${BROKERAGE_NAME}</a></p>
+  <p class="agent">${AGENT_NAME}, Real Estate ${LICENSE_TYPE} &middot; ${BROKERAGE_NAME}, ${BROKERAGE_DESCRIPTOR}</p>
+  <h1>${title}</h1>
+  <p>${message}</p>
+  <a class="button" href="${SITE_URL}/">Go to the website</a>
+  <p class="fine">Questions? Email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+</main>
 </body>
 </html>`;
 }
+
+const respond = (statusCode: number, title: string, message: string) => ({
+  statusCode,
+  headers: {
+    "Content-Type": "text/html; charset=utf-8",
+    // Never let a CDN or an inbox proxy cache an unsubscribe result.
+    "Cache-Control": "no-store",
+  },
+  body: page(title, message),
+});
 
 const handler: Handler = async (event: HandlerEvent) => {
   if (event.httpMethod !== "GET" && event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method not allowed" };
   }
 
-  const token = event.queryStringParameters?.token;
-
-  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-    console.error("Unsubscribe proxy: Supabase env vars are not configured.");
-    return {
-      statusCode: 500,
-      headers: { "Content-Type": "text/html; charset=utf-8" },
-      body: fallbackPage("Our unsubscribe service is temporarily unavailable."),
-    };
-  }
-
-  if (!token) {
-    return {
-      statusCode: 400,
-      headers: { "Content-Type": "text/html; charset=utf-8" },
-      body: fallbackPage("That unsubscribe link is missing its token."),
-    };
-  }
+  const leadId = verifyToken("unsubscribe", event.queryStringParameters?.token ?? "", true);
+  if (!leadId) return respond(400, "Link not recognised", INVALID);
 
   try {
-    const target = new URL(`${SUPABASE_URL}/functions/v1/unsubscribe`);
-    target.searchParams.set("token", token);
-
-    const response = await fetch(target.toString(), {
-      method: "GET",
-      headers: { Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
-    });
-
-    const body = await response.text();
-
-    return {
-      statusCode: response.status,
-      headers: {
-        "Content-Type": response.headers.get("content-type") ?? "text/html; charset=utf-8",
-        // Never let a CDN or inbox proxy cache an unsubscribe result.
-        "Cache-Control": "no-store",
-      },
-      body,
-    };
-  } catch (error) {
-    console.error("Unsubscribe proxy failed:", error);
-    return {
-      statusCode: 502,
-      headers: { "Content-Type": "text/html; charset=utf-8" },
-      body: fallbackPage("We couldn't reach our unsubscribe service."),
-    };
+    const [lead] = await rest<{ id: string; status: string }[]>(`leads?select=id,status&id=eq.${leadId}`);
+    if (!lead) {
+      return respond(404, "Already removed", "We couldn't find this address on our list. It may already have been removed.");
+    }
+    if (lead.status === "unsubscribed") {
+      return respond(200, "You're unsubscribed", "You were already unsubscribed. You won't receive any more emails from us.");
+    }
+    await suppressLead(leadId, "unsubscribed", "Cancelled - user unsubscribed");
+    console.log(`Lead ${leadId} unsubscribed`);
+    return respond(
+      200,
+      "You're unsubscribed",
+      "You won't receive any more marketing emails from us. If you'd like to hear from us again, just visit the website or get in touch.",
+    );
+  } catch (err) {
+    console.error(`Unsubscribe failed for lead ${leadId}:`, err);
+    return respond(
+      500,
+      "We couldn't finish that",
+      `Something went wrong on our side. Please try the link again, or email <a href="mailto:${EMAIL}">${EMAIL}</a> and we'll remove you by hand.`,
+    );
   }
 };
 

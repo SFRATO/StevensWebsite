@@ -1,7 +1,7 @@
 // Enough PostgREST semantics for supabase-js: filters (eq, ilike, in, gte, lte, lt, gt, neq, is),
-// select, order, limit, single/maybeSingle (Accept: pgrst.object), insert/upsert/update with return=representation.
+// select, order, limit/offset, max-rows, single/maybeSingle (Accept: pgrst.object), insert/upsert/update with return=representation.
 // Records every write so two implementations can be compared.
-export function makeDb(seed) {
+export function makeDb(seed, { maxRows = Infinity } = {}) {
   const t = structuredClone(seed); const writes = []; let n = 1;
   const id = () => `00000000-0000-4000-8000-${String(n++).padStart(12, "0")}`;
   const cmp = (row, k, opv) => {
@@ -35,15 +35,17 @@ export function makeDb(seed) {
     const filters = [...u.searchParams].filter(([k]) => !["select", "order", "limit", "on_conflict", "columns", "offset"].includes(k));
     let rows = t[table].filter((r) => filters.every(([k, v]) => cmp(r, k, v)));
     const out = (rs) => {
-      const lim = u.searchParams.get("limit"); if (lim) rs = rs.slice(0, +lim);
+      const lim = u.searchParams.get("limit"); rs = rs.slice(0, Math.min(lim ? +lim : Infinity, maxRows)); // PostgREST max-rows
       if (single) return rs.length === 1 ? res(rs[0]) : res({ code: "PGRST116", message: "JSON object requested, multiple (or no) rows returned" }, 406);
       return res(rs);
     };
     if (method === "GET" || method === "HEAD") {
-      const ord = u.searchParams.get("order"); if (ord) { const [k, dir] = ord.split("."); rows = [...rows].sort((a, b) => (a[k] > b[k] ? 1 : -1) * (dir === "desc" ? -1 : 1)); }
+      const ord = u.searchParams.get("order");
+      if (ord) { const keys = ord.split(",").map((o) => o.split(".")); rows = [...rows].sort((a, b) => { for (const [k, dir] of keys) { if (a[k] === b[k]) continue; return (a[k] > b[k] ? 1 : -1) * (dir === "desc" ? -1 : 1); } return 0; }); }
+      const off = +(u.searchParams.get("offset") ?? 0); if (off) rows = rows.slice(off);
       return out(rows);
     }
-    const body = init.body ? JSON.parse(init.body) : null; const strip = (o) => { const c = { ...o }; for (const k of ["id", "created_at", "updated_at", "agent_notified_at", "confirmation_sent_at", "spw_confirmation_sent_at", "scheduled_for", "next_email_at", "occurred_at", "last_activity_at", "sent_at", "agent_notify_attempted_at", "updated_at"]) if (k in c) c[k] = typeof c[k]; return c; };
+    const body = init.body ? JSON.parse(init.body) : null; const strip = (o) => { const c = { ...o }; for (const k of ["id", "created_at", "updated_at", "agent_notified_at", "confirmation_sent_at", "spw_confirmation_sent_at", "scheduled_for", "next_email_at", "occurred_at", "last_activity_at", "sent_at", "agent_notify_attempted_at", "updated_at", "claimed_at"]) if (k in c) c[k] = typeof c[k]; return c; };
     if (method === "PATCH") { writes.push(["update", table, strip(body), filters.map((f) => f[0]).join(",")]); rows.forEach((r) => Object.assign(r, body)); return prefer.includes("return=representation") ? out(rows) : res(null, 204); }
     if (method === "POST") {
       const list = Array.isArray(body) ? body : [body]; const made = [];
@@ -64,8 +66,8 @@ export function makeDb(seed) {
 export const SEED = {
   campaigns: ["seller", "buyer", "both", "investor", "general"].map((slug, i) => ({ id: `c0000000-0000-4000-8000-00000000000${i}`, slug })),
   campaign_steps: [
-    ...[1, 2, 3, 4, 5].map((s) => ({ id: `s-seller-${s}`, campaign_id: "c0000000-0000-4000-8000-000000000000", step_number: s, template_id: `seller-${s}`, subject_template: `Seller ${s} {town}`, delay_days: [0, 3, 7, 11, 14][s - 1], send_hour: 10 })),
-    ...[1, 2, 3, 4, 5].map((s) => ({ id: `s-buyer-${s}`, campaign_id: "c0000000-0000-4000-8000-000000000001", step_number: s, template_id: `buyer-${s}`, subject_template: `Buyer ${s}`, delay_days: [0, 3, 7, 11, 14][s - 1], send_hour: 10 })),
+    ...[1, 2, 3, 4, 5].map((s) => ({ id: `s-seller-${s}`, campaign_id: "c0000000-0000-4000-8000-000000000000", step_number: s, template_id: ["seller-1-welcome", "seller-2-market-deep-dive", "seller-3-pricing-strategy", "seller-4-preparation-tips", "seller-5-consultation"][s - 1], subject_template: `Seller ${s} {town}`, delay_days: [0, 3, 7, 11, 14][s - 1], send_hour: 10 })),
+    ...[1, 2, 3, 4, 5].map((s) => ({ id: `s-buyer-${s}`, campaign_id: "c0000000-0000-4000-8000-000000000001", step_number: s, template_id: ["buyer-1-welcome", "buyer-2-neighborhoods", "buyer-3-strategy", "buyer-4-financing", "buyer-5-consultation"][s - 1], subject_template: `Buyer ${s}`, delay_days: [0, 3, 7, 11, 14][s - 1], send_hour: 10 })),
   ],
   zipcode_data: [{ zipcode: "08057", town: "Moorestown", county: "Burlington County", median_sale_price: 727127, median_sale_price_yoy: 3.1, median_dom: 21, inventory: 40, sold_above_list_pct: 52, market_type: "seller", ai_insight: null, nearby_zips: [] }],
   listings: [{ slug: "37-wesley-burlington", status: "active", address: "37 Wesley Ave", town: "Burlington", price: 350000, beds: 3, baths: 2, hero_image: "x.jpg" }],

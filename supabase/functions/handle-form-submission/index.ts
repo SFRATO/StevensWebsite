@@ -1616,6 +1616,7 @@ serve(async (req) => {
       campaign_step_id: string;
       scheduled_for: string;
       status: string;
+      claimed_at?: string;
     }> = [];
 
     let welcomeEmailSesId: string | null = null;
@@ -1628,6 +1629,10 @@ serve(async (req) => {
         campaign_step_id: step.id,
         scheduled_for: scheduledFor.toISOString(),
         status: step.delay_days === 0 ? "sending" : "pending",
+        // Day 0 is sent right here. Lease it, or claim_due_emails (migration
+        // 018) reads an unleased 'sending' row as abandoned and the drip sends
+        // the welcome a second time.
+        ...(step.delay_days === 0 ? { claimed_at: signupDate.toISOString() } : {}),
       });
     }
 

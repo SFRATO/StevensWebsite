@@ -20,7 +20,11 @@ const norm = (s) => s.replace(/token=[\w.-]+/g, "token=T").replace(/[0-9a-f]{8}-
 async function run(impl, steps) {
   const db = makeDb(SEED); globalThis.fetch = db.fetchMock; mail = []; const responses = [];
   for (const s of steps) { if (s.before) s.before(db.t); const r = await impl(req(s.payload)); const b = await r.json(); responses.push([r.status, Object.keys(b).sort().join(","), b.success, b.campaign_slug, b.emails_scheduled, b.welcome_email_sent]); }
-  return { writes: JSON.stringify(db.writes), mail: mail.map((m) => ({ ...m, html: norm(m.html), text: norm(m.text) })), responses: JSON.stringify(responses) };
+  // The immediate welcome email is the one intended difference: Deno sends the hand-written
+  // market-report email, Node sends the campaign's step-1 React template. Checked separately below.
+  const isWelcome = (m) => /Market Report is Ready$|^(Seller|Buyer) 1\b/.test(m.subject);
+  const all = mail.map((m) => ({ ...m, html: norm(m.html), text: norm(m.text) }));
+  return { writes: JSON.stringify(db.writes), mail: all.filter((m) => !isWelcome(m)), welcome: all.filter(isWelcome), responses: JSON.stringify(responses) };
 }
 const base = { email: "Pat.Lee@Gmail.com", name: "pat lee", address: "1 Main St", town: "Moorestown", zipcode: "08057", phone: "609-555-0142", "source-location": "Moorestown" };
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
@@ -38,8 +42,13 @@ for (const [name, steps] of Object.entries(scenarios)) {
   const a = await run(deno, steps), b = await run(node, steps);
   const same = { writes: a.writes === b.writes, responses: a.responses === b.responses, mailCount: a.mail.length === b.mail.length,
     mail: a.mail.every((m, i) => b.mail[i] && m.to === b.mail[i].to && m.subject === b.mail[i].subject && m.html === b.mail[i].html && m.text === b.mail[i].text) };
+  // Welcome: sent in exactly the same cases, to the same person, from the campaign's step-1 template, disclosed.
+  const step1 = { "new seller lead, drip on": "Seller 1 Moorestown", "new buyer from quiz (scored)": "Buyer 1" };
+  same.welcome = a.welcome.length === b.welcome.length && b.welcome.every((m, i) => m.to === a.welcome[i].to
+    && /Real Broker, LLC/.test(m.html) && /Licensed Real Estate Broker/.test(m.text) && !/C99C33/i.test(m.html)
+    && (!step1[name] || m.subject === step1[name]));
   const ok = Object.values(same).every(Boolean); if (!ok) failures++;
-  console.log(`${ok ? "PASS" : "FAIL"}  ${name.padEnd(42)} writes=${(JSON.parse(a.writes)).length} emails=${a.mail.length}${ok ? "" : "  " + JSON.stringify(same)}`);
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name.padEnd(42)} writes=${(JSON.parse(a.writes)).length} emails=${a.mail.length}+${a.welcome.length} welcome${ok ? "" : "  " + JSON.stringify(same)}`);
   if (!ok && !same.mail) a.mail.forEach((m, i) => { const o = b.mail[i] ?? {}; for (const k of ["to", "subject", "html", "text"]) if (m[k] !== o[k]) { const j = [...m[k]].findIndex((c, x) => c !== (o[k] ?? "")[x]); console.log(`   mail[${i}].${k} differs at ${j}: deno=${JSON.stringify(m[k].slice(j - 40, j + 60))}\n${" ".repeat(25)}node=${JSON.stringify((o[k] ?? "").slice(j - 40, j + 60))}`); } });
   if (!ok && !same.writes) console.log("   deno:", a.writes.slice(0, 600), "\n   node:", b.writes.slice(0, 600));
   if (!ok && !same.responses) console.log("   deno:", a.responses, "\n   node:", b.responses);

@@ -35,6 +35,9 @@ import Investor2 from "../../../../src/emails/templates/investor-2-roi";
 import Investor3 from "../../../../src/emails/templates/investor-3-opportunities";
 import Investor4 from "../../../../src/emails/templates/investor-4-tax";
 import Investor5 from "../../../../src/emails/templates/investor-5-consultation";
+import { SELLER_WEEKLY } from "../../../../src/emails/templates/weekly-seller";
+import { BUYER_WEEKLY } from "../../../../src/emails/templates/weekly-buyer";
+import { NEWSLETTER } from "../../../../src/emails/templates/newsletter";
 
 import { formatCurrency, formatPercentChange, getZipFigures } from "../market";
 
@@ -67,6 +70,10 @@ export const DRIP_TEMPLATES: Record<string, AnyTemplate> = {
   "investor-3-opportunities": Investor3,
   "investor-4-tax": Investor4,
   "investor-5-consultation": Investor5,
+  // Weekly series + newsletter (migration 019). Tracks: sellerweekly, buyerweekly, newsletter.
+  ...SELLER_WEEKLY,
+  ...BUYER_WEEKLY,
+  ...NEWSLETTER,
 };
 
 export const trackOf = (templateId: string): string => templateId.split("-")[0];

@@ -62,13 +62,11 @@ export const LICENSE_LINE =
 
 /**
  * Postal address for EMAIL FOOTERS ONLY — never rendered on the website.
- *
- * TODO: CAN-SPAM (15 U.S.C. §7704(a)(5)) requires a valid physical postal
- * address in every commercial email. Until this is set, the drip campaign
- * ships without one. Fill in a street address or PO box and the line appears
- * automatically everywhere; nothing else needs editing.
+ * CAN-SPAM (15 U.S.C. §7704(a)(5)) requires a valid physical postal address in
+ * every commercial email; a registered PO box qualifies. Mirrored in
+ * supabase/functions/_shared/contact.ts.
  */
-export const MAILING_ADDRESS = '';
+export const MAILING_ADDRESS = 'PO Box 135, Florence, NJ 08518';
 
 /** Geographic identity used in place of a street address. */
 export const SERVICE_AREA = 'Burlington, Mercer & Middlesex Counties, NJ';

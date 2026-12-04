@@ -10,7 +10,7 @@ process.env.LEAD_TOKEN_SECRET = "x".repeat(48);
 process.env.URL = "https://www.stevenfrato.com";
 process.env.SES_RATE_LIMIT_MS = "0";
 
-export const db = { leads: [], lead_activity: [], voice_of_customer: [], rpc: [], edgeCalls: [] };
+export const db = { leads: [], lead_activity: [], voice_of_customer: [], rpc: [], edgeCalls: [], campaigns: [], campaign_steps: [], scheduled_emails: [] };
 export const sent = [];
 export let sesFail = () => false;
 export const setSesFail = (f) => (sesFail = f);
@@ -50,7 +50,8 @@ globalThis.fetch = async (url, init = {}) => {
   const filters = [...u.searchParams].filter(([k]) => !["select", "on_conflict", "limit", "order"].includes(k));
   const match = (r) => filters.every(([k, v]) => {
     const [op, ...rest] = v.split("."); const val = rest.join(".");
-    if (op === "eq") return String(r[k]) === val; if (op === "gte") return r[k] >= val; if (op === "lte") return r[k] <= val; return true;
+    if (op === "eq") return String(r[k]) === val; if (op === "gte") return r[k] >= val; if (op === "lte") return r[k] <= val;
+    if (op === "gt") return Number(r[k]) > Number(val); if (op === "is") return val === "null" ? r[k] == null : true; return true;
   });
   if (method === "GET") return ok(rows.filter(match));
   if (method === "PATCH") { rows.filter(match).forEach((r) => Object.assign(r, body)); return ok(null, 204); }
@@ -61,7 +62,8 @@ globalThis.fetch = async (url, init = {}) => {
       if (existing && !conflict) return ok({ code: "23505", message: "duplicate key" }, 409);
       if (existing && conflict) { Object.assign(existing, body); return ok([existing], 201); }
     }
-    const row = { id: uuid(), occurred_at: new Date().toISOString(), ...body }; rows.push(row); return ok([row], 201);
+    const made = (Array.isArray(body) ? body : [body]).map((b) => ({ id: uuid(), occurred_at: new Date().toISOString(), ...b }));
+    rows.push(...made); return ok(made, 201);
   }
   return ok({ message: `unhandled ${method} ${url}` }, 500);
 };

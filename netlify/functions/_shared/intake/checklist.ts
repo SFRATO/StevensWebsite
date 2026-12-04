@@ -12,7 +12,8 @@
  *   3. Email the PDF. Failure returns non-2xx so the visitor can retry.
  *   4. Tell Steven, whether or not step 3 worked, so a lead is never silent.
  *
- * It enrolls nobody in a drip campaign. A 200 means SES accepted the checklist
+ * Then the lead goes on the weekly series (enrollWeekly: idempotent, never
+ * throws, off unless DRIP_AUTO_ENROLL=true). A 200 means SES accepted the checklist
  * (or one was accepted for this address within the cooldown); the page relies
  * on that.
  *
@@ -22,6 +23,7 @@
 import type { Handler } from "@netlify/functions";
 import { checkEmail } from "../emailCheck";
 import { sendEmail } from "../email/send";
+import { enrollWeekly } from "../drip/enroll";
 import { buildChecklistEmail, type ChecklistKind } from "../../../../src/emails/templates/checklist";
 import { downloadObject, insertRow, PostgrestError, rest, supabaseConfigured, updateRows } from "../supabase";
 import {
@@ -189,6 +191,8 @@ async function runInNode(
         : { agent_notified_at: new Date().toISOString(), agent_notify_error: null },
     ).catch((e) => console.error(`${cfg.submissionType}: could not record notification:`, e));
   }
+
+  await enrollWeekly(leadId);
 
   if (sendError) throw new SendFailed(sendError);
   return {};

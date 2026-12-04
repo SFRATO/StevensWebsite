@@ -10,7 +10,7 @@
  *
  * Suppression rules — all four are enforced before any send:
  *   1. lead.status must be 'active' (never mail an unsubscribed or bounced lead);
- *   2. at most one behaviour email per lead per BEHAVIOR_COOLDOWN_DAYS;
+ *   2. (removed Dec 2026: was one behaviour email per lead per week);
  *   3. never on a day the drip campaign already has something queued or sent —
  *      the drip wins, behaviour mail is the extra;
  *   4. per-trigger, per-subject cooldown from behavior_triggers.cooldown_days.
@@ -44,7 +44,6 @@ const sesClient = new SESClient({
 });
 
 // Tuning
-const BEHAVIOR_COOLDOWN_DAYS = 7;   // suppression rule 2
 const TOWN_REPEAT_MIN_VIEWS = 3;
 const TOWN_REPEAT_WINDOW_DAYS = 14;
 const HIGH_INTENT_MIN_VIEWS = 5;
@@ -514,18 +513,9 @@ serve(async (req) => {
       stats.leads_considered++;
 
       try {
-        // Suppression rule 2: one behaviour email per lead per week.
-        const { data: recentSends } = await supabase
-          .from("behavior_sends")
-          .select("id")
-          .eq("lead_id", lead.id)
-          .gte("sent_at", daysAgo(BEHAVIOR_COOLDOWN_DAYS))
-          .limit(1);
-
-        if (recentSends?.length) {
-          stats.suppressed++;
-          continue;
-        }
+        // (Rule 2, one behaviour email per lead per week, was removed at
+        // Steven's request, Dec 2026. This runs once a day and sends at most
+        // one trigger per lead per run.)
 
         // Suppression rule 3: the drip campaign owns today.
         const { data: dripToday } = await supabase

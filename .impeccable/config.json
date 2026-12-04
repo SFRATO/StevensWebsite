@@ -23,15 +23,6 @@
         ],
         "createdAt": "2026-12-03T01:17:08.262Z",
         "reason": "agent decision: email HTML; mail clients do not reliably load web fonts, Arial is the standard fallback (brand checklist email uses Inter,Helvetica,Arial)"
-      },
-      {
-        "rule": "overused-font",
-        "value": "arial",
-        "files": [
-          "netlify/functions/_shared/email/legacy-disclosure.ts"
-        ],
-        "createdAt": "2026-12-03T01:17:08.281Z",
-        "reason": "agent decision: email HTML; mail clients do not reliably load web fonts, Arial is the standard fallback (brand checklist email uses Inter,Helvetica,Arial)"
       }
     ]
   }

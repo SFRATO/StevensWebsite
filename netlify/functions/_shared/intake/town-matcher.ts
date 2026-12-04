@@ -20,6 +20,7 @@ import type { Handler } from "@netlify/functions";
 import { checkEmail } from "../emailCheck";
 import { sendEmail } from "../email/send";
 import { insertRow, rest, supabaseConfigured, updateRows } from "../supabase";
+import { enrollWeekly } from "../drip/enroll";
 import { toDisplayName } from "../../../../src/utils/textCase";
 import {
   AGENT_NAME,
@@ -351,6 +352,8 @@ async function runInNode(p: Payload): Promise<void> {
     if (!saved?.[0]?.id) throw new Error("town-matcher: lead NOT stored");
     const leadId = saved[0].id;
     console.log("town-matcher lead stored:", leadId);
+    // Weekly series (idempotent, never throws, off unless DRIP_AUTO_ENROLL=true).
+    await enrollWeekly(leadId);
 
     // ---- 2. NOTIFY STEVEN, with retry ------------------------------------
     const n = buildNotification(p, leadId);

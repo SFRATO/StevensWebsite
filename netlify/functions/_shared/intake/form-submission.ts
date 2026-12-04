@@ -12,7 +12,8 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { sendEmail } from "../email/send";
-import { withDisclosure } from "../email/legacy-disclosure";
+import { renderDrip } from "../email/drip";
+import { getZipFigures } from "../market";
 import { createToken } from "../tokens";
 import { EMAIL as AGENT_EMAIL_DEFAULT } from "../../../../src/data/contact";
 import {
@@ -173,20 +174,6 @@ function calculateLeadScore(data: {
   };
 }
 
-interface ZipcodeData {
-  zipcode: string;
-  town: string | null;
-  county: string | null;
-  median_sale_price: number | null;
-  median_sale_price_yoy: number | null;
-  median_dom: number | null;
-  inventory: number | null;
-  sold_above_list_pct: number | null;
-  market_type: string;
-  ai_insight: string | null;
-  nearby_zips: string[];
-}
-
 interface CampaignStep {
   id: string;
   step_number: number;
@@ -248,35 +235,6 @@ const supabase = new Proxy({} as SupabaseClient, {
   },
 });
 
-
-// Helper: Format currency
-function formatCurrency(value: number | null): string {
-  if (value === null) return "N/A";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
-// Helper: Format percentage change
-function formatPercentChange(value: number | null): string {
-  if (value === null) return "N/A";
-  const sign = value >= 0 ? "+" : "";
-  return `${sign}${value.toFixed(1)}%`;
-}
-
-// Helper: Get market type label
-function getMarketTypeLabel(marketType: string): string {
-  switch (marketType) {
-    case "seller":
-      return "Seller's Market";
-    case "buyer":
-      return "Buyer's Market";
-    default:
-      return "Balanced Market";
-  }
-}
 
 // Helper: Calculate scheduled time for email
 function calculateScheduledTime(signupDate: Date, delayDays: number, sendHour: number): Date {
@@ -674,142 +632,22 @@ async function generateUnsubscribeUrl(leadId: string): Promise<string> {
   return `${SITE_URL}/.netlify/functions/unsubscribe?token=${token}`;
 }
 
-// Send welcome email
+/**
+ * The immediate welcome email is the lead's campaign step 1, rendered from the
+ * same React template the drip uses (src/emails/templates), so the email marked
+ * "sent" on that row is the one the lead actually received. It used to be a
+ * hand-written market-report email whatever the campaign.
+ */
+const DEFAULT_WELCOME = { template_id: "seller-1-welcome", subject_template: "Your {town} Market Report is Ready" };
+
 async function sendWelcomeEmail(
-  lead: { email: string; name: string; address: string; town: string; zipcode: string },
-  zipData: ZipcodeData | null,
+  lead: { email: string; name: string; address: string; town: string; zipcode: string; county: string | null },
+  step: { template_id: string; subject_template: string },
   unsubscribeUrl: string
 ): Promise<string | null> {
-  const fullAddress = `${lead.address}, ${lead.town}, NJ ${lead.zipcode}`;
-
-  // Generate PDF URL
-  const pdfParams = new URLSearchParams({
-    zipcode: lead.zipcode,
-    name: lead.name,
-    address: lead.address,
-    town: lead.town,
-  });
-  const pdfUrl = `${SITE_URL}/.netlify/functions/generate-pdf?${pdfParams.toString()}`;
-
-  // Market data for email
-  const medianPrice = formatCurrency(zipData?.median_sale_price ?? null);
-  const priceChange = formatPercentChange(zipData?.median_sale_price_yoy ?? null);
-  const marketType = getMarketTypeLabel(zipData?.market_type ?? "balanced");
-
-  const htmlBody = `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your ${lead.town} Market Report</title>
-</head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; background: #f6f6f6;">
-  <div style="background: #ffffff; border-radius: 8px; overflow: hidden;">
-    <div style="text-align: center; padding: 20px 0; border-bottom: 2px solid #C99C33;">
-      <h1 style="color: #1a1a1a; margin: 0;">Steven Frato</h1>
-      <p style="color: #666; margin: 5px 0 0; font-weight: 600;">NJ Real Estate</p>
-    </div>
-
-    <div style="padding: 30px;">
-      <h2 style="color: #1a1a1a;">Your ${lead.town} Market Report is Ready</h2>
-
-      <p>Hi ${lead.name},</p>
-
-      <p>Thank you for your interest in the ${lead.town}, NJ real estate market. I've prepared a personalized market analysis based on your property at:</p>
-
-      <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin: 20px 0;">
-        <strong>${fullAddress}</strong>
-      </div>
-
-      <div style="text-align: center; margin: 30px 0;">
-        <a href="${pdfUrl}" style="display: inline-block; background: #C99C33; color: white; padding: 14px 35px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 16px;">Download Your Market Report (PDF)</a>
-      </div>
-
-      ${zipData ? `
-      <div style="background: linear-gradient(135deg, rgba(201, 156, 51, 0.1) 0%, rgba(201, 156, 51, 0.2) 100%); padding: 20px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #C99C33;">
-        <h3 style="margin: 0 0 15px; color: #1a1a1a;">Quick Market Snapshot</h3>
-        <table style="width: 100%; border-collapse: collapse;">
-          <tr>
-            <td style="padding: 8px 0; color: #666;">Median Sale Price:</td>
-            <td style="padding: 8px 0; font-weight: 600; text-align: right;">${medianPrice}</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px 0; color: #666;">Year-over-Year Change:</td>
-            <td style="padding: 8px 0; font-weight: 600; text-align: right; color: ${(zipData.median_sale_price_yoy ?? 0) >= 0 ? '#4CAF50' : '#f44336'};">${priceChange}</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px 0; color: #666;">Market Conditions:</td>
-            <td style="padding: 8px 0; font-weight: 600; text-align: right;">${marketType}</td>
-          </tr>
-        </table>
-      </div>
-      ` : ''}
-
-      <h3 style="color: #1a1a1a;">What's in Your Report:</h3>
-      <ul style="padding-left: 20px;">
-        <li>Current market conditions for ${lead.town} (${lead.zipcode})</li>
-        <li>Median sale price and year-over-year trends</li>
-        <li>Days on market and inventory levels</li>
-        <li>Whether it's a buyer's or seller's market</li>
-      </ul>
-
-      <div style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin: 25px 0;">
-        <p style="margin: 0; font-weight: 600; color: #1a1a1a;">Want to discuss your options?</p>
-        <p style="margin: 10px 0 0; color: #666;">I'm happy to provide a complimentary home value consultation. Just reply to this email or call me directly.</p>
-      </div>
-
-      <p>I'll be sending you more insights about the ${lead.town} market over the coming weeks. In the meantime, feel free to reach out if you have any questions.</p>
-
-      <p>Best regards,</p>
-      <p><strong>Steven Frato</strong><br>
-      (609) 496-3330<br>
-      sf@stevenfrato.com</p>
-    </div>
-
-    <div style="border-top: 1px solid #ddd; padding: 20px; font-size: 12px; color: #666; text-align: center;">
-      <p style="margin: 0 0 10px;">You're receiving this email because you requested a market report from stevenfrato.com</p>
-      <p style="margin: 0;"><a href="${unsubscribeUrl}" style="color: #999;">Unsubscribe</a></p>
-    </div>
-  </div>
-</body>
-</html>
-  `;
-
-  const textBody = `
-Your ${lead.town} Market Report is Ready
-
-Hi ${lead.name},
-
-Thank you for your interest in the ${lead.town}, NJ real estate market. I've prepared a personalized market analysis based on your property at:
-
-${fullAddress}
-
-DOWNLOAD YOUR REPORT: ${pdfUrl}
-
-What's in Your Report:
-- Current market conditions for ${lead.town} (${lead.zipcode})
-- Median sale price and year-over-year trends
-- Days on market and inventory levels
-- Whether it's a buyer's or seller's market
-
-Want to discuss your options? I'm happy to provide a complimentary home value consultation. Just reply to this email or call me directly.
-
-I'll be sending you more insights about the ${lead.town} market over the coming weeks. In the meantime, feel free to reach out if you have any questions.
-
-Best regards,
-Steven Frato
-(609) 496-3330
-sf@stevenfrato.com
-
----
-Unsubscribe: ${unsubscribeUrl}
-  `.trim();
-
   try {
-    // Legacy hand-written HTML: brokerage-first header + disclosure (N.J.A.C.
-    // 11:5-6.1). sendEmail() then checks the result before it reaches SES.
-    const welcome = withDisclosure({ subject: `Your ${lead.town} Market Report is Ready`, html: htmlBody, text: textBody });
+    const welcome = await renderDrip(step.template_id, step.subject_template, lead, unsubscribeUrl);
+    // sendEmail() refuses lead mail without the N.J.A.C. 11:5-6.1 disclosure.
     return await sendEmail({
       ...welcome,
       to: lead.email,
@@ -1315,16 +1153,12 @@ export const handleFormSubmission = async (req: Request): Promise<Response> => {
       ? `${SITE_URL}/market/${payload["source-location"]}/`
       : `${SITE_URL}/market/${payload.zipcode}/`;
 
-    // Look up zipcode data
-    let zipData: ZipcodeData | null = null;
-    if (payload.zipcode) {
-      const { data } = await supabase
-        .from("zipcode_data")
-        .select("*")
-        .eq("zipcode", payload.zipcode)
-        .single();
-      zipData = data;
-    }
+    // Town and county for the ZIP, from the same bundled data as the pages
+    // (this used to read the zipcode_data copy in Supabase).
+    const figures = payload.zipcode ? getZipFigures(payload.zipcode) : null;
+    const zipData: { town: string | null; county: string } | null = figures
+      ? { town: figures.town, county: figures.county }
+      : null;
 
     // Determine county from zipcode data or default
     const county = zipData?.county || "Burlington County";
@@ -1577,6 +1411,7 @@ export const handleFormSubmission = async (req: Request): Promise<Response> => {
       campaign_step_id: string;
       scheduled_for: string;
       status: string;
+      claimed_at?: string;
     }> = [];
 
     let welcomeEmailSesId: string | null = null;
@@ -1589,6 +1424,10 @@ export const handleFormSubmission = async (req: Request): Promise<Response> => {
         campaign_step_id: step.id,
         scheduled_for: scheduledFor.toISOString(),
         status: step.delay_days === 0 ? "sending" : "pending",
+        // Day 0 is sent right here. Lease it, or claim_due_emails (migration
+        // 018) reads an unleased 'sending' row as abandoned and the drip sends
+        // the welcome a second time.
+        ...(step.delay_days === 0 ? { claimed_at: signupDate.toISOString() } : {}),
       });
     }
 
@@ -1628,8 +1467,10 @@ export const handleFormSubmission = async (req: Request): Promise<Response> => {
           address: payload.address,
           town: payload.town,
           zipcode: payload.zipcode,
+          county: zipData?.county ?? null,
         },
-        zipData,
+        { template_id: campaignSteps?.[0]?.template_id ?? DEFAULT_WELCOME.template_id,
+          subject_template: campaignSteps?.[0]?.subject_template ?? DEFAULT_WELCOME.subject_template },
         unsubscribeUrl
       );
 

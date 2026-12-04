@@ -94,15 +94,9 @@ if (pathname.match(/^\/market\/[a-z]+-county\/[a-z0-9-]+\/?$/)) {
 } else if (pathname.match(/^\/market\/\d{5}\/?$/)) {
   stickyCTAHref = `${pathname.replace(/\/?$/, '')}/#lead-capture`;
   stickyCTAText = 'Get My Free Report';
-} else if (pathname.startsWith('/tools/')) {
+} else if (pathname.startsWith('/tools/') && !pathname.startsWith('/tools/home-value-estimator')) {
   stickyCTAHref = '#lead-capture';
   stickyCTAText = 'Get Personalized Analysis';
-} else if (pathname.startsWith('/home-value/')) {
-  stickyCTAHref = '#lead-capture';
-  stickyCTAText = 'Get My Free CMA';
-} else if (pathname.startsWith('/market/')) {
-  stickyCTAHref = '/contact/';
-  stickyCTAText = 'Get Free Home Value';
 }
 import MetaPixel from '@components/MetaPixel.astro';
 ---

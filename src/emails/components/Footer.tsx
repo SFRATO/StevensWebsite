@@ -14,15 +14,15 @@ import {
 
 interface FooterProps {
   unsubscribeUrl?: string;
+  /** Why this person is on the list. Defaults to the market-report wording. */
+  reason?: string;
 }
 
-export const Footer: React.FC<FooterProps> = ({ unsubscribeUrl }) => {
+export const Footer: React.FC<FooterProps> = ({ unsubscribeUrl, reason }) => {
   return (
     <Section style={footer}>
       <Hr style={divider} />
-      {/* CAN-SPAM requires a physical postal address. MAILING_ADDRESS is empty
-          until Steven supplies one — the line is omitted rather than rendered
-          blank. See the TODO in src/data/contact.ts. */}
+      {/* CAN-SPAM requires a physical postal address (MAILING_ADDRESS). */}
       {/* N.J.A.C. 11:5-6.1(a) names "all electronic media including E-mail",
           so a drip email is advertising and carries the same obligations as the
           website: (b)1 the brokerage must be MORE PROMINENT than the
@@ -61,8 +61,7 @@ export const Footer: React.FC<FooterProps> = ({ unsubscribeUrl }) => {
         </Link>
       </Text>
       <Text style={disclaimer}>
-        You're receiving this email because you requested a market report from
-        stevenfrato.com.
+        {reason ?? "You're receiving this email because you requested a market report from stevenfrato.com."}
         <br />
         {LICENSE_LINE} Equal Housing Opportunity.
       </Text>

@@ -6,7 +6,6 @@
  * ~130 pages from town-mappings
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
-import MarketReportForm from '@components/MarketReportForm.astro';
 import {
   generateBreadcrumbSchema,
   generateFAQSchema,
@@ -17,7 +16,6 @@ import {
   getTownSlug,
 } from '../../data/town-mappings';
 import zipcodesData from '../../../data/processed/zipcodes.json';
-import { DATA_FRESHNESS } from '../../data/dataSource';
 
 interface ZipData {
   zipcode: string;
@@ -77,7 +75,7 @@ const currentYear = new Date().getFullYear();
 const faqs = [
   {
     question: `How do I find out what my ${townName} home is worth?`,
-    answer: `The most accurate way to value your ${townName} home is a free Comparative Market Analysis (CMA) from a local real estate agent. Steven Frato analyzes recent comparable sales in your neighborhood to give you a precise market value — not an algorithm-generated estimate.`,
+    answer: `Start with recent sales of similar homes nearby. The median sale price below shows where ${townName} sits right now, and the free Home Value Estimator at stevenfrato.com/tools/home-value-estimator/ gives an instant range for your home's size and type.`,
   },
   {
     question: `What is the average home price in ${townName}, NJ?`,
@@ -105,8 +103,8 @@ const schema = [
 ---
 
 <BaseLayout
-  title={`What Is My ${townName} NJ Home Worth? | Free Home Valuation ${currentYear}`}
-  description={`Find out what your ${townName}, NJ home is worth. Get a free market analysis from local agent Steven Frato. ${zipData?.median_sale_price ? `Current median: ${fmtCurrency(zipData.median_sale_price)}.` : ''}`}
+  title={`What Is My ${townName} NJ Home Worth? | Home Values ${currentYear}`}
+  description={`Find out what your ${townName}, NJ home is worth. See current sale prices, days on market and recent trends. ${zipData?.median_sale_price ? `Current median: ${fmtCurrency(zipData.median_sale_price)}.` : ''}`}
   schema={schema}
 >
   <section class="hv-hero on-navy">
@@ -119,21 +117,7 @@ const schema = [
         <span>Home Value</span>
       </nav>
       <h1>What Is My {townName} Home Worth?</h1>
-      <p class="hero-sub">Get a free, personalized home value analysis from Steven Frato — a local agent who knows {townName} inside and out.</p>
-    </div>
-  </section>
-
-  <section class="form-first" id="lead-capture">
-    <div class="container">
-      <MarketReportForm
-        location={townName}
-        townName={townName}
-        formName="market-report"
-        lastUpdated={DATA_FRESHNESS}
-        priceChangeYoY={zipData?.median_sale_price_yoy}
-        prefillTown={townName}
-        prefillZipcode={zipcode}
-      />
+      <p class="hero-sub">Current sale prices, days on market and trends for {townName}, from a local agent who knows the town.</p>
     </div>
   </section>
 
@@ -235,8 +219,6 @@ const schema = [
   }
 
   .hero-sub { font-size: var(--text-lg); color: var(--text-muted); margin: 0; max-width: 580px; }
-
-  .form-first { padding: var(--space-12) 0; }
 
   .market-context { padding: var(--space-10) 0; background: var(--surface-2); border-top: 1px solid var(--rule); }
 

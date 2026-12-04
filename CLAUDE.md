@@ -22,7 +22,8 @@ site and the drip emails publish:
 
 Constants live in `src/data/contact.ts`, mirrored in `supabase/functions/_shared/contact.ts`
 for the Deno runtime. No office address is published — the rule makes it optional ("may
-display"), and Steven works as a service-area agent. The site focuses on seller-focused programmatic SEO with automated market data pages, lead capture, and email nurturing.
+display"), and Steven works as a service-area agent. Emails carry a PO box (`MAILING_ADDRESS`,
+PO Box 135, Florence, NJ 08518) because CAN-SPAM requires a postal address; it never appears on the site. The site focuses on seller-focused programmatic SEO with automated market data pages, lead capture, and email nurturing.
 
 ## Architecture
 
@@ -213,6 +214,23 @@ Drip steps live in `campaign_steps` (subject and `template_id` per step). `templ
 to a React template in `netlify/functions/_shared/email/drip.ts`. Market figures come from
 the bundled `data/processed/zipcodes.json`, so emails and pages always agree.
 
+### Weekly campaign (migration 019)
+
+Every form's lead gets the form's own immediate email, then **one email a week for 6 weeks**, then the
+**weekly newsletter** (Tuesdays). Each campaign keeps step 1 (the welcome) and its steps 2-7 are the weekly series:
+`sellerweekly-1..6` for selling/both/consultation and `buyerweekly-1..6` for buying/investment. The copy is
+plain data in `src/emails/templates/weekly-{seller,buyer}.tsx` and `newsletter.tsx` (layout in
+`src/emails/components/WeeklyLayout.tsx`). Track names have no dashes because `trackOf()` splits on `-`.
+- Enrollment: `handle-form-submission` schedules every step of the lead's campaign; the checklist, town-matcher and
+  cash-offer intakes call `enrollWeekly()` (`netlify/functions/_shared/drip/enroll.ts`: steps with `delay_days > 0`,
+  idempotent, never throws). Both need `DRIP_AUTO_ENROLL=true`.
+- Newsletter: `schedule-newsletter.ts` (Tue 15:00 UTC) queues the lowest issue with `broadcast_at` NULL through
+  `queue_newsletter_issue()` for active leads with nothing pending; `process-drip` sends it. Each issue goes out
+  once; Steven is emailed when 2 or fewer remain, and an empty queue skips the week. To add an issue: add it to
+  `newsletter.tsx`, then insert its `campaign_steps` row (campaign `newsletter`, next `step_number`).
+- Sending needs `sellerweekly,buyerweekly,newsletter` in `DRIP_NODE_TRACKS` (Netlify **and** Supabase secrets),
+  `INTAKE_IN_NODE=1`, and SES out of sandbox. The `mailing_list` view lists every address with its progress.
+
 ### Backend migration (in progress, Dec 2026)
 
 Lead intake and email are moving from Supabase edge functions (Deno) into the Netlify
@@ -224,9 +242,23 @@ default, so a deploy changes nothing until one is set:
 | `INTAKE_IN_NODE=1` | The five forms (market report, contact/popup/quiz, checklists, town matcher, cash offer) run in Node instead of calling their edge function. Unset = rollback. |
 | `DRIP_SHADOW=1` | `process-drip` (hourly) renders every due drip email with the React templates and runs the gate. Read-only; logs a summary. |
 | `DRIP_NODE_TRACKS=seller,…` | `process-drip` sends those tracks. Set the **same value** in the Supabase function secrets so `send-scheduled-emails` skips them. |
+| `BEHAVIOR_IN_NODE=1` | `process-behavior-triggers` runs the behaviour engine itself (`_shared/behavior.ts`, React templates in `src/emails/templates/behavior.tsx`) instead of calling the edge function. |
+| SNS subscription → `/api/ses-events` | Not an env var: in AWS, point the SNS topic for the `steven-frato-emails` configuration set at `https://stevenfrato.com/api/ses-events` (it confirms itself) and remove the Supabase endpoint. Set `SES_SNS_TOPIC_ARN` in Netlify. |
 
 The drip queue is claimed atomically by `claim_due_emails()` (migration 018); both senders use
-it, so a row is sent by exactly one of them even if the switches disagree.
+it, so a row is sent by exactly one of them even if the switches disagree. The day-0 row is
+inserted already leased (`claimed_at`), because intake sends it immediately.
+
+The immediate welcome email is the lead's campaign step-1 React template (the same one the
+drip would send), not a separate hand-written email.
+
+**When everything is on and has run cleanly:** delete the Supabase functions
+`handle-form-submission`, `send-*-checklist`, `send-seller-lead`, `send-town-matcher`,
+`send-scheduled-emails`, `send-behavior-triggers`, `unsubscribe`, `ses-webhook-handler` and
+`_shared/compliance.ts`; `process-email-queue.ts` and the edge-function fallbacks in the intake
+modules; and the `zipcode_data` sync (`sync-zipcode-data.ts`, its step in
+`.github/workflows/update-market-data.yml`). No Node code reads `zipcode_data`: market figures
+come from the bundled `zipcodes.json`.
 
 ## Netlify Functions
 
@@ -240,7 +272,9 @@ Each `/api/*` endpoint is a thin file in `netlify/functions/` over a module in
 - `town-matcher-lead.ts` → `intake/town-matcher.ts`; `cash-offer-lead.ts` → `intake/cash-offer.ts` (emails Steven **before** saving: a failed send must suppress the Meta Lead event)
 - `generate-pdf.tsx` renders the market report PDF on GET (the link in the welcome email)
 - `process-drip.ts` hourly drip sender (see the switches above); `process-email-queue.ts` still triggers the Deno sender for the tracks Node does not own
-- `unsubscribe.ts` proxies to the Supabase `unsubscribe` edge function. It exists because every email links to `/.netlify/functions/unsubscribe` and no such Netlify function existed — do not delete it or every unsubscribe link 404s again.
+- `unsubscribe.ts` handles every unsubscribe link (`/.netlify/functions/unsubscribe` and `/unsubscribe`), including the old unsigned tokens in emails already sent. Do not move or rename it, or every unsubscribe link in every inbox breaks. Unsubscribes, complaints and permanent bounces all go through `suppressLead()` in `_shared/lifecycle.ts`.
+- `ses-events.ts` (`/api/ses-events`) records SES delivery, bounce and complaint events from SNS. The SNS signature is its only authentication (`_shared/sns.ts`); never weaken that check. Bounces and complaints on non-drip mail suppress the lead found by address.
+- `process-behavior-triggers.ts` hourly 15:00–19:00 UTC; see `BEHAVIOR_IN_NODE`.
 - `track-activity.ts` (`/api/track`) records per-lead page views; requires a valid signed visitor token.
 
 **Repeat submissions update, they don't duplicate.** `handle-form-submission` branches on an existing lead: within 30 minutes with `qualify=1` it is popup step 2 completing the same signup (updates fields, re-campaigns if the intent changed, no second agent notification); otherwise it is a returning lead (updates fields, logs a `resubmit` activity row, **notifies Steven**). Unsubscribed/bounced leads are updated but never re-enrolled.
@@ -300,7 +334,7 @@ npm run preview  # Preview production build
 ### Backend Tests
 
 ```bash
-npm run test:backend   # intake, drip runner and Deno-vs-Node parity, against in-memory fakes
+npm run test:backend   # intake, drip, behaviour triggers, unsubscribe/SES events, and Deno-vs-Node parity, against in-memory fakes
 ```
 
 ### Data Pipeline Testing
@@ -321,7 +355,8 @@ Required for full functionality:
 | `SES_SENDER_EMAIL` | Verified sender email (both runtimes) | Email sending |
 | `AGENT_NOTIFY_EMAILS` / `AGENT_NOTIFY_EMAIL` | Who gets lead alerts (comma list); defaults to Steven | Lead alerts (both runtimes) |
 | `DRIP_AUTO_ENROLL` | `true` to create drip rows for new leads (go-live gate, default off) | Drip (both runtimes) |
-| `INTAKE_IN_NODE`, `DRIP_SHADOW`, `DRIP_NODE_TRACKS` | Migration switches, see "Backend migration" | Netlify |
+| `INTAKE_IN_NODE`, `DRIP_SHADOW`, `DRIP_NODE_TRACKS`, `BEHAVIOR_IN_NODE` | Migration switches, see "Backend migration" | Netlify |
+| `SES_SNS_TOPIC_ARN` | Pins `/api/ses-events` (Netlify) and `ses-webhook-handler` (Supabase) to our SNS topic | SES events |
 | `NETLIFY_BUILD_HOOK` | Auto-rebuild trigger | GitHub Actions |
 | `PUBLIC_GA4_ID` | GA4 Measurement ID (optional; injected only after cookie consent) | Analytics |
 | `PUBLIC_ANALYTICS_DEBUG` | `true` to enable + log analytics in `npm run dev` | Analytics (local) |
@@ -368,7 +403,7 @@ On a successful submit the server returns `lead_token`. Storage depends on conse
 
 `src/utils/leadActivity.ts` beacons page views to `/api/track` → `netlify/functions/track-activity.ts` → `lead_activity`. It **no-ops unless consent is granted AND a lead token exists** — anonymous visitors are never recorded. Geography comes from the `sf:town` / `sf:zip` / `sf:county` meta tags `BaseLayout` emits (so `zipcodes.json` never ships to the browser). Tool islands call `trackActivity('tool_use', { tool })` — tool identity only, never the figures entered.
 
-`process-behavior-triggers` (daily 11am ET, an hour after the drip) → `send-behavior-triggers` edge function. Rules live in the `behavior_triggers` table: `town_repeat`, `tool_completed`, `high_intent_return` (agent alert only), `dormant_return`. Four suppression rules, all enforced before any send: lead must be `active`; max one behavior email per lead per 7 days; never on a day the drip has something queued/sent; per-trigger per-subject cooldown.
+`process-behavior-triggers` (hourly 11am–3pm ET, after the drip) runs the engine in `netlify/functions/_shared/behavior.ts` when `BEHAVIOR_IN_NODE=1`, otherwise calls the `send-behavior-triggers` edge function once a day. Rules live in the `behavior_triggers` table: `town_repeat`, `tool_completed`, `high_intent_return` (agent alert only), `dormant_return`. Suppression, enforced before any send: lead must be `active`; at most one behaviour email **to the lead** per day (Steven removed the old one-per-week limit, Dec 2026); no lead email on a day the drip has mail for them; per-trigger per-subject cooldown. Alerts to Steven are held back only by their own cooldown. A suppressed rule falls through to the next one. `dormant_return` means "came back in the last 7 days after 30+ days with no activity" (it compares the start of the return with the visit before it; the edge-function version could never fire).
 
 **Not buildable, don't try:** tracking what a lead searches on other websites. Third-party cookie restrictions ended cross-site individual tracking. The legitimate off-site option is ad-platform retargeting audiences (Meta/Google), where the network does the targeting and we never see individual browsing.
 

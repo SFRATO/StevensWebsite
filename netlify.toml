@@ -22,30 +22,28 @@
   to = "/.netlify/functions/handle-market-report"
   status = 200
 
-# Per-lead on-site activity beacons (src/utils/leadActivity.ts)
-# Seller funnel landing page (/cash-offer). Public endpoint; the SES send happens
-# in the send-seller-lead edge function, since Netlify has no AWS credentials.
+# Lead forms. Each runs in Node (netlify/functions/_shared/intake/) when
+# INTAKE_IN_NODE=1, otherwise it forwards to its Supabase edge function.
+# Seller funnel landing page (/cash-offer).
 [[redirects]]
   from = "/api/cash-offer"
   to = "/.netlify/functions/cash-offer-lead"
   status = 200
 
-# South Jersey Town Matcher (/town-matcher). Public endpoint; the SES send and
-# the Supabase write happen in the send-town-matcher edge function.
+# South Jersey Town Matcher (/town-matcher).
 [[redirects]]
   from = "/api/town-matcher"
   to = "/.netlify/functions/town-matcher-lead"
   status = 200
 
-# First-Time Home Buyer Checklist (/first-time-buyer-checklist). The PDF is
-# emailed by the send-buyer-checklist edge function.
+# First-Time Home Buyer Checklist (/first-time-buyer-checklist). The PDF comes
+# from the private lead-magnets bucket.
 [[redirects]]
   from = "/api/buyer-checklist"
   to = "/.netlify/functions/buyer-checklist-lead"
   status = 200
 
-# First-Time Home Seller Checklist (/first-time-seller-checklist). Same flow;
-# the send-seller-checklist edge function emails the PDF.
+# First-Time Home Seller Checklist (/first-time-seller-checklist). Same flow.
 [[redirects]]
   from = "/api/seller-checklist"
   to = "/.netlify/functions/seller-checklist-lead"
@@ -57,13 +55,21 @@
   to = "/first-time-buyer-checklist/"
   status = 302
 
+# Per-lead on-site activity beacons (src/utils/leadActivity.ts)
 [[redirects]]
   from = "/api/track"
   to = "/.netlify/functions/track-activity"
   status = 200
 
+# SES delivery, bounce and complaint events from SNS (ses-events.ts). Live once
+# the SNS subscription points here; see CLAUDE.md "Backend migration".
+[[redirects]]
+  from = "/api/ses-events"
+  to = "/.netlify/functions/ses-events"
+  status = 200
+
 # Friendly unsubscribe URL. Emails already in inboxes link straight to
-# /.netlify/functions/unsubscribe, which resolves to the same proxy function.
+# /.netlify/functions/unsubscribe, which resolves to the same function.
 [[redirects]]
   from = "/unsubscribe"
   to = "/.netlify/functions/unsubscribe"

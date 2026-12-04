@@ -55,13 +55,10 @@ export const LICENSE_LINE =
   `${AGENT_NAME}, ${LICENSE_TYPE}, NJ License #${LICENSE_NUMBER}.`;
 
 /**
- * Postal address for email footers.
- *
- * TODO: CAN-SPAM (15 U.S.C. §7704(a)(5)) requires a valid physical postal
- * address in every commercial email. Empty until Steven supplies one; the
- * footer line is omitted entirely rather than rendered blank.
+ * Postal address for email footers. CAN-SPAM (15 U.S.C. §7704(a)(5)) requires a
+ * valid physical postal address in every commercial email; a PO box qualifies.
  */
-export const MAILING_ADDRESS = "";
+export const MAILING_ADDRESS = "PO Box 135, Florence, NJ 08518";
 
 export const SERVICE_AREA = "Burlington, Mercer & Middlesex Counties, NJ";
 

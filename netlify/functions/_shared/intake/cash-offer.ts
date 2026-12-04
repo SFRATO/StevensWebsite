@@ -28,6 +28,7 @@ import {
   LICENSE_NUMBER,
 } from "../../../../src/data/contact";
 import { agentNotifyEmails, clientIp, rateLimiter } from "./common";
+import { enrollWeekly } from "../drip/enroll";
 
 const FAILED = "We weren't able to submit your information. Please try again.";
 const rateLimited = rateLimiter();
@@ -497,6 +498,9 @@ async function deliver(payload: Payload): Promise<{ confirmationSent: boolean; c
         console.error("homeowner confirmation FAILED (lead is safe):", confErr);
       }
     }
+
+    // Weekly series (idempotent, never throws, off unless DRIP_AUTO_ENROLL=true).
+    if (leadId) await enrollWeekly(leadId);
 
     console.log(
       `seller lead emailed (ses ${sentMessageId}) status=${payload.lead_status} ` +

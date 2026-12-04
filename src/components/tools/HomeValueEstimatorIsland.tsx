@@ -82,21 +82,6 @@ const s = {
   stat: { textAlign: 'center' as const },
   statValue: { fontFamily: theme.fontHeading, fontVariantNumeric: 'tabular-nums' as const, fontSize: '1.25rem', fontWeight: 700, color: theme.textPrimary },
   statLabel: { fontFamily: theme.fontUi, fontSize: '0.75rem', color: theme.textSecondary, marginTop: '0.25rem' },
-  cta: { padding: '1.5rem 2rem', borderTop: `1px solid ${theme.ruleStrong}`, background: theme.surface1 },
-  ctaText: { fontSize: '1rem', fontWeight: 600, color: theme.textPrimary, marginBottom: '0.5rem' },
-  ctaSub: { fontSize: '0.875rem', color: theme.textSecondary, marginBottom: '1rem' },
-  ctaBtn: { fontFamily: theme.fontUi,
-    display: 'inline-block',
-    padding: '0.875rem 2rem',
-    background: theme.accent,
-    color: theme.accentInk,
-    borderRadius: 'var(--radius-md)',
-    fontWeight: 700,
-    textDecoration: 'none',
-    cursor: 'pointer',
-    border: 'none',
-    fontSize: '1rem',
-  },
   basisNote: { fontFamily: theme.fontUi, fontSize: '0.8rem', color: theme.textMuted, marginTop: '0.75rem', fontStyle: 'italic' as const },
   noDataNote: { padding: '1rem', background: theme.redWash, borderRadius: 'var(--radius-md)', color: theme.red, fontSize: '0.9rem' },
 };
@@ -127,22 +112,6 @@ export default function HomeValueEstimatorIsland({ mappings, zipcodes }: Props) 
         trackActivity('tool_use', { tool: 'home-value-estimator' });
       }
     }
-  };
-
-  const handleCTAClick = () => {
-    if (selectedZip) {
-      const est = estimateHomeValue(selectedZip, beds, baths, propType);
-      trackEvent('Lead', 'Tool CTA Click', 'Home Value - Get CMA', Math.round(est.mid / 1000));
-    }
-    document.dispatchEvent(
-      new CustomEvent('tool:lead-ready', {
-        detail: {
-          town: townName,
-          zipcode: selectedZip?.zipcode ?? '',
-          toolName: 'Home Value Estimator',
-        },
-      }),
-    );
   };
 
   const estimate = selectedZip ? estimateHomeValue(selectedZip, beds, baths, propType) : null;
@@ -240,26 +209,15 @@ export default function HomeValueEstimatorIsland({ mappings, zipcodes }: Props) 
                   </div>
                 </div>
               )}
-
-              <div style={s.cta}>
-                <div style={s.ctaText}>Want a precise number? Get a free Comparative Market Analysis.</div>
-                <div style={s.ctaSub}>Steven will review your specific property details and provide an exact pricing recommendation — no obligation.</div>
-                <button style={s.ctaBtn} onClick={handleCTAClick}>
-                  Get My Free CMA Report
-                </button>
-              </div>
             </>
           ) : (
             <div style={{ padding: '2rem' }}>
               <div style={s.noDataNote}>
                 We don't have enough sales data for this specific zip code yet.
                 {selectedZip?.nearby_zips?.length ? (
-                  <span> Try a nearby area or contact Steven directly for a personalized analysis.</span>
+                  <span> Try a nearby area instead.</span>
                 ) : null}
               </div>
-              <button style={{ ...s.btn, marginTop: '1rem' }} onClick={handleCTAClick}>
-                Get a Personalized Analysis
-              </button>
             </div>
           )}
         </>
