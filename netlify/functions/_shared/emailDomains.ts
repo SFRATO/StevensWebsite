@@ -4,7 +4,7 @@
  * ORDER MATTERS: on a distance tie the earlier entry wins, so this list is
  * roughly by prevalence. It is deliberately NJ-weighted — Comcast, Verizon and
  * Optimum (optonline) are heavily represented in Burlington, Mercer and
- * Middlesex counties, which is who actually fills in these forms.
+ * Camden counties, which is who actually fills in these forms.
  *
  * Keep it SHORT. Every entry is a potential false suggestion: a long tail of
  * obscure domains makes it likelier that some real address sits one edit away

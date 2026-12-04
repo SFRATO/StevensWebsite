@@ -222,7 +222,7 @@ const signature: React.CSSProperties = {
 };
 
 MarketDeepDiveEmail.PreviewProps = {
-  location: "Edison",
+  location: "Cherry Hill",
   medianPrice: "$512,000",
   priceChange: "-1.3%",
   daysOnMarket: "19",

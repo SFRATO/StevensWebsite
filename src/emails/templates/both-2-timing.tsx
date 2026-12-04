@@ -278,7 +278,7 @@ const signature: React.CSSProperties = {
 
 BothTimingEmail.PreviewProps = {
   name: "Pat",
-  town: "Edison",
+  town: "Cherry Hill",
   marketType: "seller",
   medianDom: 19,
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",

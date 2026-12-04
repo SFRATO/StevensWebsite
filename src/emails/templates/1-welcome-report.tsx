@@ -218,8 +218,8 @@ const signature: React.CSSProperties = {
 WelcomeReportEmail.PreviewProps = {
   name: "Pat",
   address: "1 Main St",
-  town: "Edison",
-  zipcode: "08817",
+  town: "Cherry Hill",
+  zipcode: "08002",
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
 } satisfies WelcomeReportEmailProps;
 

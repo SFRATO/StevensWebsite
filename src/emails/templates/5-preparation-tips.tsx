@@ -224,7 +224,7 @@ const signature: React.CSSProperties = {
 };
 
 PreparationTipsEmail.PreviewProps = {
-  location: "Edison",
+  location: "Cherry Hill",
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
 } satisfies PreparationTipsEmailProps;
 

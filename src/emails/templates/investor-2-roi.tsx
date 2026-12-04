@@ -321,8 +321,8 @@ const signature: React.CSSProperties = {
 
 InvestorRoiEmail.PreviewProps = {
   name: "Pat",
-  town: "Edison",
-  county: "Middlesex County",
+  town: "Cherry Hill",
+  county: "Camden County",
   medianPrice: "$512,000",
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
 } satisfies InvestorRoiEmailProps;

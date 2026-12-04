@@ -67,7 +67,7 @@ const ISSUES: Record<string, Issue> = {
   "newsletter-1-snapshot": {
     snapshot: true,
     content: {
-      preview: "Prices, time on market and inventory in Burlington, Mercer and Middlesex.",
+      preview: "Prices, time on market and inventory in Burlington, Mercer and Camden.",
       title: "Your NJ market check-in",
       blocks: [
         "Here's the latest from the three counties I work in, in plain numbers. **Median sale price** is the middle sale. **Time to sell** is how long a typical home took to go under contract.",
@@ -116,7 +116,7 @@ const ISSUES: Record<string, Issue> = {
     snapshot: true,
     content: {
       preview: "What the latest numbers mean if you're buying or selling.",
-      title: "This month's numbers in Burlington, Mercer and Middlesex",
+      title: "This month's numbers in Burlington, Mercer and Camden",
       blocks: [
         "Quick read on what these mean for you:",
         { list: ["**Selling?** Time to sell tells you how long to plan for. Price your home off recent sales, not last year's.", "**Buying?** More homes for sale means more choice and more room to negotiate. Fewer means be ready to move quickly."] },
@@ -133,13 +133,13 @@ const ISSUES: Record<string, Issue> = {
         { list: ["**Buying usually wins the longer you stay.** Closing costs on the way in and selling costs on the way out take a few years to earn back.", "**Compare full monthly costs**: mortgage, taxes, insurance and upkeep against rent plus renter's insurance.", "**Part of each mortgage payment is savings**, because it pays down what you owe."] },
         "If you're planning to stay put for several years, buying is often worth a serious look. If you might move soon, renting can be the smarter call.",
       ],
-      cta: { label: "Run the numbers", href: `${SITE}/tools/` },
+      cta: { label: "Talk it through with me", href: `${SITE}/contact/` },
     },
   },
   "newsletter-7-snapshot": {
     snapshot: true,
     content: {
-      preview: "Fresh county figures for Burlington, Mercer and Middlesex.",
+      preview: "Fresh county figures for Burlington, Mercer and Camden.",
       title: "Where the market is now",
       blocks: [
         "Here's the latest. If you want the numbers for your town or ZIP code, they're all on my site and updated twice a month.",

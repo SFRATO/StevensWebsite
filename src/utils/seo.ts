@@ -103,7 +103,7 @@ export function generateKeywords(customKeywords?: string[]): string {
     'real estate agent',
     'Burlington County NJ',
     'Mercer County NJ',
-    'Middlesex County NJ',
+    'Camden County NJ',
     'first time homebuyer',
     'homes for sale',
     'Steven Frato',

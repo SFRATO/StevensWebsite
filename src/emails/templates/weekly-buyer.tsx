@@ -17,9 +17,9 @@ const SERIES: Record<string, WeeklyContent> = {
       "Plan for these too:",
       { list: ["**Property taxes**: in NJ they can be as big as a chunk of the mortgage itself, and they vary a lot from town to town.", "**Homeowners insurance**, plus flood insurance in some areas", "**PMI** if you put less than 20% down", "**Closing costs** on top of your down payment", "**Maintenance**: something always breaks the first year"] },
       { callout: "Build your budget around the **full monthly cost**, not the price on the listing. Two homes at the same price can cost very different amounts each month." },
-      "Our affordability tool adds these up for you.",
+      "Reply to this email and I'll help you add them up for the towns you're looking at.",
     ],
-    cta: { label: "Check what I can afford", href: `${SITE}/tools/` },
+    cta: { label: "Ask me about your budget", href: `${SITE}/contact/` },
   },
   "buyerweekly-2-preapproval": {
     preview: "Do this before you fall in love with a house.",

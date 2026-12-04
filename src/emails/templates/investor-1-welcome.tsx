@@ -251,8 +251,8 @@ const signature: React.CSSProperties = {
 
 InvestorWelcomeEmail.PreviewProps = {
   name: "Pat",
-  town: "Edison",
-  county: "Middlesex County",
+  town: "Cherry Hill",
+  county: "Camden County",
   medianPrice: "$512,000",
   priceChange: "-1.3%",
   inventory: 61,

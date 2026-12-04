@@ -94,7 +94,7 @@ SELECT c.id, v.n, v.template_id, v.subject, 0, 10, v.description
          (2, 'newsletter-2-renovate',   'Renovate before selling, or sell as-is?',                   'Tip: renovate or as-is'),
          (3, 'newsletter-3-snapshot',   'Market numbers, and how to read them',                      'Market snapshot'),
          (4, 'newsletter-4-taxes',      'Think your property taxes are too high?',                   'Tip: tax appeals'),
-         (5, 'newsletter-5-snapshot',   'This month''s numbers in Burlington, Mercer and Middlesex', 'Market snapshot'),
+         (5, 'newsletter-5-snapshot',   'This month''s numbers in Burlington, Mercer and Camden', 'Market snapshot'),
          (6, 'newsletter-6-rent-vs-buy','Rent vs. buy: the honest math',                             'Tip: rent vs. buy'),
          (7, 'newsletter-7-snapshot',   'Where the market is now',                                   'Market snapshot'),
          (8, 'newsletter-8-next-year',  'Moving in the next year? Start now',                        'Tip: plan a move')

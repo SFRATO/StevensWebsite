@@ -21,7 +21,7 @@ import { marketTypeFor } from '../../src/utils/marketType';
 const BASE = 'https://redfin-public-data.s3.us-west-2.amazonaws.com/redfin_data_center';
 const OUT = path.join(process.cwd(), 'data', 'processed');
 
-const COUNTIES = ['Burlington County', 'Mercer County', 'Middlesex County'];
+const COUNTIES = ['Burlington County', 'Mercer County', 'Camden County'];
 
 /**
  * Below this many sales, price changes and sale percentages are mostly noise

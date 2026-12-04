@@ -401,7 +401,7 @@ On a successful submit the server returns `lead_token`. Storage depends on conse
 
 ### Behavior tracking
 
-`src/utils/leadActivity.ts` beacons page views to `/api/track` → `netlify/functions/track-activity.ts` → `lead_activity`. It **no-ops unless consent is granted AND a lead token exists** — anonymous visitors are never recorded. Geography comes from the `sf:town` / `sf:zip` / `sf:county` meta tags `BaseLayout` emits (so `zipcodes.json` never ships to the browser). Tool islands call `trackActivity('tool_use', { tool })` — tool identity only, never the figures entered.
+`src/utils/leadActivity.ts` beacons page views to `/api/track` → `netlify/functions/track-activity.ts` → `lead_activity`. It **no-ops unless consent is granted AND a lead token exists** — anonymous visitors are never recorded. Geography comes from the `sf:town` / `sf:zip` / `sf:county` meta tags `BaseLayout` emits (so `zipcodes.json` never ships to the browser). The tool islands that sent `tool_use` were retired in Dec 2026, so the `tool_completed` trigger no longer fires.
 
 `process-behavior-triggers` (hourly 11am–3pm ET, after the drip) runs the engine in `netlify/functions/_shared/behavior.ts` when `BEHAVIOR_IN_NODE=1`, otherwise calls the `send-behavior-triggers` edge function once a day. Rules live in the `behavior_triggers` table: `town_repeat`, `tool_completed`, `high_intent_return` (agent alert only), `dormant_return`. Suppression, enforced before any send: lead must be `active`; at most one behaviour email **to the lead** per day (Steven removed the old one-per-week limit, Dec 2026); no lead email on a day the drip has mail for them; per-trigger per-subject cooldown. Alerts to Steven are held back only by their own cooldown. A suppressed rule falls through to the next one. `dormant_return` means "came back in the last 7 days after 30+ days with no activity" (it compares the start of the return with the visit before it; the edge-function version could never fire).
 
@@ -426,22 +426,23 @@ Matomo is loaded site-wide via the **Matomo Tag Manager** container snippet in `
 | Route pattern | Count | Notes |
 |---|---|---|
 | `/market/[county]/` | 3 | County hubs — link to town grid, price ranges, comparisons |
-| `/market/[zipcode]/` | 97 | ZIP pages — canonical → town page when 1:1 mapping |
-| `/market/[county]/[townSlug]/` | ~130 | **Primary SEO targets** — town-name queries |
+| `/market/[zipcode]/` | 84 | ZIP pages — canonical → town page when 1:1 mapping |
+| `/market/[county]/[townSlug]/` | ~87 | **Primary SEO targets** — town-name queries |
 | `/market/[county]/price/[priceRange]/` | ~12 | Buyer-intent price-range pages |
 | `/market/[county]/compare/[pair]/` | 14 | Decision-stage comparison pages |
-| `/home-value/[townSlug]/` | ~130 | Seller-intent conversion pages (form above fold) |
+| `/home-value/[townSlug]/` | ~87 | Seller-intent town pages (figures and FAQs; no form since the CMA offer was dropped) |
 | `/home-value/` | 1 | Hub page listing all towns |
-| `/tools/` + 4 tool pages | 5 | Interactive tools (estimator, timing, proceeds, affordability) |
-| `/moving-to/[townSlug]/` | 18 | Informational moving guides |
+| `/moving-to/[townSlug]/` | 15 | Informational moving guides |
 | `/moving-to/` | 1 | Moving guides hub |
 | Static pages | ~8 | Home, about, contact, areas, market hub, listings, thank-you, privacy |
 
 **Key data files:**
-- `src/data/town-mappings.ts` — 130+ town→zip mappings; helpers: `getTownSlug()`, `getTownsByCountySlug()`, `getPrimaryZipForTown()`
+- `src/data/town-mappings.ts` — town→zip mappings for Burlington, Mercer and Camden; helpers: `getTownSlug()`, `getTownsByCountySlug()`, `getPrimaryZipForTown()`
 - `src/data/comparisons.ts` — 14 hand-curated town comparison pairs
-- `src/data/town-guides.ts` — content for 18 moving guide towns
-- `src/utils/toolsCalc.ts` — pure calculation functions for all 4 tools
+- `src/data/town-guides.ts` — content for 15 moving guide towns
+
+**Retired (Dec 2026):** the free tools (`/tools/*`) and the Middlesex County pages. Their old URLs
+301 in `netlify.toml`. Camden County replaced Middlesex as the third county.
 
 ## Gotchas
 

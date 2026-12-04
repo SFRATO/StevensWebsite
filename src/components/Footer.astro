@@ -18,26 +18,18 @@ const contactInfo = {
 };
 
 const serviceAreas = [
-  { name: 'Cherry Hill', href: '/market/burlington-county/cherry-hill/' },
   { name: 'Moorestown', href: '/market/burlington-county/moorestown/' },
   { name: 'Marlton', href: '/market/burlington-county/marlton/' },
+  { name: 'Mount Laurel', href: '/market/burlington-county/mount-laurel/' },
   { name: 'Princeton', href: '/market/mercer-county/princeton/' },
   { name: 'Robbinsville', href: '/market/mercer-county/robbinsville/' },
-  { name: 'Edison', href: '/market/middlesex-county/edison/' },
-  { name: 'East Brunswick', href: '/market/middlesex-county/east-brunswick/' },
-  { name: 'Woodbridge', href: '/market/middlesex-county/woodbridge/' },
-];
-
-const toolLinks = [
-  { href: '/tools/home-value-estimator/', label: 'Home Value Estimator' },
-  { href: '/tools/should-i-sell-now/', label: 'Market Timing Tool' },
-  { href: '/tools/proceeds-calculator/', label: 'Proceeds Calculator' },
-  { href: '/tools/affordability-calculator/', label: 'Affordability Calculator' },
+  { name: 'Cherry Hill', href: '/market/camden-county/cherry-hill/' },
+  { name: 'Haddonfield', href: '/market/camden-county/haddonfield/' },
+  { name: 'Collingswood', href: '/market/camden-county/collingswood/' },
 ];
 
 const quickLinks = [
   { href: '/market/', label: 'Market Data Hub' },
-  { href: '/tools/', label: 'Free Tools' },
   { href: '/moving-to/', label: 'Moving Guides' },
   { href: '/pa-vs-nj/', label: 'PA vs. NJ' },
   { href: '/areas/', label: 'Towns by County' },
@@ -106,19 +98,7 @@ import BrandLockup from './BrandLockup.astro';
             </li>
           ))}
         </ul>
-        <p class="service-note">Burlington, Mercer & Middlesex Counties, NJ</p>
-      </div>
-
-      <!-- Free Tools -->
-      <div class="footer-section">
-        <h3 class="footer-heading">Free Tools</h3>
-        <ul class="footer-links">
-          {toolLinks.map((link) => (
-            <li>
-              <a href={link.href} class="footer-link">{link.label}</a>
-            </li>
-          ))}
-        </ul>
+        <p class="service-note">Burlington, Mercer & Camden Counties, NJ</p>
       </div>
 
       <!-- Social Media & Branding -->
@@ -202,7 +182,7 @@ import BrandLockup from './BrandLockup.astro';
 
   @media (min-width: 900px) {
     .footer-grid {
-      grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+      grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
       gap: var(--space-6);
     }
     .footer-grid > .footer-section:first-child { grid-column: auto; }

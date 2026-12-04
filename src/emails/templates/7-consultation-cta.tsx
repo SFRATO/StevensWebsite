@@ -238,7 +238,7 @@ const psText: React.CSSProperties = {
 };
 
 ConsultationCtaEmail.PreviewProps = {
-  location: "Edison",
+  location: "Cherry Hill",
   recipientName: "Pat",
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
 } satisfies ConsultationCtaEmailProps;

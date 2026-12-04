@@ -94,9 +94,6 @@ if (pathname.match(/^\/market\/[a-z]+-county\/[a-z0-9-]+\/?$/)) {
 } else if (pathname.match(/^\/market\/\d{5}\/?$/)) {
   stickyCTAHref = `${pathname.replace(/\/?$/, '')}/#lead-capture`;
   stickyCTAText = 'Get My Free Report';
-} else if (pathname.startsWith('/tools/') && !pathname.startsWith('/tools/home-value-estimator')) {
-  stickyCTAHref = '#lead-capture';
-  stickyCTAText = 'Get Personalized Analysis';
 }
 import MetaPixel from '@components/MetaPixel.astro';
 ---
@@ -213,12 +210,12 @@ import MetaPixel from '@components/MetaPixel.astro';
       // declined cookies.
       initLeadActivityTracking();
 
-      // Scroll-depth tracking for market and tool pages
+      // Scroll-depth tracking for market pages
       let scrollDepth: AbortController | null = null;
       const initScrollDepth = () => {
         // Drop the previous page's listener before adding this page's.
         scrollDepth?.abort();
-        const isTrackablePage = /\/(market|tools|home-value|moving-to)\//.test(window.location.pathname);
+        const isTrackablePage = /\/(market|home-value|moving-to)\//.test(window.location.pathname);
         if (!isTrackablePage) return;
         scrollDepth = new AbortController();
 

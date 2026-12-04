@@ -179,7 +179,7 @@ const signature: React.CSSProperties = {
 };
 
 PricingStrategyEmail.PreviewProps = {
-  location: "Edison",
+  location: "Cherry Hill",
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
 } satisfies PricingStrategyEmailProps;
 

@@ -156,7 +156,7 @@ const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See
           <span class="town-name">{pair.townA}</span>
           <span class="view-link">View Full Data →</span>
         </a>
-        <a href={`/market/${pair.countySlug}/${pair.townBSlug}/`} class="town-header town-b">
+        <a href={`/market/${pair.townBCountySlug ?? pair.countySlug}/${pair.townBSlug}/`} class="town-header town-b">
           <span class="town-name">{pair.townB}</span>
           <span class="view-link">View Full Data →</span>
         </a>

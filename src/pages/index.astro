@@ -3,7 +3,7 @@
  * Homepage — Steven Frato, Burlington County real estate.
  *
  * Laid out as full-width "tiles", one idea each: who, the three county
- * markets, the free tools, contact. Nothing is hidden until
+ * markets, contact. Nothing is hidden until
  * scroll, so the page reads the same with JavaScript off.
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
@@ -51,18 +51,11 @@ const countyNarrative = (c: CountyData): string =>
     ? `Current local figures for ${c.region}.`
     : `Homes are moving in about ${c.median_dom} days, with ${c.months_of_supply.toFixed(1)} months of supply.`;
 
-const tools = [
-  { href: '/tools/home-value-estimator/', label: 'Home Value Estimator', copy: 'An instant estimate from recent local sales. Thirty seconds.' },
-  { href: '/tools/should-i-sell-now/', label: 'Market Timing Tool', copy: 'A data-backed verdict on whether now is the right time to sell.' },
-  { href: '/tools/proceeds-calculator/', label: 'Proceeds Calculator', copy: 'Your estimated take-home after NJ closing costs.' },
-  { href: '/tools/affordability-calculator/', label: 'Affordability Calculator', copy: 'How much home you can actually afford in central NJ.' },
-];
-
 // Real places in each county. Credits: /photo-credits/.
 const countyPhotos: Record<string, { file: string; alt: string; position: string }> = {
   'burlington-county': { file: 'mount-holly', alt: 'High Street in downtown Mount Holly, New Jersey', position: '50% 62%' },
   'mercer-county': { file: 'princeton', alt: 'Nassau Hall at Princeton University in autumn', position: '50% 45%' },
-  'middlesex-county': { file: 'cranbury', alt: 'Brainerd Lake in Cranbury, New Jersey', position: '50% 62%' },
+  'camden-county': { file: 'collingswood', alt: 'Shops along Haddon Avenue in Collingswood, New Jersey', position: '50% 70%' },
 };
 ---
 
@@ -85,7 +78,7 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
       <h1>Get in a house and start building your equity.</h1>
 
       <p class="hero-sub">
-        Buying or selling in Burlington, Mercer and Middlesex Counties, priced on
+        Buying or selling in Burlington, Mercer and Camden Counties, priced on
         real local sales data.
       </p>
 
@@ -196,29 +189,6 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
     </div>
   </section>
 
-  <!-- Free tools, on navy. -->
-  <section class="tile tools-tile on-navy" id="tools">
-    <div class="container">
-      <header class="tile-head">
-        <h2>Run the numbers before we ever speak</h2>
-        <p>
-          No signup, no email gate, no follow-up you didn&rsquo;t ask for. Use them, and call me
-          when you want a second opinion on what they told you.
-        </p>
-      </header>
-
-      <div class="tool-grid">
-        {tools.map((tool) => (
-          <a href={tool.href} class="tool-card on-light">
-            <h3>{tool.label}</h3>
-            <p>{tool.copy}</p>
-            <span class="btn btn-secondary tool-btn">Open the tool</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- Contact. Keeps id="contact". -->
   <ContactForm />
 </BaseLayout>
@@ -317,15 +287,18 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
   :root .tile-head p.market-actions { margin-top: var(--space-6); }
 
   /* ---- County tiles ------------------------------------------------------ */
+  /* Each county is its own framed box: a navy border that continues the navy
+     name band, and a wide gap so the three never read as one block. */
   .county-grid {
     display: grid;
-    gap: var(--tile-gap);
+    gap: var(--space-8);
   }
 
   .county-card {
     display: flex;
     flex-direction: column;
     background: var(--surface-page);
+    border: 2px solid var(--surface-inverse);
     text-align: center;
     overflow: hidden;
   }
@@ -420,44 +393,6 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
     .county-card--wide .county-photo img { position: absolute; inset: 0; }
   }
 
-  /* ---- Tools ------------------------------------------------------------- */
-  .tool-grid {
-    display: grid;
-    gap: var(--tile-gap);
-  }
-
-  .tool-grid .tool-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: var(--space-8) var(--space-6);
-    background: var(--surface-page);
-    color: var(--text-primary);
-    text-align: center;
-    text-decoration: none;
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .tool-grid .tool-card:hover {
-    transform: translateY(-2px);
-    text-decoration: none;
-  }
-
-  .tool-card h3 {
-    font-size: 1.375rem;
-    margin-bottom: var(--space-3);
-  }
-
-  .tool-card p {
-    color: var(--text-secondary);
-  }
-
-  .tool-card .tool-btn { margin-top: auto; align-self: flex-start; }
-
-  @media (min-width: 768px) {
-    .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
   @media (max-width: 639px) {
     .home-hero { padding-top: var(--space-5); }
     .home-portrait { width: min(72%, 280px); }
@@ -466,7 +401,7 @@ const countyPhotos: Record<string, { file: string; alt: string; position: string
 
   @media (prefers-reduced-motion: reduce) {
     .home-hero-text { animation: none; }
-    .county-photo img, .tool-grid .tool-card { transition: none; }
-    .county-card:hover .county-photo img, .tool-grid .tool-card:hover { transform: none; }
+    .county-photo img { transition: none; }
+    .county-card:hover .county-photo img { transform: none; }
   }
 </style>

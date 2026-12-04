@@ -283,7 +283,7 @@ const signature: React.CSSProperties = {
 
 BuyerStrategyEmail.PreviewProps = {
   name: "Pat",
-  town: "Edison",
+  town: "Cherry Hill",
   marketType: "seller",
   soldAboveListPct: 55,
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",

@@ -342,9 +342,9 @@ LeadNotificationEmail.PreviewProps = {
   email: "pat@example.test",
   phone: "(732) 555-0100",
   address: "1 Main St",
-  town: "Edison",
-  zipcode: "08817",
-  sourceUrl: "https://stevenfrato.com/market/middlesex/edison/",
+  town: "Cherry Hill",
+  zipcode: "08002",
+  sourceUrl: "https://stevenfrato.com/market/camden-county/cherry-hill/",
 } satisfies LeadNotificationEmailProps;
 
 export default LeadNotificationEmail;

@@ -55,6 +55,475 @@
   to = "/first-time-buyer-checklist/"
   status = 302
 
+# The free tools were retired (Dec 2026). Send old links and search traffic
+# to the closest pages that still exist.
+[[redirects]]
+  from = "/tools/home-value-estimator/*"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/market/"
+  status = 301
+
+# Middlesex County was replaced by Camden County (Dec 2026). Old Middlesex
+# pages, and the Camden towns that used to sit under Burlington, redirect here.
+[[redirects]]
+  from = "/market/middlesex-county/*"
+  to = "/market/camden-county/"
+  status = 301
+
+[[redirects]]
+  from = "/market/burlington-county/atco/"
+  to = "/market/camden-county/atco/"
+  status = 301
+
+[[redirects]]
+  from = "/market/burlington-county/barrington/"
+  to = "/market/camden-county/barrington/"
+  status = 301
+
+[[redirects]]
+  from = "/market/burlington-county/berlin/"
+  to = "/market/camden-county/berlin/"
+  status = 301
+
+[[redirects]]
+  from = "/market/burlington-county/cherry-hill/"
+  to = "/market/camden-county/cherry-hill/"
+  status = 301
+
+[[redirects]]
+  from = "/market/burlington-county/haddonfield/"
+  to = "/market/camden-county/haddonfield/"
+  status = 301
+
+[[redirects]]
+  from = "/market/burlington-county/voorhees/"
+  to = "/market/camden-county/voorhees/"
+  status = 301
+
+[[redirects]]
+  from = "/market/07001/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/07064/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/07067/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/07077/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/07080/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/07095/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08512/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08536/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08810/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08812/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08816/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08817/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08818/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08820/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08824/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08828/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08830/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08831/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08832/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08837/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08840/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08846/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08850/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08852/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08854/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08857/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08859/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08861/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08863/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08872/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08873/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08875/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08876/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08879/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08882/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08884/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08901/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08902/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08903/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08904/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/avenel/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/colonia/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/cranbury/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/dayton/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/dunellen/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/east-brunswick/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/east-millstone/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/edison/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/fords/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/helmetta/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/highland-park/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/iselin/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/jamesburg/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/keasbey/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/kendall-park/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/metuchen/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/middlesex/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/milltown/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/monroe-township/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/new-brunswick/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/north-brunswick/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/old-bridge/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/parlin/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/perth-amboy/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/piscataway/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/plainsboro/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/port-reading/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/sayreville/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/sewaren/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/somerset/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/somerville/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/south-amboy/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/south-brunswick/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/south-plainfield/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/south-river/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/spotswood/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/woodbridge/"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/moving-to/edison/"
+  to = "/moving-to/"
+  status = 301
+
+[[redirects]]
+  from = "/moving-to/east-brunswick/"
+  to = "/moving-to/"
+  status = 301
+
+[[redirects]]
+  from = "/moving-to/old-bridge/"
+  to = "/moving-to/"
+  status = 301
+
+[[redirects]]
+  from = "/moving-to/woodbridge/"
+  to = "/moving-to/"
+  status = 301
+
+[[redirects]]
+  from = "/moving-to/piscataway/"
+  to = "/moving-to/"
+  status = 301
+
+[[redirects]]
+  from = "/moving-to/south-brunswick/"
+  to = "/moving-to/"
+  status = 301
+
+[[redirects]]
+  from = "/moving-to/metuchen/"
+  to = "/moving-to/"
+  status = 301
+
 # Per-lead on-site activity beacons (src/utils/leadActivity.ts)
 [[redirects]]
   from = "/api/track"

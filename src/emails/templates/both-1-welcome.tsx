@@ -277,9 +277,9 @@ const signature: React.CSSProperties = {
 
 BothWelcomeEmail.PreviewProps = {
   name: "Pat",
-  town: "Edison",
-  zipcode: "08817",
-  county: "Middlesex County",
+  town: "Cherry Hill",
+  zipcode: "08002",
+  county: "Camden County",
   medianPrice: "$512,000",
   marketType: "seller",
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",

@@ -29,8 +29,8 @@ const breadcrumbSchema = generateBreadcrumbSchema([
   { name: 'Service Areas', url: 'https://stevenfrato.com/areas/' },
 ]);
 
-const title = 'Find Your Town | Burlington, Mercer & Middlesex Counties, NJ';
-const description = "What's your home worth? Search your town to discover local market data, trends, and what homes are selling for in Burlington, Mercer, and Middlesex Counties.";
+const title = 'Find Your Town | Burlington, Mercer & Camden Counties, NJ';
+const description = "What's your home worth? Search your town to discover local market data, trends, and what homes are selling for in Burlington, Mercer, and Camden Counties.";
 ---
 
 <BaseLayout title={title} description={description} schema={breadcrumbSchema}>
@@ -145,26 +145,6 @@ const description = "What's your home worth? Search your town to discover local 
     </div>
   </section>
 
-  <!-- Quick Tools Section -->
-  <section class="quick-tools">
-    <div class="container">
-      <h2>Free NJ Real Estate Tools</h2>
-      <div class="tools-row">
-        <a href="/tools/home-value-estimator/" class="tool-link">
-          <span>Estimate My Home's Value</span>
-        </a>
-        <a href="/tools/should-i-sell-now/" class="tool-link">
-          <span>Should I Sell Now?</span>
-        </a>
-        <a href="/tools/proceeds-calculator/" class="tool-link">
-          <span>Calculate My Proceeds</span>
-        </a>
-        <a href="/moving-to/" class="tool-link">
-          <span>Moving Guides by Town</span>
-        </a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
@@ -375,46 +355,5 @@ const description = "What's your home worth? Search your town to discover local 
     }
   }
 
-  /* Quick Tools */
-  .quick-tools {
-    padding: var(--space-10) 0;
-    background: var(--accent-wash);
-    border-top: 2px solid var(--rule-strong);
-  }
-
-  .quick-tools h2 {
-    font-family: var(--font-heading);
-    font-size: var(--text-xl);
-    color: var(--text-primary);
-    margin: 0 0 var(--space-5);
-    text-align: center;
-  }
-
-  .tools-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    justify-content: center;
-  }
-
-  .tool-link {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-5);
-    background: var(--surface-1);
-    border: 2px solid var(--rule-strong);
-    border-radius: var(--radius-full);
-    color: var(--text-primary);
-    font-weight: 600;
-    font-size: var(--text-sm);
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-
-  .tool-link:hover {
-    background: var(--accent-bright);
-    color: var(--text-primary);
-  }
 
 </style>

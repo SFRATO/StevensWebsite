@@ -299,7 +299,7 @@ const signature: React.CSSProperties = {
 
 BothValueEmail.PreviewProps = {
   name: "Pat",
-  town: "Edison",
+  town: "Cherry Hill",
   medianPrice: "$512,000",
   priceChange: "-1.3%",
   marketType: "seller",

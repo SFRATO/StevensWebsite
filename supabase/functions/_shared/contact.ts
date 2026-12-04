@@ -60,7 +60,7 @@ export const LICENSE_LINE =
  */
 export const MAILING_ADDRESS = "PO Box 135, Florence, NJ 08518";
 
-export const SERVICE_AREA = "Burlington, Mercer & Middlesex Counties, NJ";
+export const SERVICE_AREA = "Burlington, Mercer & Camden Counties, NJ";
 
 /**
  * The shared email footer line. Returns the licence disclosure, plus the

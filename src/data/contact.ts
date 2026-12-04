@@ -69,7 +69,7 @@ export const LICENSE_LINE =
 export const MAILING_ADDRESS = 'PO Box 135, Florence, NJ 08518';
 
 /** Geographic identity used in place of a street address. */
-export const SERVICE_AREA = 'Burlington, Mercer & Middlesex Counties, NJ';
+export const SERVICE_AREA = 'Burlington, Mercer & Camden Counties, NJ';
 export const LOCALITY = 'Bordentown';
 export const REGION = 'NJ';
 export const POSTAL_CODE = '08505';

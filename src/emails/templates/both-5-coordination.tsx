@@ -299,7 +299,7 @@ const signature: React.CSSProperties = {
 
 BothCoordinationEmail.PreviewProps = {
   name: "Pat",
-  town: "Edison",
+  town: "Cherry Hill",
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
 } satisfies BothCoordinationEmailProps;
 

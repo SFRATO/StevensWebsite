@@ -284,9 +284,9 @@ const signature: React.CSSProperties = {
 
 BuyerWelcomeEmail.PreviewProps = {
   name: "Pat",
-  town: "Edison",
-  zipcode: "08817",
-  county: "Middlesex County",
+  town: "Cherry Hill",
+  zipcode: "08002",
+  county: "Camden County",
   medianPrice: "$512,000",
   inventory: 61,
   marketType: "seller",

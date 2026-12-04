@@ -58,7 +58,7 @@ export function generateRealEstateAgentSchema() {
       },
       {
         '@type': 'City',
-        name: 'Middlesex County, NJ',
+        name: 'Camden County, NJ',
       },
     ],
     priceRange: '$$',
@@ -108,7 +108,7 @@ export function generateLocalBusinessSchema() {
     areaServed: [
       { '@type': 'City', name: 'Burlington County, NJ' },
       { '@type': 'City', name: 'Mercer County, NJ' },
-      { '@type': 'City', name: 'Middlesex County, NJ' },
+      { '@type': 'City', name: 'Camden County, NJ' },
     ],
     geo: {
       '@type': 'GeoCoordinates',
@@ -344,7 +344,7 @@ export function generateWebsiteSchema() {
     '@type': 'WebSite',
     name: 'Steven Frato — NJ Real Estate',
     url: 'https://stevenfrato.com',
-    description: 'NJ real estate market data, free calculators, and expert guidance for buyers and sellers in Burlington, Mercer, and Middlesex Counties.',
+    description: 'NJ real estate market data, free calculators, and expert guidance for buyers and sellers in Burlington, Mercer, and Camden Counties.',
     potentialAction: {
       '@type': 'SearchAction',
       target: {

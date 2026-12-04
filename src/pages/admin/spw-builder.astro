@@ -24,9 +24,9 @@ const { data: allSlugs } = await supabase.from('listings').select('slug');
 /**
  * Town suggestions. Union of the two datasets the project already carries.
  *
- * These SUGGEST and never gate — zipcodes.json covers only Burlington, Mercer
- * and Middlesex, and four already-published SPWs (Cherry Hill, Egg Harbor
- * Township, Bridgeton, Pennsauken) sit outside it. Anything that passes the
+ * These SUGGEST and never gate — zipcodes.json covers only Burlington, Camden
+ * and Mercer, and two already-published SPWs (Egg Harbor
+ * Township, Bridgeton) sit outside it. Anything that passes the
  * format + NJ-ZIP-range check in lib/spw/address.ts is accepted.
  */
 type Row = { zipcode?: string; city?: string; county?: string };

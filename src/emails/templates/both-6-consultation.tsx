@@ -269,8 +269,8 @@ const psText: React.CSSProperties = {
 
 BothConsultationEmail.PreviewProps = {
   name: "Pat",
-  town: "Edison",
-  county: "Middlesex County",
+  town: "Cherry Hill",
+  county: "Camden County",
   marketType: "seller",
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
 } satisfies BothConsultationEmailProps;

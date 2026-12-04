@@ -320,8 +320,8 @@ const signature: React.CSSProperties = {
 
 BothSearchEmail.PreviewProps = {
   name: "Pat",
-  town: "Edison",
-  county: "Middlesex County",
+  town: "Cherry Hill",
+  county: "Camden County",
   inventory: 61,
   unsubscribeUrl: "https://stevenfrato.com/.netlify/functions/unsubscribe?token=preview",
 } satisfies BothSearchEmailProps;

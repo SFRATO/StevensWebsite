@@ -9,9 +9,9 @@
  * cross-checks one against the other rather than trusting a geocoder.
  *
  * What the local data can and cannot do:
- *   data/processed/zipcodes.json covers 97 ZIPs across Burlington, Mercer and
- *   Middlesex only. Four of the eight listings already published — Cherry Hill,
- *   Egg Harbor Township, Bridgeton, Pennsauken — are OUTSIDE it.
+ *   data/processed/zipcodes.json covers 84 ZIPs across Burlington, Camden and
+ *   Mercer only. Two of the eight listings already published —
+ *   Egg Harbor Township and Bridgeton — are OUTSIDE it.
  *
  * So the dataset SUGGESTS and never GATES. Gating on it would have rejected half
  * the existing portfolio. Validation below is format-level plus the New Jersey
