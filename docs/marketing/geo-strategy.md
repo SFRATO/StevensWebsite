@@ -71,7 +71,7 @@ visibility onto those pages and onto Steven's name.
 | Entity | WebSite schema still promised "free calculators". | **Fixed** |
 | Answer shape | County FAQ questions were keyword fragments ("Home prices in Burlington County NJ?") and printed "N/A" when a figure was missing. | **Fixed**: real questions, missing figures left out, Redfin named |
 | Answer shape | Town FAQ "Moorestown NJ houses for sale?" | **Fixed**: "How many homes are for sale in Moorestown, NJ?"; the price answer now names Redfin and the ZIP |
-| Freshness | The site deliberately shows no data date (`src/data/dataSource.ts`). AI engines prefer dated figures and often skip undated ones. | **Decision for Steven**, see P1 |
+| Freshness | The site deliberately showed no data date (`src/data/dataSource.ts`). AI engines prefer dated figures and often skip undated ones. | **Done (Dec 2026):** Steven reversed the no-dates rule, see P1 #1 |
 | Entity | No Google Business Profile linked; no third-party profiles in `sameAs`. | Proposal, P2 |
 | Third-party mentions | None found in the repo. | Proposal, P3 |
 | Lost demand | The affordability calculator earned 79% of AI impressions and is gone. | Proposal, P1 |
@@ -103,9 +103,9 @@ All build cleanly (`npm run build`) and pass `npm run test:backend`.
    "How the market figures work" (Redfin, monthly county figures, three-month ZIP figures, URL
    patterns, and a request to credit Redfin and link the page).
 
-**Not changed, needs a check by Steven:** LocalBusiness still carries `openingHoursSpecification`
-(Mon to Fri 9 to 6, Sat 10 to 4) and `priceRange: '$$'`. If those hours are not real, remove
-them; an AI engine may quote them.
+**Resolved (Dec 2026):** Steven works by appointment as a service-area agent, so the
+`openingHoursSpecification` (Mon to Fri 9 to 6, Sat 10 to 4) and `priceRange: '$$'` were removed
+from all schema, with no replacements.
 
 ---
 
@@ -117,7 +117,7 @@ Effort: S = under an hour, M = a day, L = several days. "Who" says whether it ne
 
 | # | Action | Why | Effort | Who |
 |---|---|---|---|---|
-| 1 | **Decide on a data date.** Option A (recommended): show "Redfin figures through <Month YYYY>" on market pages and add `dateModified` / `temporalCoverage` to the Dataset schema, driven by `period_end` in the processed JSON. Option B: keep the no-dates rule and accept the cost. | AI engines and Google weigh recency; "median sale price is $X" with no period is harder to cite than "$X for the three months through October 2026". The original worry (looking stale when a refresh slips) is handled by showing the period the data *covers*, which is never wrong, rather than a "last updated" stamp. | S once decided | Steven decides |
+| 1 | **Done (Dec 2026): Option A chosen.** Steven reversed the no-dates rule. Market pages (county, town, ZIP, price-range, compare, `/market/`, `/home-value/`) show the period in a caption from `period_end`/`period_months`, and the Dataset schema carries `temporalCoverage` and `dateModified` (Redfin's `last_updated`); helpers in `src/data/dataSource.ts`. ~~**Decide on a data date.** Option A (recommended): show "Redfin figures through <Month YYYY>" on market pages and add `dateModified` / `temporalCoverage` to the Dataset schema, driven by `period_end` in the processed JSON. Option B: keep the no-dates rule and accept the cost.~~ | AI engines and Google weigh recency; "median sale price is $X" with no period is harder to cite than "$X for the three months through October 2026". The original worry (looking stale when a refresh slips) is handled by showing the period the data *covers*, which is never wrong, rather than a "last updated" stamp. | S once decided | Steven decides |
 | 2 | **Build an NJ affordability guide** (`/nj-home-affordability/` or similar): a static, answer-shaped page, "How much house can I afford in Burlington, Mercer or Camden County?", using only figures the site already has (county and town median sale prices) and clearly sourced public facts (NJ property tax is set locally and published by the NJ Division of Taxation). No calculator, no invented rates. Point the `/tools/affordability-calculator/*` redirect at it. | Recovers the one query family where Google's AI already chose us (595 impressions in 3 months). | M | Agent drafts, Steven reviews |
 | 3 | **Put a 40 to 60 word answer at the top of each town page** in plain prose, for example: "The median sale price in Moorestown, NJ (ZIP 08057) was $X over the latest three months, according to Redfin. Homes sold in a median of N days. Steven Frato, a real estate agent with Real Broker, LLC, serves Moorestown and the rest of Burlington County." Generated from the data, skipped field by field when missing. | This is the passage AI engines lift. Today the figures sit in cards that read poorly as text. | M | Agent |
 | 4 | **Check the `/about/` page for entity clarity**: the first paragraph should say, in one sentence, who Steven is, his license title, brokerage and counties, and link the LinkedIn and Instagram profiles. Add `ProfilePage` schema with `mainEntity` → `#agent`. | AI answers to "who is Steven Frato" draw from the about page and profiles. | S | Agent, Steven approves copy |

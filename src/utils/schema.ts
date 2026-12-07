@@ -88,7 +88,8 @@ export function generateRealEstateAgentSchema() {
       addressCountry: 'US',
     },
     areaServed: AREA_SERVED,
-    priceRange: '$$',
+    // No priceRange or opening hours: Steven works by appointment as a
+    // service-area agent (decided Dec 2026). Don't add replacements.
     knowsAbout: ['Residential Real Estate', 'First-Time Homebuyers', 'Property Investment'],
     url: 'https://www.stevenfrato.com',
     sameAs: SAME_AS,
@@ -121,7 +122,6 @@ export function generateLocalBusinessSchema() {
       url: 'https://www.onereal.com/',
     },
     telephone: '+1-609-496-3330',
-    priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Bordentown',
@@ -133,20 +133,8 @@ export function generateLocalBusinessSchema() {
     // No geo point: Steven is a service-area agent with no office, and the
     // coordinates that used to sit here (40.0583, -74.4057) were in Ocean
     // County, outside every county he serves.
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '18:00',
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: 'Saturday',
-        opens: '10:00',
-        closes: '16:00',
-      },
-    ],
+    // No openingHoursSpecification or priceRange: Steven works by appointment
+    // as a service-area agent (decided Dec 2026). Don't add replacements.
     sameAs: SAME_AS,
   };
 }
@@ -233,6 +221,10 @@ export function generateMarketDataSchema(data: {
    * /market/<Town>/ redirects in netlify.toml).
    */
   url?: string;
+  /** ISO 8601 interval the figures cover, from dataPeriodSchema(). */
+  temporalCoverage?: string;
+  /** Source's last-updated date (YYYY-MM-DD), from dataPeriodSchema(). */
+  dateModified?: string;
 }) {
   const derivedUrl = `https://www.stevenfrato.com/market/${data.locationType === 'county' ? data.location.toLowerCase().replace(/\s+/g, '-') : data.location}/`;
   const pageUrl = data.url ?? derivedUrl;
@@ -248,9 +240,11 @@ export function generateMarketDataSchema(data: {
       `${data.location} homes for sale`,
     ],
     url: pageUrl,
-    // No dateModified: the site deliberately never publishes a data date, in
-    // structured data or anywhere else. Trade-off: gives up the recency signal
-    // Google uses on these pages. Reversible in one line.
+    // Data dates: Steven reversed the old no-dates rule in Dec 2026. Both
+    // come from the processed JSON (see src/data/dataSource.ts) and are
+    // omitted when the row has none.
+    ...(data.temporalCoverage ? { temporalCoverage: data.temporalCoverage } : {}),
+    ...(data.dateModified ? { dateModified: data.dateModified } : {}),
     // No geo point: one fixed central-NJ coordinate was attached to every
     // county, town and ZIP, which was wrong for all but one of them.
     spatialCoverage: {

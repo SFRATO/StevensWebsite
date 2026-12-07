@@ -14,7 +14,7 @@ import { getTownsByZipcode, getTownSlug } from '../../data/town-mappings';
 // Import market data
 import countiesData from '../../../data/processed/counties.json';
 import zipcodesData from '../../../data/processed/zipcodes.json';
-import { DATA_FRESHNESS } from '../../data/dataSource';
+import { DATA_FRESHNESS, dataPeriodLabel, dataPeriodSchema } from '../../data/dataSource';
 
 interface ZipData {
   zipcode: string;
@@ -138,7 +138,9 @@ const marketDataSchema = generateMarketDataSchema({
   medianPrice: zipData.median_sale_price,
   priceChange: zipData.median_sale_price_yoy,
   inventory: zipData.inventory,
+  ...dataPeriodSchema(zipData),
 });
+const dataPeriod = dataPeriodLabel(zipData);
 
 // FAQ schema
 const faqContent = (() => {
@@ -180,6 +182,7 @@ const description = `${locationName} real estate market${descriptionFacts.length
     subtitle={heroSubtitle}
     location={`${zipData.zipcode}, ${zipData.county}`}
     lastUpdated={DATA_FRESHNESS}
+    dataPeriod={dataPeriod}
   />
 
   <!-- Breadcrumb Navigation -->

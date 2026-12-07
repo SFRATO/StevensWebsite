@@ -9,6 +9,7 @@ import MarketReportForm from '@components/MarketReportForm.astro';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@utils/schema';
 import { comparisonPairs, type ComparisonPair } from '../../../../data/comparisons';
 import zipcodesData from '../../../../../data/processed/zipcodes.json';
+import { commonDataPeriodLabel } from '../../../../data/dataSource';
 
 interface ZipData {
   zipcode: string;
@@ -54,6 +55,10 @@ const fmtDays = (v: number | null) =>
   v === null ? 'N/A' : `${Math.round(v)} days`;
 
 const currentYear = new Date().getFullYear();
+// Period of the figures shown (only rows that have figures).
+const dataPeriod = commonDataPeriodLabel(
+  [zipA, zipB].filter((z): z is ZipData => Boolean(z && z.median_sale_price !== null)),
+);
 
 // Determine winners for each metric
 type WinSide = 'A' | 'B' | 'tie';
@@ -144,6 +149,7 @@ const metaDesc = `Compare real estate in ${pair.townA} vs ${pair.townB}, NJ. See
       </nav>
       <h1>{pair.townA} vs {pair.townB}: NJ Real Estate Comparison</h1>
       <p class="hero-sub">Side-by-side market data for two of {pair.county}'s most popular communities. Updated monthly.</p>
+      {dataPeriod && <p class="data-period">{dataPeriod}</p>}
     </div>
   </section>
 

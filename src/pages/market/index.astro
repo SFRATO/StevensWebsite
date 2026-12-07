@@ -5,6 +5,7 @@
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@utils/schema';
+import { commonDataPeriodLabel } from '../../data/dataSource';
 
 // Import market data
 import countiesData from '../../../data/processed/counties.json';
@@ -24,6 +25,7 @@ interface CountyData {
 }
 
 const counties = countiesData as CountyData[];
+const dataPeriod = commonDataPeriodLabel(counties);
 
 // Format currency
 const formatCurrency = (value: number | null): string => {
@@ -96,6 +98,7 @@ const description = `Current NJ housing market data updated monthly. View median
   <section class="counties-section">
     <div class="container">
       <h2 class="counties-heading">Market Data by County</h2>
+      {dataPeriod && <p class="data-period counties-period">{dataPeriod}</p>}
 
       <div class="counties-grid">
         {counties.map((county) => (
@@ -296,6 +299,9 @@ const description = `Current NJ housing market data updated monthly. View median
     color: var(--text-primary);
     margin-bottom: var(--space-6);
   }
+
+  .counties-heading:has(+ .counties-period) { margin-bottom: 0; }
+  .counties-period { margin: var(--space-1) 0 var(--space-6); }
 
   .counties-grid {
     display: grid;

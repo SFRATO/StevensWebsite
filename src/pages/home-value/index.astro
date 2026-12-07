@@ -8,8 +8,9 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import { generateBreadcrumbSchema } from '@utils/schema';
 import { serviceAreas, getTownSlug } from '../../data/town-mappings';
 import zipcodesData from '../../../data/processed/zipcodes.json';
+import { commonDataPeriodLabel, type PeriodFields } from '../../data/dataSource';
 
-interface ZipData {
+interface ZipData extends PeriodFields {
   zipcode: string;
   county: string;
   median_sale_price: number | null;
@@ -39,6 +40,12 @@ for (const [county, towns] of Object.entries(serviceAreas)) {
   byCounty[county].sort((a, b) => a.name.localeCompare(b.name));
 }
 
+// Period of the prices shown on the cards (only rows that have a price).
+const shownRows = Object.values(serviceAreas).flat()
+  .map((t) => allZipcodes.find((z) => z.zipcode === t.zipcode))
+  .filter((z): z is ZipData => Boolean(z && z.median_sale_price !== null));
+const dataPeriod = commonDataPeriodLabel(shownRows);
+
 const schema = generateBreadcrumbSchema([
   { name: 'Home', url: 'https://www.stevenfrato.com/' },
   { name: 'Home Value', url: 'https://www.stevenfrato.com/home-value/' },
@@ -63,6 +70,7 @@ const currentYear = new Date().getFullYear();
     <div class="container">
       <h2>Find Your Town's Home Value</h2>
       <p class="section-sub">Select your town to see current market data.</p>
+      {dataPeriod && <p class="data-period hv-period">Median sale prices: {dataPeriod}</p>}
 
       {Object.entries(byCounty).map(([county, towns]) => (
         <div class="county-group">
@@ -119,6 +127,8 @@ const currentYear = new Date().getFullYear();
   }
 
   .section-sub { color: var(--text-secondary); margin: 0 0 var(--space-10); font-size: var(--text-sm); }
+  .section-sub:has(+ .hv-period) { margin-bottom: 0; }
+  .hv-period { margin: var(--space-1) 0 var(--space-10); }
 
   .county-group { margin-bottom: var(--space-10); }
 
