@@ -1,225 +1,265 @@
 # Generative AI engine optimization (GEO) strategy
 
-How to get Steven Frato and stevenfrato.com named and cited by AI answer engines: Google AI
-Overviews and AI Mode, ChatGPT search, Perplexity, Microsoft Copilot (Bing) and Claude.
+Reviewed December 6, 2026. Scope: Google AI Overviews/AI Mode, ChatGPT search,
+Perplexity, Microsoft Copilot/Bing and Claude web search.
 
-Written Dec 6, 2026. Re-check the baseline numbers monthly (see "Measuring AI visibility").
+**Real Broker, LLC, Licensed Real Estate Broker. Steven Frato, Real Estate Salesperson,
+NJ License #2567370**, serves Burlington, Mercer and Camden Counties, New Jersey.
+Use this identity consistently in public copy, profiles and source attribution. Keep the
+brokerage first and more prominent through `BrandLockup`. Describe Steven only as a New Jersey
+real estate agent or by his license title. Never invent reviews, awards, experience or sales
+counts. Describe places, not residents; avoid school-quality and demographic claims. Follow
+`AGENTS.md` and `CLAUDE.md` for all website and advertising restrictions.
 
-**Ground rules for everything below.** These come from `AGENTS.md` and `CLAUDE.md` and apply to
-anything an AI engine might quote:
+## Objective and evidence limits
 
-- Steven is a New Jersey real estate agent (license title: Real Estate Salesperson) with Real
-  Broker, LLC, Licensed Real Estate Broker. Never "analyst" or anything like it.
-- Never invent a fact: no reviews, awards, years in business, sales counts or client quotes.
-  An AI engine will repeat whatever we publish, so a made-up claim spreads.
-- No market-type labels (seller's/buyer's/balanced) and no commission talk. Fair Housing: describe
-  places, not the people who live there.
+Make useful local pages retrievable and accurately cited, and have Steven identified correctly.
+A source link, a name mention, an agent recommendation and a lead are separate outcomes.
+None guarantees the next. Prioritize reliable public answers over special files or speculative
+ranking tricks. Google's [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+says normal SEO remains applicable; no special AI markup or `llms.txt` is required or used by
+Google Search. Schema should reflect visible facts, not promise AI citations.
 
----
+The ai-seo skill informed this review, but its claims that Google has no dedicated AI report
+and that training bots are necessary for search visibility are superseded by current official
+documentation below. Do not reuse its percentage uplift claims as forecasts for this site.
 
-## 1. Where we stand (baseline)
+Inputs reviewed: the five CSVs in `~/Downloads/stevenfrato-aiperformance/`, `public/llms.txt`,
+`public/robots.txt`, `src/utils/schema.ts`, `src/data/contact.ts`, `src/data/dataSource.ts`,
+`BaseLayout.astro`, about and market page templates, processed market JSON and `netlify.toml`.
+No authenticated GBP, Bing, Matomo or live AI-answer audit was performed. Profile ownership,
+external mentions and production crawler access remain unverified. Repository absence of a
+profile URL is not evidence that the profile does not exist.
 
-### Google Search Console, Generative AI report (Sep 5 to Dec 4, 2026)
+## Baseline: supplied GSC Generative AI export
 
-Source: the export in `~/Downloads/stevenfrato-aiperformance/` (Search type: Web, last 3 months).
+`Chart.csv` covers September 5–December 4, 2026; `Filters.csv` says Web (text-based), last
+3 months. The task identifies this as the Generative AI export; the CSV filter alone does
+not prove that report context. Preserve the report title, property and filters with future
+exports. There is no query export here, so **do not infer the actual prompts from page URLs**.
 
-| Month | Impressions | Clicks |
+| Period | Impressions | Clicks |
 |---|---:|---:|
-| Sep 2026 (from Sep 5) | 361 | 1 |
-| Oct 2026 | 247 | 1 |
-| Nov 2026 | 136 | 2 |
-| Dec 2026 (to Dec 4) | 13 | 2 |
-| **Total** | **757** | **6** |
+| September 5–30 | 361 | 1 |
+| October | 247 | 1 |
+| November | 136 | 2 |
+| December 1–4 | 13 | 2 |
+| Total | 757 | 6 |
 
-- 735 of the 757 impressions were in the US. Mobile and desktop split almost evenly (374 and 380).
-- **630 of the 763 page-level impressions (83%) were on `/tools/` pages**: 595 on
-  `/tools/affordability-calculator/` alone, plus 25 on the proceeds calculator. The tools were
-  retired in Dec 2026 and now 301 to `/market/` and `/nj-seller-closing-costs/`.
-- The rest is spread thin: `/pa-vs-nj/` 42, `/moving-to/east-windsor/` 12, a retired Middlesex
-  town page 10, `/moving-to/bordentown/` 9, `/market/mercer-county/` 8. No town market page
-  had more than 5.
-- Impressions were falling before the tools came down (361, then 247, then 136), and they will
-  now fall further: the page that earned most of them no longer exists.
+Computed by summing `Chart.csv` by month. `Pages.csv` totals 763 impressions and 6 clicks;
+page and property aggregation differ, so use each table's denominator consistently:
 
-**What this tells us.** Google's AI features picked the site up for one generic question type
-("how much house can I afford in NJ") and almost never for what the site is actually about: town
-prices in Burlington, Mercer and Camden, and Steven as a local agent. The goal is to move AI
-visibility onto those pages and onto Steven's name.
+- Affordability calculator: 595 page impressions and 2 clicks, **78.0% of page impressions**.
+  The numerical ratio to the chart total is 78.6%, but is not an additive page share.
+- All `/tools/` pages: 630/763 = **82.6%** of page impressions, 3 clicks.
+- All `/market/` URLs: 42/763 = **5.5%**, 0 clicks, including obsolete routes.
+- `/pa-vs-nj/`: 42 impressions, 1 click; Bordentown moving guide: 9, 1 click;
+  East Windsor moving guide: 12, 0 clicks; Mercer county hub: 8, 0 clicks.
+- Countries: US 735/757 impressions. Devices: mobile 374, desktop 380, tablet 3.
 
-### What the site already gets right
+Visibility is concentrated on retired tools. `netlify.toml` redirects the affordability route
+via `/tools/*` to `/market/`; the proceeds tool goes to `/nj-seller-closing-costs/`, and the
+home-value estimator to `/home-value/`. Retirement can disrupt visibility, but its future
+magnitude is unknown. September and December are partial months; use equal completed windows
+for subsequent comparisons. The baseline includes Middlesex and incorrectly located Cherry
+Hill URLs, now redirected; separate legacy demand from active Burlington/Mercer/Camden pages.
 
-- **Crawler access.** `robots.txt` allows everything except `/api/`, so GPTBot, OAI-SearchBot,
-  ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Google-Extended, Applebot and Bingbot
-  can all read every public page. Pages are prerendered HTML, so no bot needs to run JavaScript.
-  Keep it this way; do not add AI-bot blocks.
-- **Canonical host** is consistently `https://www.stevenfrato.com`. IndexNow pings Bing (and so
-  Copilot) after each data deploy.
-- **`/llms.txt`** exists and is accurate.
-- **Original, local data.** About 87 town pages, 84 ZIP pages and 3 county pages, each with
-  Redfin figures and a FAQ with FAQPage schema. Few local agents publish this.
-- **Entity basics are consistent.** Every page carries the same name, license number, brokerage
-  and the three counties, through `BrandLockup` and the footer.
+## Site assessment
 
-### Gaps found
-
-| Area | Finding | Status |
+| Area | Repository evidence | Next step |
 |---|---|---|
-| Schema bug | Town pages' Dataset `url` was built from the town name (`/market/Moorestown/`), a URL that does not exist. That is why `netlify.toml` carries 114 `/market/<Town>/` redirects. | **Fixed** in this change |
-| Schema accuracy | LocalBusiness `geo` pointed at 40.0583, -74.4057, which is in Ocean County, outside all three counties served. Every Dataset carried the same central-NJ coordinate. | **Fixed**: removed (service-area agent, no office) |
-| Schema accuracy | Counties were typed as `City` in `areaServed`. | **Fixed**: `AdministrativeArea`, inside New Jersey |
-| Entity | No stable `@id`, no license credential in schema, `sameAs` listed only LinkedIn although the site links Steven's Instagram. | **Fixed** |
-| Entity | WebSite schema still promised "free calculators". | **Fixed** |
-| Answer shape | County FAQ questions were keyword fragments ("Home prices in Burlington County NJ?") and printed "N/A" when a figure was missing. | **Fixed**: real questions, missing figures left out, Redfin named |
-| Answer shape | Town FAQ "Moorestown NJ houses for sale?" | **Fixed**: "How many homes are for sale in Moorestown, NJ?"; the price answer now names Redfin and the ZIP |
-| Freshness | The site deliberately shows no data date (`src/data/dataSource.ts`). AI engines prefer dated figures and often skip undated ones. | **Decision for Steven**, see P1 |
-| Entity | No Google Business Profile linked; no third-party profiles in `sameAs`. | Proposal, P2 |
-| Third-party mentions | None found in the repo. | Proposal, P3 |
-| Lost demand | The affordability calculator earned 79% of AI impressions and is gone. | Proposal, P1 |
+| Entity clarity | Shared contact constants, brokerage lockup and county list. Agent schema has stable `#agent`, license credential, LinkedIn and Instagram `sameAs`; counties are `AdministrativeArea`. | Audit actual external profiles against these facts. Do not add guessed GBP/profile links. |
+| Entity modeling | Global schema emits both RealEstateAgent and LocalBusiness with different IDs; `worksFor` is attached to a business type; brokerage uses `RealEstateOrganization`. LocalBusiness declares hours and `$$` without supporting evidence in the reviewed inputs. | Validate Schema.org types/properties; consider a separate Person with `jobTitle: Real Estate Salesperson` and `worksFor` Organization, retaining a distinct service business only if appropriate. Connect publisher/author references consistently. Confirm or remove unverified hours and price range. |
+| Market schema | Dataset URLs accept the canonical town URL, use Redfin `isBasedOn`, and point creator at `#agent`; erroneous fixed coordinates have been removed. | Keep canonical URLs aligned with rendered pages. Clarify who republishes versus originates the figures. |
+| Geography | Town figures are sourced from a primary ZIP's rolling three-month data, not necessarily municipal boundaries. | Make the ZIP proxy explicit in every extractable answer; never label it a town-wide census or live listing count. |
+| Answer shape | County and town FAQs render from the same answers as FAQPage JSON-LD and name Redfin in price answers. | Replace “average” questions answered with medians; distinguish sale-price changes from individual home appreciation. Clarify inventory is reported data and days on market is not total closing time. |
+| Freshness | `period_end` and `last_updated` exist in JSON. `dataSource.ts` deliberately omits specific dates; Dataset intentionally has no `dateModified`. Some titles use a current calendar month. | Preserve existing policy in this change. Propose evidence-based dates below; never use build time to imply fresh observations. |
+| Access | Robots wildcard allows public pages and `/_astro/`, excludes `/api/`. Public market content is prerendered HTML; BaseLayout supplies canonical/robots/schema. | Verify deployed responses, headers, WAF and logs separately. Source permission does not establish successful crawling. |
+| llms.txt | Useful canonical links, brokerage identity, source and methodology. No retired tool links. | Keep it concise and maintained; clarify ZIP proxies and reporting limitations. Treat as an optional context file, not a ranking mechanism. |
+| External authority | No verified GBP or agent-directory URL supplied for `sameAs`. | Owner checks existing profiles and legitimate local mentions before expanding schema. |
 
----
+The branch already contained implementation commit `2225f44` when this review began: schema
+URL/area/identity/source corrections, county and town FAQ edits, and richer `llms.txt`.
+This revision corrects the strategy's unsupported claims and measurement instructions, and
+clarifies `llms.txt` attribution and geography. It does not change date policy, robots rules,
+redirects or market templates. Build receipts belong to the final branch validation.
 
-## 2. Changes made in this branch
+## Prioritized work plan
 
-All build cleanly (`npm run build`) and pass `npm run test:backend`.
+Effort estimates are planning estimates: S = hours, M = roughly a day, L = several days.
+Owners describe future work, not work already published. Targets are internal goals, not forecasts.
 
-1. **`src/utils/schema.ts`**
-   - `generateMarketDataSchema()` takes an explicit `url`. Town pages pass their canonical
-     `/market/<county>-county/<town>/` URL. After the build, no Dataset in `dist/` points at a
-     capitalised or nonexistent `/market/` URL.
-   - Dataset: dropped the fixed geo point; added `isBasedOn` Redfin Data Center; `creator`
-     points at Steven's `@id`.
-   - RealEstateAgent: `@id` `https://www.stevenfrato.com/#agent`, a one-line description in the
-     approved wording, and `hasCredential` (NJ Real Estate Salesperson License #2567370,
-     recognised by the NJ Real Estate Commission). These facts are already on every page.
-   - `areaServed` (agent and LocalBusiness): the three counties as `AdministrativeArea`.
-   - `sameAs`: LinkedIn plus the Instagram account the site already links
-     (`first-time-seller-checklist`).
-   - LocalBusiness: removed the wrong `geo`.
-   - WebSite description: no longer mentions the retired calculators.
-2. **`src/pages/market/[county]/[townSlug].astro`**: passes the Dataset URL; FAQ wording above.
-3. **`src/pages/market/[county].astro`**: county FAQ rewritten as real questions; answers skip
-   missing figures instead of printing "N/A" and name Redfin.
-4. **`public/llms.txt`**: added "Key facts" (name, license title, brokerage, area, profiles) and
-   "How the market figures work" (Redfin, monthly county figures, three-month ZIP figures, URL
-   patterns, and a request to credit Redfin and link the page).
+| Priority / when | Action and owner | Effort | Done when / measurement |
+|---|---|---|---|
+| P0 / week 1 | Steven or account owner saves GSC report context, opens Bing AI Performance and starts the prompt log below. Developer verifies production access on homepage, about, three county hubs and three town pages. | S | Baseline exports dated; unavailable reports marked unavailable; public pages return indexable HTML with correct canonical and no crawler challenge. |
+| P1 / weeks 1–2 | Developer tightens existing town/county answers before creating pages: question headings, direct opening, source link and geography caveat; missing fields omitted. Pilot Moorestown, Hamilton and Cherry Hill with their actual mapped ZIPs. | M | Visible FAQ and schema agree; median is labeled median; proxy geography and period policy are respected; compare citation counts for the fixed pilot prompts. |
+| P1 / weeks 1–2 | Steven decides whether to replace the no-specific-dates policy. Developer then distinguishes observation period, ingestion date and substantive page modification. | M | If adopted: visible “Redfin figures through [period end]”, county monthly vs ZIP rolling window; truthful schema and sitemap dates. If declined: log the limitation, no hidden freshness stamps. |
+| P1 / weeks 1–2 | Developer reviews about-page identity and entity graph. Owner verifies current brokerage and actual external profile URLs. | M | About opening names role, brokerage and three counties; Person/ProfilePage modeling validated; no invented credentials/address/hours; manual branded answers checked. |
+| P2 / weeks 3–4 | Steven checks GBP eligibility and existing service-area profile; claim or correct genuine Real, Zillow, Realtor.com or Homes.com profiles where available. | M | Same licensed name, affiliation, phone and canonical site URL; hide residential address where service-area rules apply; add only verified personal URLs to `sameAs`. |
+| P2 / weeks 3–4 | Developer drafts an NJ affordability guide only if current prompts/GSC query groups support it. Use explicit illustrative assumptions and verified sources; distinguish affordability from area median prices. | M | Human review of facts and calculations; public answer is useful without a form. Consider a specific old-tool redirect only after the guide exists and intent matches; no calculator restoration assumed. |
+| P2 / month 2 | Developer improves existing comparison and moving guides with sourced tables, factual answers and named authorship. Steven reviews factual content. | M | Three pilot guides reviewed; authoritative links work; dates reflect actual review, not deployment. Track each URL's AI visibility and referral leads. |
+| P3 / ongoing | Steven pursues authentic local press/chamber mentions, useful market notes and disclosed participation in local discussions. Request reviews only from real clients. | L | Log verified mention URLs, profile corrections and referral/citation evidence monthly. No paid-link schemes, fabricated reviews or outreach sent without authorization. |
+| P3 / each release | Developer checks `llms.txt`, sitemap/canonical alignment, existing redirects and IndexNow workflow receipts. | S | No dead discovery links; no API/private links; successful submission recorded after an actual deploy. Keep useful permanent redirects; do not remove on an arbitrary six-month timer. |
 
-**Not changed, needs a check by Steven:** LocalBusiness still carries `openingHoursSpecification`
-(Mon to Fri 9 to 6, Sat 10 to 4) and `priceRange: '$$'`. If those hours are not real, remove
-them; an AI engine may quote them.
+### Answer and data publication contract
 
----
+Use question headings and concise, self-contained answers where useful; 40–60 words can be an
+editing target, not an engine requirement. Example structure (placeholders, never publish literally):
 
-## 3. Prioritized actions
+> Redfin reports a median sale price of [value] for ZIP [ZIP], used here as a proxy for
+> [town], New Jersey. The figure covers [documented reporting window]. ZIP and municipal
+> boundaries differ, and this median is not an estimate of an individual home's value.
 
-Effort: S = under an hour, M = a day, L = several days. "Who" says whether it needs Steven.
+The period placeholder is conditional on adopting the date-policy proposal. Until then, describe
+the rolling window honestly without adding hidden date markup. County figures use monthly county
+geography; ZIP inventory is a reported metric, not a promise of listings available today. Include
+sales count and sparse-data warnings only if present in the source. Link Redfin beside the answer,
+not solely in a distant footer. Retain public facts outside lead forms. Credit Redfin as source
+and Steven as the local agent presenting them; these are republished figures, not original research.
 
-### P1: do next
+If dates are adopted, use Dataset `temporalCoverage` for the actual observation window.
+`period_end` is **not** `dateModified`. Use a persisted, genuine substantive update timestamp for
+`dateModified`, and align it with visible information; `last_updated` needs a semantics check
+before use. Do not stamp every build with today's date or advance titles while the data is older.
+Validate rendered JSON-LD and missing-data cases after any implementation.
 
-| # | Action | Why | Effort | Who |
-|---|---|---|---|---|
-| 1 | **Decide on a data date.** Option A (recommended): show "Redfin figures through <Month YYYY>" on market pages and add `dateModified` / `temporalCoverage` to the Dataset schema, driven by `period_end` in the processed JSON. Option B: keep the no-dates rule and accept the cost. | AI engines and Google weigh recency; "median sale price is $X" with no period is harder to cite than "$X for the three months through October 2026". The original worry (looking stale when a refresh slips) is handled by showing the period the data *covers*, which is never wrong, rather than a "last updated" stamp. | S once decided | Steven decides |
-| 2 | **Build an NJ affordability guide** (`/nj-home-affordability/` or similar): a static, answer-shaped page, "How much house can I afford in Burlington, Mercer or Camden County?", using only figures the site already has (county and town median sale prices) and clearly sourced public facts (NJ property tax is set locally and published by the NJ Division of Taxation). No calculator, no invented rates. Point the `/tools/affordability-calculator/*` redirect at it. | Recovers the one query family where Google's AI already chose us (595 impressions in 3 months). | M | Agent drafts, Steven reviews |
-| 3 | **Put a 40 to 60 word answer at the top of each town page** in plain prose, for example: "The median sale price in Moorestown, NJ (ZIP 08057) was $X over the latest three months, according to Redfin. Homes sold in a median of N days. Steven Frato, a real estate agent with Real Broker, LLC, serves Moorestown and the rest of Burlington County." Generated from the data, skipped field by field when missing. | This is the passage AI engines lift. Today the figures sit in cards that read poorly as text. | M | Agent |
-| 4 | **Check the `/about/` page for entity clarity**: the first paragraph should say, in one sentence, who Steven is, his license title, brokerage and counties, and link the LinkedIn and Instagram profiles. Add `ProfilePage` schema with `mainEntity` → `#agent`. | AI answers to "who is Steven Frato" draw from the about page and profiles. | S | Agent, Steven approves copy |
+For guide facts involving taxes or legal processes, verify against current NJ or municipal
+primary sources and retain a review date and source links. Do not add unsourced rates. Preserve
+brokerage prominence and all repository advertising restrictions in any proposed public copy.
 
-### P2: next month
+## Crawler access by purpose
 
-| # | Action | Why | Effort | Who |
-|---|---|---|---|---|
-| 5 | **Google Business Profile** (service-area, no address shown) under Steven's name with the Real Broker, LLC affiliation, the three counties as service areas, and the site URL. Then add its URL to `SAME_AS` in `schema.ts`. Real reviews only, requested from real clients. | Gemini, AI Mode and local AI answers lean on the Business Profile and Knowledge Graph. | S to set up | Steven (account owner) |
-| 6 | **Claim the agent profiles that already exist** on Zillow, Realtor.com, Homes.com and Real's own agent directory, with the same name, license title, brokerage, phone and site URL. Add each to `SAME_AS` once claimed. | AI engines cite third-party profiles far more than an agent's own site; consistent details let them join the profiles into one entity. | S each | Steven |
-| 7 | **Bing Webmaster Tools**: confirm the site is verified (the verification file is in the repo), submit the sitemap, and turn on the AI Performance report. | Copilot answers come from Bing's index. | S | Steven or agent with access |
-| 8 | **Tighten comparison pages** (`/market/<county>/compare/<pair>/`): open with a one-paragraph verdict-free summary and a side-by-side table (median price, days on market, inventory) with the source named. | "X vs Y" questions are among the most-cited formats, and the site has 14 of these pages. | M | Agent |
-| 9 | **Add `Article` schema with `author` → `#agent` and `dateModified`** to the guides (`/nj-seller-closing-costs/`, `/pa-vs-nj/`, moving guides), with a visible "Reviewed <Month YYYY>" line. The closing-costs page states legal fee figures, so a review date matters. | Authorship and dates are what AI engines check before citing a cost figure. | S | Agent |
+All tokens below currently inherit public access under `User-agent: *`; no redundant groups are
+needed. Explicit bot groups added later must repeat intended exclusions because they can change
+which wildcard rules apply. Preserve `/api/` exclusion and crawlable rendering assets.
 
-### P3: ongoing
+| Engine / token | Purpose and control implication |
+|---|---|
+| Googlebot | Search crawling for Google AI Overviews/AI Mode as well as conventional Search; inspect indexing and snippet controls too. |
+| Google-Extended | A product-control token, not a separate HTTP crawler identity. It governs training and non-Search grounding in covered Google AI products, not eligibility in Google Search. |
+| OAI-SearchBot | Search discovery for ChatGPT; keep permitted for search visibility. |
+| GPTBot | Potential model-training collection; training permission is independent of OAI-SearchBot. |
+| ChatGPT-User | User-triggered visits; not the search eligibility crawler, and robots rules may not apply. |
+| PerplexityBot | Search discovery, not foundation-model training. |
+| Perplexity-User | User-triggered retrieval; generally ignores robots rules. |
+| Claude-SearchBot / Claude-User | Search indexing and user-triggered access respectively. |
+| ClaudeBot | Model-training collection, separate from Claude search crawlers. |
+| Bingbot | Bing indexing supporting search/Copilot discovery; IndexNow submission helps discovery but guarantees neither indexing nor citation. |
 
-| # | Action | Why | Effort | Who |
-|---|---|---|---|---|
-| 10 | **Local third-party mentions, earned honestly**: a monthly short market note (figures plus source) offered to local outlets and town Facebook groups, answers in r/newjersey and town subreddits when someone asks about a town Steven serves (disclose he is an agent), a chamber of commerce listing. | Third-party mentions drive most brand citations in ChatGPT and Perplexity. Never post fake reviews or sock-puppet comments. | Ongoing | Steven |
-| 11 | **YouTube or Instagram Reels on town figures**, with the town name and "Redfin" spoken and in the caption, linking the town page. | Google AI Overviews often cite YouTube; captions are indexable text. | Ongoing | Steven |
-| 12 | **Retire the `/market/<Town>/` redirects** in `netlify.toml` after about 6 months, once GSC shows no traffic to them. The schema no longer generates those URLs. | Housekeeping. | S | Agent |
-| 13 | **Keep `llms.txt` current** whenever a page type is added or retired (it is not generated). | Stale links waste an AI crawler's visit. | S | Agent |
+These distinctions are documented by [OpenAI](https://developers.openai.com/api/docs/bots),
+[Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers),
+[Anthropic](https://privacy.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
+and [Google's Google-Extended documentation](https://developers.google.com/crawling/docs/google-extended).
+Google also documents a separate Search generative AI control in Search Console; have the owner
+check that setting during the access audit. Its account state was not inspected here.
+Training opt-outs are an owner policy choice, not a prerequisite for search inclusion. No
+crawler-policy change is made here.
 
-### Things not to do
+Production verification: inspect final 200/301 status, canonical, robots meta, X-Robots-Tag,
+readable body and source links; check hosting security does not challenge verified search bots.
+A spoofed user-agent test only tests that request, not genuine vendor access. Confirm legitimate
+requests using vendor IP verification and logs where available; do not bypass security solely
+on a claimed user-agent. Crawl activity is not proof of citations.
 
-- Do not write separate "AI versions" of pages or mass-produce thin pages. Google treats that as
-  scaled content abuse, and it does not help other engines either.
-- Do not block AI crawlers. If Steven ever wants to opt out of model *training*, block only
-  training crawlers (`CCBot`, `Google-Extended` for Gemini training) and keep the search crawlers
-  (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `Bingbot`, `Googlebot`).
-  Note that blocking `Google-Extended` does not remove the site from AI Overviews, which use
-  Googlebot.
-- Do not feed AI ad or listing tools the old "analyst" wording, and remove it from any output
-  (see `AGENTS.md`).
-
----
-
-## 4. Measuring AI visibility
-
-Track these monthly, in one sheet, starting from the baseline in section 1.
+## Measuring AI visibility
 
 ### Google Search Console: Generative AI report
 
-- Where: Search Console → Performance → the Generative AI search type (the report the baseline
-  export came from). Export Chart, Pages, Countries and Devices for the last 3 months.
-- Watch: total impressions and clicks; **share of impressions on `/market/` town and county pages**
-  (baseline: about 5%, roughly 40 of 763); share on guides; new pages appearing.
-- Target for Mar 2027: impressions back above the Nov 2026 level (136 a month) with most of them
-  on market and guide pages rather than one retired tool.
-- Also compare against the normal Web performance report for the same pages. If a page ranks
-  but never shows in the AI report, its opening passage is the first thing to rewrite.
+Owner exports the dedicated Search generative AI performance report monthly, retaining the
+property, report title, date range, country/device filters and export date. Keep Search and
+Discover separate. Record impressions, clicks and CTR where available. Export Pages, Chart,
+Countries and Devices and retain the originals outside the public site. Use completed 28-day
+windows with a previous 28-day comparison, plus monthly totals and release annotations.
+
+Google's [December 1 reporting update](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights)
+adds clicks/CTR and semantically grouped AI queries with impression share in Insights. Capture
+those groups when available; they are not individual prompts. The supplied export contains no
+query groups, so its topic-level baseline is unknown. Report unavailable fields as unavailable,
+not zero. Do not claim a separate AI Overview/AI Mode breakdown unless the actual UI provides it.
+
+Track active county/town/guide page impressions and their share using **page-total impressions**,
+with retired routes and noncanonical URLs in separate buckets. Chart totals are the site trend;
+do not force page totals to equal them. Compare normal Web indexing/performance as a diagnostic,
+not proof that a particular passage caused a citation change.
 
 ### Bing Webmaster Tools: AI Performance
 
-- Where: Bing Webmaster Tools → AI Performance. It reports how often the site's pages are cited
-  in Copilot and Bing AI answers, which pages, and the queries that led to the citation.
-- Watch: citations per month, cited pages, and the query list (it shows which questions Copilot
-  thinks we answer). Use those queries in the manual checks below.
-- After each data deploy the IndexNow step already tells Bing about the change; confirm the
-  submissions are accepted in Webmaster Tools → IndexNow.
+Owner verifies access and exports the selected completed window monthly: total citations,
+average cited pages, page-level citations, grounding queries and trend. Record missing access
+as “not measured”; no Bing baseline was supplied. The [official Bing announcement](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)
+explains that this aggregates supported Microsoft Copilot, Bing AI summaries and partner surfaces.
+Grounding queries are retrieval phrases, **not verbatim user prompts**; they can inform content
+review but cannot be treated as exact demand. Citation counts do not measure clicks, position,
+recommendation or all ChatGPT/Claude/Perplexity visibility. Check IndexNow acknowledgments after
+data deploys separately from AI citation counts.
 
-### Manual prompt checks (monthly, about 30 minutes)
+### Manual prompt checks: fixed panel, monthly
 
-Run each prompt in ChatGPT (search on), Perplexity, Google (AI Overview or AI Mode), Copilot and
-Claude (web search on), in a logged-out or fresh session. Record for each: was stevenfrato.com
-cited (which URL), was Steven named, was he described correctly (real estate agent, Real Broker,
-LLC), and who was cited instead.
+Run the following exact panel in fresh conversations with search enabled in ChatGPT, Perplexity,
+Copilot and Claude; test Google Search for AI Overviews and Google AI Mode separately. Record
+“no AI answer” when appropriate. Never count an unavailable engine as a failed citation. Use
+consistent US/NJ locale, language and account state; record model, date and search mode.
 
-Entity:
-1. Who is Steven Frato real estate?
-2. Steven Frato Real Broker NJ
-3. Real estate agent in Burlington County NJ
-4. Real estate agent in Mercer County NJ
-5. Real estate agent in Camden County NJ
+| Intent | Fixed prompts |
+|---|---|
+| Branded identity | Who is Steven Frato real estate?; Steven Frato Real Broker NJ |
+| Agent discovery | Real estate agent in Burlington County NJ; Real estate agent in Mercer County NJ; Real estate agent in Camden County NJ |
+| Town data | What is the median home price in Moorestown NJ?; How long does it take to sell a house in Hamilton NJ?; How many homes are for sale in Cherry Hill NJ?; Bordentown NJ housing market |
+| Comparisons | Robbinsville vs East Windsor for buying a house |
+| Guides | How much are seller closing costs in New Jersey?; What is the NJ realty transfer fee?; Moving from Pennsylvania to New Jersey, what costs more?; How much house can I afford in Burlington County NJ?; What is it like living in Bordentown NJ? |
 
-Town figures (rotate towns each month):
-6. What is the median home price in Moorestown NJ?
-7. How long does it take to sell a house in Hamilton NJ?
-8. How many homes are for sale in Cherry Hill NJ?
-9. Bordentown NJ housing market
-10. Robbinsville vs East Windsor for buying a house
+Keep these 15 prompts stable for trend comparison; log additional discovery prompts separately.
+Fifteen prompts across six surfaces gives 90 scheduled observations per monthly round, not a
+30-minute guarantee. Repeat citation wins/losses in a second fresh session to check volatility;
+store those separately from the primary panel. Do not paste our URLs or ask the engine to cite
+Steven during the primary test. Direct URL-fetch tests belong in the access diagnostics.
 
-Guides:
-11. How much are seller closing costs in New Jersey?
-12. What is the NJ realty transfer fee?
-13. Moving from Pennsylvania to New Jersey, what costs more?
-14. How much house can I afford in Burlington County NJ?
-15. What is it like living in Bordentown NJ?
+Log one row per observation: `date | engine | model/mode | locale/account state | exact prompt |
+AI answer present | site cited? | cited URL(s) | Steven mentioned? | explicitly recommended? |
+role/brokerage correct? | geography/source/date accurate? | other cited domains | evidence path`.
+Save screenshots or answer text and clickable citations. A correct mention without a source link
+is not a citation. Inspect whether the cited page actually supports the statement. Note competitors
+from observed answers rather than inventing a competitor list.
 
-**Red flags to fix immediately:** Steven described as an analyst or with any past career; the
-brokerage missing or wrong; a figure attributed to the site that the site does not publish.
-Correct the source (site copy, profile, `llms.txt`) and note the date.
+Compute citation rate as primary runs citing our domain / completed primary runs, per engine and
+intent. Also show AI-answer availability and citation rate conditional on an AI answer. Compute
+identity accuracy among runs mentioning Steven; report zero denominator as N/A. Keep mention and
+recommendation rates separate. Any incorrect role, brokerage, county or fabricated figure triggers
+a source audit and a logged correction/recheck, not a claim that source edits instantly fix models.
 
-### AI referral traffic (Matomo)
+### Referral visits and leads
 
-In Matomo (idSite 27) → Acquisition → Websites, filter referrers for `chatgpt.com`,
-`perplexity.ai`, `copilot.microsoft.com`, `bing.com/chat`, `gemini.google.com` and `claude.ai`.
-Count visits and leads (form submissions) from each. Google AI Overview clicks are not separable
-from normal Google traffic in Matomo; use the GSC report for those.
+In Matomo site 27, review referring hosts such as `chatgpt.com`, `perplexity.ai`,
+`copilot.microsoft.com` and `claude.ai`; inspect actual referrer paths before grouping `bing.com`
+as AI. Host-level Bing and Google traffic includes ordinary search. Use existing Lead/Contact
+tracking to connect observable visits to inquiries; inspect goal configuration before reporting
+conversions. Do not add tracking that bypasses consent. Referrer stripping, apps, consent and
+cross-device visits cause undercounting; direct traffic is not proof of AI attribution. Google AI
+clicks generally cannot be separated reliably through Matomo referrers alone; use GSC reporting.
 
-### Monthly log template
+### Scorecard and review decisions
 
-| Month | GSC AI impressions | GSC AI clicks | % on market pages | Bing AI citations | Prompts where cited (of 15) | Prompts where Steven named correctly | AI referral visits | Leads from AI referrals | Notes |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Sep 5 to Dec 4, 2026 (baseline) | 757 | 6 | ~5% | not yet set up | not yet run | not yet run | not yet measured | not yet measured | 79% on the retired affordability calculator |
+| Metric | Baseline | Review cadence / success criterion |
+|---|---|---|
+| GSC AI site impressions/clicks | 757 / 6 over supplied 3-month window | Monthly, equal windows; annotate retirements and releases. |
+| Market URL page-impression share | 42/763 = 5.5%, includes legacy routes | Split active/legacy first. Proposed March 2027 goal: active local pages exceed their first full post-retirement month. |
+| Bing citations / cited pages / query phrases | Not measured | Monthly export, then compare matching windows and pilot URLs. |
+| Prompt citation / mention / recommendation rates | Not run | Establish first panel before edits; compare engine-by-engine over three monthly rounds. |
+| Identity accuracy | Not measured | Goal: every observed mention uses correct role, brokerage and area; audit every error. |
+| Observable AI referral visits / qualified inquiries | Not measured | Monthly, with consent/attribution limitations and lead-quality notes. |
+
+At 30 days, resolve access and identity issues and publish the pilot improvements that are approved.
+At 60 days, compare pilot URLs and unchanged comparable pages, noting query mix and data updates;
+this is observational, not causal proof. At 90 days, extend useful patterns if citations are accurate
+and local visibility/inquiries improve. If not, inspect indexed content and observed competing
+sources before producing more pages. Do not buy a monitoring platform until this repeatable free
+baseline exposes a real coverage gap.
+
+## Validation of this branch
+
+- `npm run build`: passed December 6, 2026, Node v24.13.0.
+- Parsed JSON-LD in all 231 built HTML files; all 170 Dataset URLs resolve to built market
+  pages and name Redfin Data Center through `isBasedOn`.
+- All 14 `llms.txt` Markdown discovery links resolve to built HTML pages.
+- `git diff --check`: passed. No backend behavior changed in this revision; backend tests
+  were not rerun. These checks establish build integrity, not production indexability or AI citations.
