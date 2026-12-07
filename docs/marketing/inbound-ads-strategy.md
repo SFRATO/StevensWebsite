@@ -262,7 +262,7 @@ Run every ad, asset, extension and auto-generated suggestion through this list b
 **How Steven is described**
 - [ ] He is a "New Jersey real estate agent", "local agent" or "Real Estate Salesperson".
 - [ ] **No "data analyst", "analyst", "data scientist" or "numbers guy"**, and no mention of a past analyst or government career. Remove it from any Google or Meta auto-generated text.
-- [ ] Figures are "recent sales" or "local sales data", not analysis credentials.
+- [ ] Figures are "recent sales" or "local sales data": a service Steven offers as an agent, not a job title.
 - [ ] "Realtor" only if Steven is a NAR member (confirm first).
 
 **Claims**
