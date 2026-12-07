@@ -16,7 +16,9 @@ description the brokerage is read first. Steven's name is never in a headline.
 
 **Final URL:** `https://www.stevenfrato.com/home-value/` (every town's median sale price, with
 links to each town page). If Steven prefers the money angle, use
-`/nj-seller-closing-costs/`; lines L4, H2-alt and D5 fit that page better. See the note on each line.
+`/nj-seller-closing-costs/`; lines H3, L3, L4, D1 and D5 fit that page better (the net sheet offer
+and the estimator are there). With C1 to C3 rejected, the set is now split evenly between town
+prices and money questions, so either URL works. See the note on each line.
 
 ---
 
@@ -28,7 +30,7 @@ links to each town page). If Steven prefers the money angle, use
 |---|---|---|---|
 | H1 | Recent Sale Prices by Town | 26 | **Specificity and curiosity.** The searcher wants a number for their own town; "by town" promises their town is in there, and the page delivers exactly that (the `/home-value/` hub). Concrete beats "free home value". |
 | H2 | Selling a House in NJ? | 22 | **Self-selection.** A question that only a seller answers "yes" to. It mirrors the query wording ("sell my house nj") so the ad looks like the answer to what they typed. |
-| H3 | Same Agent From Call to Close | 29 | **Regret aversion and liking.** Sellers fear being handed off to an assistant or a team after signing. Naming the fear, and removing it, is the one thing a solo agent can claim that a large team cannot. *Needs Steven's confirmation (C3).* |
+| H3 | Know Your Net Before You List | 29 | **Loss aversion and clarity:** what they will walk away with, not what the house is "worth". Backed by the net sheet offer on `/nj-seller-closing-costs/`. (Was the alternate; replaced "Same Agent From Call to Close" after Steven rejected C3.) |
 | H4 | Burlington, Mercer, Camden NJ | 29 | **Local familiarity (unity).** People trust someone who works where they live. Three county names filter out Middlesex and Pennsylvania clicks that would waste money (S3 3.3). |
 
 ### Long headlines (5, max 90 characters)
@@ -37,7 +39,7 @@ links to each town page). If Steven prefers the money angle, use
 |---|---|---|---|
 | L1 | Selling in Moorestown, Cherry Hill or Princeton? See Each Town's Recent Sale Prices | 83 | **Recognition.** Seeing your own town's name stops the scroll (the cocktail-party effect). One town per county; Moorestown (278) and Cherry Hill (322, under its old Burlington URL) drew the most town-page impressions in GSC. Promises town figures, which the page has, not individual sold listings, which it does not. |
 | L2 | Check Your Town's Recent Sale Prices Before You Settle on a List Price | 70 | **Loss aversion, framed honestly.** Pricing wrong is the seller's biggest money risk; "before you settle" places the check at the moment it matters. No scare words and no claim about the market. |
-| L3 | Call or Text. The Agent Who Picks Up Is the One Who Lists Your Home | 67 | **Low activation energy plus continuity.** Two easy actions first, then the promise that the person they reach is the person who does the work. *Needs Steven's confirmation (C1, C2, C3).* |
+| L3 | Ask for a Line-by-Line Net Sheet on Your Home Before You Set a List Price | 73 | **Reciprocity and specificity:** a concrete deliverable that the site already offers ("Want a net sheet for your home?" on `/nj-seller-closing-costs/`). (Was the alternate; replaced the "Call or Text" line after Steven rejected C1 to C3.) |
 | L4 | Moving Out of NJ? Work Out the Exit Tax Minimum and Transfer Fee Before You List | 80 | **Clarity about money (mental accounting).** "nj exit tax calculator" is the site's best-clicking query (138 impressions, position 13.6). The new estimator on `/nj-seller-closing-costs/` shows the 2% exit-tax minimum and the realty transfer fee, so "work out" is something the page really does. It says "minimum" because the estimator gives the 2% floor, not the 10.75%-of-gain figure. |
 | L5 | Free, No-Obligation Talk About Selling in Burlington, Mercer or Camden County | 77 | **Zero-price effect and regret aversion.** "Free" and "no obligation" lower the cost of the first step to nothing; the contact page already says consultations are free with no obligation. |
 
@@ -47,8 +49,8 @@ Each starts with `Real Broker, LLC, Licensed Real Estate Broker. ` (47 character
 
 | # | Text | Chars | Why it works (psychology) |
 |---|---|---|---|
-| D1 | Real Broker, LLC, Licensed Real Estate Broker. Steven Frato answers his own phone. | 82 | **Pratfall-style candour and liking.** A small, checkable, human claim lands better than "award-winning service". Easy to verify by calling, which is the point. *Needs Steven's confirmation (C1).* |
-| D2 | Real Broker, LLC, Licensed Real Estate Broker. Call or text Steven Frato's cell. | 80 | **Low friction and directness.** "Cell" says this is his own phone, not an office line, and identifies the number type as N.J.A.C. 11:5-6.1(d) requires. *Needs Steven's confirmation (C2).* |
+| D1 | Real Broker, LLC, Licensed Real Estate Broker. Ask Steven Frato for a seller net sheet. | 87 | **Specific next step:** names the thing they get instead of making a promise about service. Pairs with H3 and L3. (Was the alternate; replaced "answers his own phone" after Steven rejected C1.) |
+| D2 | Real Broker, LLC, Licensed Real Estate Broker. Call Steven Frato's cell. | 72 | **Low friction and directness.** One plain action. "Cell" identifies the number type, as N.J.A.C. 11:5-6.1(d) requires (the number itself sits in the call asset). "Or text" was dropped after Steven rejected C2. |
 | D3 | Real Broker, LLC, Licensed Real Estate Broker. Town-by-town sale prices, Steven Frato. | 86 | **Specificity.** Repeats the H1 promise in the description, so headline and description agree whichever pair Google shows. |
 | D4 | Real Broker, LLC, Licensed Real Estate Broker. Free, no-obligation talk with Steven Frato. | 90 | **Zero-price effect.** Pairs with L5; a soft first step for sellers who are months away. |
 | D5 | Real Broker, LLC, Licensed Real Estate Broker. Steven Frato explains the NJ exit tax. | 85 | **Reciprocity.** Give the answer first (how the exit tax works); the page does that before it asks for anything. Best on the `/nj-seller-closing-costs/` final URL. |
@@ -61,11 +63,11 @@ Swap one in for a final line if Steven turns that line down, or use them as the 
 
 | # | Text | Chars | Use it instead of | Why (psychology) |
 |---|---|---|---|---|
-| HA1 | Know Your Net Before You List | 29 | H3 if C3 is not confirmed | **Loss aversion and clarity:** what they will walk away with, not what the house is "worth". Backed by the net sheet offer on `/nj-seller-closing-costs/`. |
-| HA2 | NJ Transfer Fee and Exit Tax | 28 | H2 on the closing-costs URL | **Query match:** the words people type ("nj transfer tax calculator", "nj exit tax"). Uses no "agent" wording, which also covers C4. |
-| LA1 | Ask for a Line-by-Line Net Sheet on Your Home Before You Set a List Price | 73 | L3 if C1/C2/C3 are not confirmed | **Reciprocity and specificity:** a concrete deliverable that the page already offers ("Want a net sheet for your home?"). |
+| HA1 | Free NJ Seller Checklist | 24 | H2 in a checklist ad | **Zero-price effect** on a tangible item. Final URL would be `/first-time-seller-checklist/`, so use it only in a separate ad or campaign. |
+| HA2 | NJ Transfer Fee and Exit Tax | 28 | H2 on the closing-costs URL | **Query match:** the words people type ("nj transfer tax calculator", "nj exit tax"). No "agent" wording. |
+| LA1 | Cash Sale or a Listing? Compare Both Ways to Sell Your NJ Home Side by Side | 75 | L5 | **Contrast and autonomy:** two options laid side by side, and the seller chooses. `/cash-offer/` compares a direct cash sale with a listing. Use it only with that final URL, in its own ad. |
 | LA2 | First Time Selling in NJ? Get the Free 3-Page Seller Checklist | 62 | L5 | **Foot in the door:** an email address is a smaller ask than a call. The checklist page says "3-page" and "free". Final URL would be `/first-time-seller-checklist/`, so use it only in a separate ad or campaign. |
-| DA1 | Real Broker, LLC, Licensed Real Estate Broker. Ask Steven Frato for a seller net sheet. | 87 | D1 if C1 is not confirmed | **Specific next step** instead of a promise about service. |
+| DA1 | Real Broker, LLC, Licensed Real Estate Broker. Steven Frato, REALTOR®. | 70 | D3 | **Authority (honest):** his NAR designation, used as Steven confirmed, uppercase with the ®. May catch "realtor" searches without using the word as a generic noun. |
 | DA2 | Real Broker, LLC, Licensed Real Estate Broker. Free NJ seller checklist from Steven Frato. | 90 | D4 | **Zero-price effect** on a tangible item. Same final-URL caveat as LA2. |
 
 ---
@@ -83,9 +85,10 @@ Four readers attacked the draft: a skeptical homeowner, NJ Real Estate Commissio
 | L "Check What Homes Near You Sold For..." | Homeowner, Google | Same overclaim, and "near you" promises street-level precision the page does not have. | L2 "Check Your Town's Recent Sale Prices..." |
 | L "...Read How the Exit Tax Works Before You List" | Homeowner | Reading is weak once the estimator exists. "Calculator" would overpromise: the estimator gives the 2% minimum, not the full figure. | L4 "Work Out the Exit Tax Minimum and Transfer Fee" |
 | D "See your town's sales. Text Steven Frato." | Homeowner | "Sales" repeats the overclaim; the text offer is unconfirmed. | D3 "Town-by-town sale prices, Steven Frato." |
-| D "Call or text Steven Frato directly." | NJ REC | 11:5-6.1(d) wants each phone number identified. Google does not allow a phone number in ad text, so the call asset carries the number; the description now names it as his cell. | D2 "Call or text Steven Frato's cell." |
+| D "Call or text Steven Frato directly." | NJ REC | 11:5-6.1(d) wants each phone number identified. Google does not allow a phone number in ad text, so the call asset carries the number; the description now names it as his cell. | D2 "Call Steven Frato's cell." ("or text" dropped: C2 rejected) |
 | All headlines | NJ REC | Headlines carry neither the brokerage nor Steven's name. Google can show headlines without a description, so the ad then relies on the **business name** shown beside it to carry "Real Broker, LLC". | Kept (Steven's name stays out of headlines, per the brief). Flagged as C5. |
-| "Agent" in H3 and L3 | NJ REC | A comment in `src/data/contact.ts` says the license type must read "Salesperson", not "agent". The site and CLAUDE.md use "real estate agent" as a description; the question is whether Real compliance accepts it in ads. | Kept, with HA2 and LA1 as "agent"-free swaps. Flagged as C4. |
+| "Agent" in the old H3 and L3 | NJ REC | A comment in `src/data/contact.ts` says the license type must read "Salesperson", not "agent". The site and CLAUDE.md use "real estate agent" as a description. | Both lines are gone (C1 to C3 rejected), so no line in the set says "agent" now. C4 only matters if a future line uses it. |
+| "Answers his own phone", "call or text", "same agent from call to close" | Steven | Steven rejected all three claims (C1 to C3), Dec 2026. | Replaced by H3, L3 and D1 (the net sheet lines) and D2 "Call Steven Frato's cell."; three new alternates written (HA1, LA1, DA1) and run through the same checks |
 | All | Fair Housing | Checked for people words (families, professionals, retirees, "safe", "quiet", schools). None found. Towns and counties are places, which is allowed. | No change needed |
 | All | Google policy | Checked for excessive capitals, repeated punctuation, "!" (none used), phone numbers in text, superlatives and unverifiable claims. "Free" is backed by the contact page. Housing category: copy names no protected group. | No change needed |
 | All | Homeowner | "Is this just another agent ad?" The set answers with checkable specifics (town figures, exit-tax minimum, his own cell) instead of adjectives. | No change needed |
@@ -104,10 +107,10 @@ Nothing below goes live until Steven says yes. If he says no, use the named alte
 
 | # | Claim | Lines | If not confirmed |
 |---|---|---|---|
-| C1 | Steven answers his own phone (no answering service or assistant picks up first) | D1, L3 | DA1 for D1; LA1 for L3 |
-| C2 | (609) 496-3330 takes **texts** as well as calls | D2, L3 | D2 becomes "Call Steven Frato's cell." (needs a recount); LA1 for L3 |
-| C3 | The same person handles the seller from first call to closing (no hand-off to a team or showing assistant) | H3, L3 | HA1 for H3; LA1 for L3 |
-| C4 | Real Broker's compliance team accepts "agent" in ad text (the license title is Salesperson; `src/data/contact.ts` reads 11:5-6.1(e) as naming the permitted terms) | H3, L3 | HA1/HA2 and LA1 contain no "agent" |
+| C1 | Steven answers his own phone | (was D1, L3) | **Rejected by Steven.** Removed |
+| C2 | (609) 496-3330 takes texts | (was D2, L3) | **Rejected by Steven.** D2 now says "Call Steven Frato's cell." |
+| C3 | Same person from first call to closing | (was H3, L3) | **Rejected by Steven.** Removed |
+| C4 | Real Broker's compliance team accepts "agent" in ad text (the license title is Salesperson; `src/data/contact.ts` reads 11:5-6.1(e) as naming the permitted terms) | None now | No line in the set uses "agent"; ask only if one is added |
 | C5 | The business name shown with the ad is "Real Broker, LLC" (or a form Real approves) and is set before launch, so an ad showing only headlines still names the brokerage first. Same open question as S1-Q2 for the Business Profile | All | Ask Real compliance; do not launch until answered |
 | C6 | Steven wants the town names in L1 (Moorestown, Cherry Hill, Princeton). Any served town works; keep one per county | L1 | Swap names and re-run the checker |
 | C7 | Final URL: `/home-value/` (default) or `/nj-seller-closing-costs/` | All | Either works; the line notes say which fit each |
@@ -134,7 +137,7 @@ The checker script enforces the items marked (script). The rest need a person.
 
 **How Steven is described**
 - [x] No "analyst", "data analyst", "data scientist", "numbers guy" (script)
-- [x] "REALTOR®" not used in this set (allowed as his designation; left out to keep lines short). Lowercase "realtor" never used (script)
+- [x] "REALTOR®" appears only in alternate DA1, uppercase with ® as his designation. Lowercase "realtor" never used (script)
 - [ ] Every Google auto-generated asset or suggestion is reviewed and turned off; Google's generator has called him "Data Analyst" before
 
 **Claims**
@@ -144,7 +147,7 @@ The checker script enforces the items marked (script). The rest need a person.
 - [x] No market labels (seller's, buyer's, balanced, hot market) (script)
 - [x] At most one "!" across the set; this set has none (script)
 - [x] No invented figures; the only number is "3-Page", which the checklist page states
-- [ ] C1 to C3 confirmed by Steven
+- [x] C1 to C3 answered by Steven (all rejected); no line makes those claims (check by hand: no "answers", "text" or "call to close")
 
 **Fair Housing**
 - [x] No people or demographic words (families, kids, singles, retirees, professionals, seniors, students, young, safe, quiet, schools, church) (script)
