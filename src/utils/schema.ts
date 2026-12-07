@@ -35,6 +35,12 @@ export function generateRealEstateAgentSchema() {
       name: 'Real Broker, LLC',
       url: 'https://www.onereal.com/',
     },
+    // Active NAR member (confirmed Dec 2026), so the REALTOR® designation is accurate.
+    memberOf: {
+      '@type': 'Organization',
+      name: 'National Association of REALTORS®',
+      url: 'https://www.nar.realtor/',
+    },
     telephone: '+1-609-496-3330',
     email: 'sf@stevenfrato.com',
     // Service-area business: no street address is published. A PostalAddress

@@ -3,8 +3,13 @@
  * NJ seller closing costs explainer: Realty Transfer Fee, the Graduated Percent
  * Fee on sales over $1M, and the nonresident "exit tax" (GIT/REP estimated payment).
  *
- * Static on purpose: no calculator. Every figure below comes from NJ Division of
- * Taxation pages and forms, checked December 2026:
+ * One small inline estimator (transfer fee, $1M+ fee, exit-tax floor) is the
+ * deliberate exception to the retired /tools/ calculators. Its rates live in
+ * src/utils/njSellerFees.ts, which also feeds the tables below, and
+ * `npm run test:estimator` checks it against the worked examples to the cent.
+ * The page reads fine without JavaScript: the estimator stays hidden.
+ * Every figure below comes from NJ Division of Taxation pages and forms,
+ * checked December 2026:
  *  - RTF rate tables: nj.gov/treasury/taxation/realty.shtml (last updated 11/30/26)
  *    and the official fee schedules feeschedunder350.pdf / feeschedover350.pdf.
  *    The worked examples were computed from the per-$500 rates and match the
@@ -19,6 +24,13 @@
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@utils/schema';
+import {
+  SCHEDULE_UNDER_350,
+  SCHEDULE_OVER_350,
+  GRADUATED_PERCENT_FEE,
+  estimateSellerFees,
+  formatCents,
+} from '@utils/njSellerFees';
 
 const title = 'NJ Exit Tax, Realty Transfer Fee & Seller Closing Costs (2026)';
 const description =
@@ -32,23 +44,19 @@ const usd = (n: number) =>
     maximumFractionDigits: 2,
   });
 
-// Official per-$500 rates (NJ Division of Taxation, realty.shtml).
-const scheduleUnder350 = [
-  { band: 'First $150,000', std: 2.0, reduced: 0.5 },
-  { band: '$150,000 to $200,000', std: 3.35, reduced: 1.25 },
-  { band: '$200,000 to $350,000', std: 3.9, reduced: 1.25 },
-];
-const scheduleOver350 = [
-  { band: 'First $150,000', std: 2.9, reduced: 1.4 },
-  { band: '$150,000 to $200,000', std: 4.25, reduced: 2.15 },
-  { band: '$200,000 to $550,000', std: 4.8, reduced: 2.15 },
-  { band: '$550,000 to $850,000', std: 5.3, reduced: 2.65 },
-  { band: '$850,000 to $1,000,000', std: 5.8, reduced: 3.15 },
-  { band: 'Above $1,000,000', std: 6.05, reduced: 3.4 },
-];
+// Official per-$500 rates (NJ Division of Taxation, realty.shtml), shared with
+// the estimator so the tables and the estimate can never disagree.
+const toTable = (b: (typeof SCHEDULE_OVER_350)[number]) => ({
+  band: b.band,
+  std: b.stdCents / 100,
+  reduced: b.reducedCents / 100,
+});
+const scheduleUnder350 = SCHEDULE_UNDER_350.map(toTable);
+const scheduleOver350 = SCHEDULE_OVER_350.map(toTable);
 
-// Worked examples. Computed from the rates above; each matches the official
-// fee schedule PDFs exactly.
+// Worked examples, as published in the official fee schedule PDFs. Kept as
+// literals on purpose: tests/closing-costs.test.ts checks the estimator
+// against these same figures.
 const examples = [
   { price: 300000, std: 1715, reduced: 525 },
   { price: 400000, std: 3215, reduced: 1495 },
@@ -56,13 +64,11 @@ const examples = [
   { price: 750000, std: 6775, reduced: 3200 },
 ];
 
-const gpfRates = [
-  { band: 'Over $1,000,000 up to $2,000,000', rate: '1%' },
-  { band: 'Over $2,000,000 up to $2,500,000', rate: '2%' },
-  { band: 'Over $2,500,000 up to $3,000,000', rate: '2.5%' },
-  { band: 'Over $3,000,000 up to $3,500,000', rate: '3%' },
-  { band: 'Over $3,500,000', rate: '3.5%' },
-];
+const gpfRates = GRADUATED_PERCENT_FEE.map((r) => ({ band: r.band, rate: `${r.percent}%` }));
+
+// The estimator's starting figures (a $400,000 sale, standard fee, resident).
+const ESTIMATE_DEFAULT_PRICE = 400000;
+const est0 = estimateSellerFees(ESTIMATE_DEFAULT_PRICE);
 
 const otherCosts = [
   {
@@ -159,6 +165,73 @@ const schema = [
           taxes and a town smoke/CO certificate. These vary, so get real quotes.
         </li>
       </ul>
+
+      <!-- Hidden until the script runs, so the page reads the same without JavaScript. -->
+      <div class="cc-est" id="estimator" data-estimator hidden>
+        <h3 class="cc-est-title">Estimate your transfer fee and exit tax</h3>
+        <form class="cc-est-form" data-est-form>
+          <div class="cc-est-field">
+            <label for="est-price">Sale price</label>
+            <div class="cc-est-price">
+              <span aria-hidden="true">$</span>
+              <input
+                id="est-price"
+                name="price"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                value={ESTIMATE_DEFAULT_PRICE.toLocaleString('en-US')}
+                aria-describedby="est-price-hint"
+              />
+            </div>
+            <p class="cc-est-hint" id="est-price-hint">Whole dollars, for example 425,000.</p>
+          </div>
+          <label class="cc-est-check">
+            <input type="checkbox" id="est-reduced" name="reduced" />
+            <span>
+              I qualify for the reduced fee
+              <small>62 or older, blind or disabled NJ resident selling the home you live in, or low and moderate income housing (Form RTF-1)</small>
+            </span>
+          </label>
+          <label class="cc-est-check">
+            <input type="checkbox" id="est-nonresident" name="nonresident" />
+            <span>
+              I am a nonresident seller
+              <small>Not a New Jersey resident at closing, including part-year residents</small>
+            </span>
+          </label>
+        </form>
+
+        <dl class="cc-est-results">
+          <div>
+            <dt>Realty Transfer Fee</dt>
+            <dd data-out="rtf">{formatCents(est0.rtfCents)}</dd>
+          </div>
+          <div data-row="gpf" hidden>
+            <dt>Graduated Percent Fee (over $1M)</dt>
+            <dd data-out="gpf">{formatCents(est0.gpfCents)}</dd>
+          </div>
+          <div>
+            <dt>Exit tax estimated payment, minimum</dt>
+            <dd data-out="exit">$0</dd>
+          </div>
+          <div class="cc-est-total">
+            <dt>Total of these items</dt>
+            <dd>
+              <output for="est-price est-reduced est-nonresident" data-out="total" aria-live="polite">
+                {formatCents(est0.totalCents)}
+              </output>
+            </dd>
+          </div>
+        </dl>
+        <p class="cc-est-note" data-out="note">
+          New Jersey residents make no exit-tax payment: they sign Form GIT/REP-3 instead.
+        </p>
+        <p class="cc-est-fine">
+          An estimate, not tax advice. It covers only the state fees above, using the Division of
+          Taxation rates on this page. Confirm the figures for your sale with your attorney or a CPA.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -418,8 +491,187 @@ const schema = [
   </section>
 </BaseLayout>
 
+<script>
+  import { estimateSellerFees, formatCents, EXIT_TAX_FLOOR_RATE, EXIT_TAX_GAIN_RATE } from '@utils/njSellerFees';
+  import { trackEvent } from '@utils/analytics';
+
+  const MAX_PRICE = 100_000_000;
+
+  function initEstimator() {
+    const root = document.querySelector<HTMLElement>('[data-estimator]');
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = '1';
+
+    const form = root.querySelector<HTMLFormElement>('[data-est-form]')!;
+    const price = form.querySelector<HTMLInputElement>('#est-price')!;
+    const reduced = form.querySelector<HTMLInputElement>('#est-reduced')!;
+    const nonresident = form.querySelector<HTMLInputElement>('#est-nonresident')!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const gpfRow = root.querySelector<HTMLElement>('[data-row="gpf"]')!;
+    let tracked = false;
+
+    const parsePrice = (raw: string) => {
+      const digits = raw.replace(/[^0-9.]/g, '');
+      const n = Math.round(Number.parseFloat(digits));
+      return Number.isFinite(n) && n > 0 ? Math.min(n, MAX_PRICE) : 0;
+    };
+
+    function render() {
+      const p = parsePrice(price.value);
+      const e = estimateSellerFees(p, { reduced: reduced.checked, nonresident: nonresident.checked });
+      const dash = '–';
+      out('rtf').textContent = p ? formatCents(e.rtfCents) : dash;
+      out('gpf').textContent = formatCents(e.gpfCents);
+      gpfRow.hidden = e.gpfCents === 0;
+      out('exit').textContent = !p ? dash : nonresident.checked ? `at least ${formatCents(e.exitTaxFloorCents)}` : '$0';
+      out('total').textContent = p ? formatCents(e.totalCents) : dash;
+
+      const notes: string[] = [];
+      if (nonresident.checked && p) {
+        // 10.75% of the gain exceeds 2% of the price once gain > price * 2 / 10.75.
+        const breakEven = Math.round((p * EXIT_TAX_FLOOR_RATE) / EXIT_TAX_GAIN_RATE);
+        notes.push(
+          `The payment is the larger of ${EXIT_TAX_FLOOR_RATE}% of the price or ${EXIT_TAX_GAIN_RATE}% of your gain, ` +
+            `so it is higher if your gain is over ${formatCents(breakEven * 100)}. It is a prepayment, credited when you ` +
+            'file your NJ-1040NR, and an exemption on Form GIT/REP-3 (such as a principal residence under IRC section 121) can remove it.',
+        );
+      } else {
+        notes.push('New Jersey residents make no exit-tax payment: they sign Form GIT/REP-3 instead.');
+      }
+      if (reduced.checked && nonresident.checked) {
+        notes.push(
+          'The reduced fee for sellers who are 62 or older, blind or disabled requires a New Jersey resident; only the low and moderate income housing exemption does not.',
+        );
+      }
+      out('note').textContent = notes.join(' ');
+    }
+
+    const onInput = () => {
+      render();
+      if (!tracked) {
+        tracked = true;
+        trackEvent('Engagement', 'Estimator', 'closing-costs');
+      }
+    };
+    form.addEventListener('input', onInput);
+    form.addEventListener('change', onInput);
+    form.addEventListener('submit', (ev) => ev.preventDefault());
+    price.addEventListener('blur', () => {
+      const p = parsePrice(price.value);
+      if (p) price.value = p.toLocaleString('en-US');
+    });
+
+    render();
+    root.hidden = false;
+  }
+
+  document.addEventListener('astro:page-load', initEstimator);
+</script>
+
 <style>
   .cc-body { max-width: 980px; }
+
+  .cc-est {
+    max-width: 760px;
+    margin: var(--space-8) auto 0;
+    padding: var(--space-6);
+    background: var(--surface-sunken);
+    border: 1px solid var(--rule);
+  }
+  .cc-est-title {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+  }
+  .cc-est-form { display: grid; gap: var(--space-4); }
+  .cc-est-field label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-family: var(--font-ui);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+  }
+  .cc-est-price {
+    display: flex;
+    align-items: center;
+    max-width: 280px;
+    background: var(--surface-page);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+  }
+  .cc-est-price span {
+    padding-left: var(--space-3);
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+  }
+  .cc-est-price input {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+  .cc-est-hint {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  .cc-est-check {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    font-family: var(--font-ui);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  .cc-est-check input {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.15rem;
+    accent-color: var(--accent);
+  }
+  .cc-est-check small {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .cc-est-results {
+    margin: var(--space-6) 0 0;
+    background: var(--surface-page);
+    border: 1px solid var(--rule);
+    font-family: var(--font-ui);
+    font-variant-numeric: tabular-nums;
+  }
+  .cc-est-results > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--rule);
+  }
+  .cc-est-results > div[hidden] { display: none; }
+  .cc-est-results > div:last-child { border-bottom: 0; }
+  .cc-est-results dt { color: var(--text-secondary); }
+  .cc-est-results dd { margin: 0; color: var(--text-primary); text-align: right; white-space: nowrap; }
+  .cc-est-total dt,
+  .cc-est-total dd { font-weight: var(--font-bold); color: var(--text-primary); }
+
+  .cc-est-note,
+  .cc-est-fine {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+  }
+  .cc-est-fine { color: var(--text-muted); }
 
   .cc-points {
     max-width: 760px;

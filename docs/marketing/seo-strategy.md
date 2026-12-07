@@ -130,12 +130,12 @@ Ordered by expected lead impact.
 |---|---|---|---|
 | **T1** | **Consolidate ZIP pages into town pages.** For each ZIP that maps to exactly one town, set `canonical` to the town URL and drop it from the sitemap, or 301 it. Keep ZIP pages only where a ZIP spans several towns and the page adds a comparison | M | Cuts the number of near-duplicate URLs Google has to evaluate (helps the 335 "discovered" pages), and concentrates signals on the town pages that actually rank. Update `CLAUDE.md`, which describes behaviour the code doesn't have |
 | T2 | **Data check: five ZIPs share an identical median sale price of $449,769** (08520 East Windsor, 08077, 08002 and 08034 Cherry Hill, 08035 Haddonfield), even though their other fields differ. 08035 also shows −25% YoY on 22 sales | S | It may be a real artefact of the 3-month rolling median, or a pipeline bug in `data/scripts/update-market-data.ts`. Wrong figures on a page that claims to give "local sales data" undermine trust and helpful-content signals. Verify before deepening those pages |
-| T3 | **Manahawkin (08050) is filed under `/market/burlington-county/`**, but it's in Ocean County (Stafford Twp) | S | Steven to decide: remove and 301 to the county hub, or move it if he serves it. Same check for thin military-base pages (Joint Base MDL, Fort Dix, Jobstown) |
+| T3 | **Manahawkin (08050) is filed under `/market/burlington-county/`**, but it's in Ocean County (Stafford Twp) | S | **Done (S4, Dec 2026):** removed (town mapping and the 08050 row in `zipcodes.json`); its URLs 301 to `/market/burlington-county/`. Same check for thin military-base pages (Joint Base MDL, Fort Dix, Jobstown) |
 | T4 | Add `lastmod` to the sitemap (the data update date for market pages, the git date for guides) | S | No URL has `lastmod` today. Bing and IndexNow use it, and it shows Google which pages actually changed |
 | T5 | In GSC, start **Validate fix** on "Not found (404)" and "Page with redirect"; resubmit `sitemap-index.xml` | XS | Steven, in the GSC UI |
 | T6 | The 12 live crawled-not-indexed pages: add a unique local paragraph and FAQ to each town page (see 4.2), or noindex the ones that are too small to have real data (fewer than 10 sales) | M | Thin pages hold back how Google rates the whole site |
 | T7 | Run `npm run indexnow` after this branch deploys (titles changed on about 110 pages) | XS | Per `CLAUDE.md` |
-| T8 | Contact page FAQ still says "find a good realtor" and "licensed NJ realtor" | XS | Left as is because it targets the "realtor" query. Change it if Steven isn't a NAR member (question Q1) |
+| T8 | Contact page FAQ still says "find a good realtor" and "licensed NJ realtor" | XS | **Done (S4):** Steven is a NAR member; the FAQ now says "real estate agent" and uses "Steven Frato, REALTOR®" as his designation |
 
 ---
 
@@ -320,9 +320,9 @@ and top landing page per lead.
 
 ## 10. Questions for Steven
 
-- **Q1.** Is Steven a NAR member (allowed to use "REALTOR®")? The site no longer uses "Realtor" to describe
+- **Q1.** Is Steven a NAR member (allowed to use "REALTOR®")? **Answered: yes (Dec 2026); used as his designation in S4.** The site no longer uses "Realtor" to describe
   him in titles. The contact FAQ still uses it as a search phrase.
 - **Q2.** How does Real Broker want the brokerage shown on Google Business Profile and other citation sites, given
   11:5-6.1(b)1 (brokerage more prominent than the salesperson)? Ask Real's compliance team before creating the profile.
-- **Q3.** Manahawkin page: keep (does he serve Ocean County?) or remove?
-- **Q4.** An inline transfer-fee / exit-tax estimator on the closing-costs guide: yes or no?
+- **Q3.** Manahawkin page: keep (does he serve Ocean County?) or remove? **Answered: remove (done in S4).**
+- **Q4.** An inline transfer-fee / exit-tax estimator on the closing-costs guide: yes or no? **Answered: yes, one (done in S4).**

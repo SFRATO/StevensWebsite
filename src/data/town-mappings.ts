@@ -32,7 +32,6 @@ export const serviceAreas: ServiceAreas = {
     { name: 'Joint Base MDL', zipcode: '08641' },
     { name: 'Juliustown', zipcode: '08042' },
     { name: 'Lumberton', zipcode: '08048' },
-    { name: 'Manahawkin', zipcode: '08050' },
     { name: 'Maple Shade', zipcode: '08052' },
     { name: 'Marlton', zipcode: '08053' },
     { name: 'Medford', zipcode: '08055' },

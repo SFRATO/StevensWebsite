@@ -637,9 +637,21 @@
   to = "/market/burlington-county/lumberton/"
   status = 301
 
+# Manahawkin (08050) is in Ocean County and was misfiled under Burlington; removed
+# Dec 2026. Every old URL goes straight to the county hub (no chains).
 [[redirects]]
   from = "/market/Manahawkin/"
-  to = "/market/burlington-county/manahawkin/"
+  to = "/market/burlington-county/"
+  status = 301
+
+[[redirects]]
+  from = "/market/burlington-county/manahawkin/"
+  to = "/market/burlington-county/"
+  status = 301
+
+[[redirects]]
+  from = "/market/08050/"
+  to = "/market/burlington-county/"
   status = 301
 
 [[redirects]]
@@ -1202,7 +1214,7 @@
 
 [[redirects]]
   from = "/home-value/manahawkin/"
-  to = "/market/burlington-county/manahawkin/"
+  to = "/market/burlington-county/"
   status = 301
 
 [[redirects]]
