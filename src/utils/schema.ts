@@ -12,6 +12,26 @@
  * address in generateListingSchema(), which is a different thing entirely.
  */
 
+/** The three counties served. Counties are AdministrativeArea, not City. */
+const AREA_SERVED = ['Burlington County', 'Mercer County', 'Camden County'].map((name) => ({
+  '@type': 'AdministrativeArea',
+  name: `${name}, NJ`,
+  containedInPlace: { '@type': 'State', name: 'New Jersey' },
+}));
+
+/**
+ * Profiles that are Steven's own and already linked from the site (Footer,
+ * first-time-seller-checklist). Add a Google Business Profile or Zillow/
+ * Realtor.com agent profile here only once it exists and is his.
+ */
+const SAME_AS = [
+  'https://www.linkedin.com/in/steven-frato/',
+  'https://www.instagram.com/steven_frato_realestate/',
+];
+
+/** Stable entity id so every page's schema points at one Steven Frato. */
+export const AGENT_ID = 'https://www.stevenfrato.com/#agent';
+
 /**
  * Generate RealEstateAgent schema
  */
@@ -19,8 +39,22 @@ export function generateRealEstateAgentSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'RealEstateAgent',
+    '@id': AGENT_ID,
     name: 'Steven Frato',
+    description:
+      'Steven Frato is a New Jersey real estate agent (Real Estate Salesperson, NJ License #2567370) with Real Broker, LLC, Licensed Real Estate Broker, serving Burlington, Mercer and Camden Counties.',
     image: 'https://www.stevenfrato.com/images/headshot-2026.jpg',
+    // The licence is already disclosed on every page (N.J.A.C. 11:5-6.1).
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'license',
+      name: 'New Jersey Real Estate Salesperson License',
+      identifier: '2567370',
+      recognizedBy: {
+        '@type': 'GovernmentOrganization',
+        name: 'New Jersey Real Estate Commission',
+      },
+    },
     // Steven is a salesperson licensed through Real Broker, LLC. Declaring the
     // brokerage in structured data mirrors what N.J.A.C. 11:5-6.1(b) requires
     // on the visible page, and gives search engines the affiliation explicitly
@@ -47,27 +81,11 @@ export function generateRealEstateAgentSchema() {
       postalCode: '08505',
       addressCountry: 'US',
     },
-    areaServed: [
-      {
-        '@type': 'City',
-        name: 'Burlington County, NJ',
-      },
-      {
-        '@type': 'City',
-        name: 'Mercer County, NJ',
-      },
-      {
-        '@type': 'City',
-        name: 'Camden County, NJ',
-      },
-    ],
+    areaServed: AREA_SERVED,
     priceRange: '$$',
     knowsAbout: ['Residential Real Estate', 'First-Time Homebuyers', 'Property Investment'],
     url: 'https://www.stevenfrato.com',
-    sameAs: [
-      'https://www.linkedin.com/in/steven-frato/',
-      // Add Facebook, Instagram, etc. when available
-    ],
+    sameAs: SAME_AS,
   };
 }
 
@@ -105,16 +123,10 @@ export function generateLocalBusinessSchema() {
       postalCode: '08505',
       addressCountry: 'US',
     },
-    areaServed: [
-      { '@type': 'City', name: 'Burlington County, NJ' },
-      { '@type': 'City', name: 'Mercer County, NJ' },
-      { '@type': 'City', name: 'Camden County, NJ' },
-    ],
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '40.0583',
-      longitude: '-74.4057',
-    },
+    areaServed: AREA_SERVED,
+    // No geo point: Steven is a service-area agent with no office, and the
+    // coordinates that used to sit here (40.0583, -74.4057) were in Ocean
+    // County, outside every county he serves.
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -129,9 +141,7 @@ export function generateLocalBusinessSchema() {
         closes: '16:00',
       },
     ],
-    sameAs: [
-      'https://www.linkedin.com/in/steven-frato/',
-    ],
+    sameAs: SAME_AS,
   };
 }
 
@@ -211,7 +221,15 @@ export function generateMarketDataSchema(data: {
   medianPrice: number | null;
   priceChange: number | null;
   inventory: number | null;
+  /**
+   * Canonical page URL. Required for town pages: deriving it from `location`
+   * produced /market/Moorestown/-style URLs that do not exist (hence the
+   * /market/<Town>/ redirects in netlify.toml).
+   */
+  url?: string;
 }) {
+  const derivedUrl = `https://www.stevenfrato.com/market/${data.locationType === 'county' ? data.location.toLowerCase().replace(/\s+/g, '-') : data.location}/`;
+  const pageUrl = data.url ?? derivedUrl;
   return {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
@@ -223,28 +241,31 @@ export function generateMarketDataSchema(data: {
       `${data.location} home prices`,
       `${data.location} homes for sale`,
     ],
-    url: `https://www.stevenfrato.com/market/${data.locationType === 'county' ? data.location.toLowerCase().replace(/\s+/g, '-') : data.location}/`,
+    url: pageUrl,
     // No dateModified: the site deliberately never publishes a data date, in
     // structured data or anywhere else. Trade-off: gives up the recency signal
     // Google uses on these pages. Reversible in one line.
+    // No geo point: one fixed central-NJ coordinate was attached to every
+    // county, town and ZIP, which was wrong for all but one of them.
     spatialCoverage: {
       '@type': 'Place',
       name: `${data.location}, ${data.state}`,
-      geo: {
-        '@type': 'GeoCoordinates',
-        // Central NJ coordinates
-        latitude: '40.2171',
-        longitude: '-74.7429',
-      },
+    },
+    // Where the figures come from (see src/data/dataSource.ts).
+    isBasedOn: {
+      '@type': 'Dataset',
+      name: 'Redfin Data Center',
+      url: 'https://www.redfin.com/news/data-center/',
     },
     creator: {
       '@type': 'RealEstateAgent',
+      '@id': AGENT_ID,
       name: 'Steven Frato',
       url: 'https://www.stevenfrato.com',
     },
     distribution: {
       '@type': 'DataDownload',
-      contentUrl: `https://www.stevenfrato.com/market/${data.locationType === 'county' ? data.location.toLowerCase().replace(/\s+/g, '-') : data.location}/`,
+      contentUrl: pageUrl,
       encodingFormat: 'text/html',
     },
     variableMeasured: [
@@ -344,7 +365,7 @@ export function generateWebsiteSchema() {
     '@type': 'WebSite',
     name: 'Steven Frato — NJ Real Estate',
     url: 'https://www.stevenfrato.com',
-    description: 'NJ real estate market data, free calculators, and expert guidance for buyers and sellers in Burlington, Mercer, and Camden Counties.',
+    description: 'NJ real estate market figures by county, town and ZIP code, plus guides for buyers and sellers in Burlington, Mercer and Camden Counties, from real estate agent Steven Frato of Real Broker, LLC.',
     potentialAction: {
       '@type': 'SearchAction',
       target: {
