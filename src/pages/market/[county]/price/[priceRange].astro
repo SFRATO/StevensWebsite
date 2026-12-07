@@ -8,6 +8,7 @@ import MarketReportForm from '@components/MarketReportForm.astro';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@utils/schema';
 import { getTownSlug, getTownNameByZipcode } from '../../../../data/town-mappings';
 import zipcodesData from '../../../../../data/processed/zipcodes.json';
+import { commonDataPeriodLabel } from '../../../../data/dataSource';
 
 interface ZipData {
   zipcode: string;
@@ -73,6 +74,7 @@ const { countyName, countySlug, tier, qualifying: rawQualifying } = Astro.props 
 };
 
 const qualifying = rawQualifying.toSorted((a, b) => (a.median_sale_price ?? 0) - (b.median_sale_price ?? 0));
+const dataPeriod = commonDataPeriodLabel(qualifying);
 
 const fmtCurrency = (v: number | null) =>
   v === null ? 'N/A' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
@@ -118,6 +120,7 @@ const schema = [
       </nav>
       <h1>Homes {tier.label} in {countyName}, NJ</h1>
       <p class="hero-sub">{qualifying.length} areas in {countyName} with median sale prices {tier.label.toLowerCase()}. Data from recent local transactions, updated monthly.</p>
+      {dataPeriod && <p class="data-period">{dataPeriod}</p>}
     </div>
   </section>
 

@@ -16,7 +16,7 @@ import { comparisonPairs } from '../../data/comparisons';
 // Import market data
 import countiesData from '../../../data/processed/counties.json';
 import zipcodesData from '../../../data/processed/zipcodes.json';
-import { DATA_FRESHNESS } from '../../data/dataSource';
+import { DATA_FRESHNESS, dataPeriodLabel, dataPeriodSchema } from '../../data/dataSource';
 
 interface CountyData {
   region: string;
@@ -122,7 +122,9 @@ const marketDataSchema = generateMarketDataSchema({
   medianPrice: county.median_sale_price,
   priceChange: county.median_sale_price_yoy,
   inventory: county.inventory,
+  ...dataPeriodSchema(county),
 });
+const dataPeriod = dataPeriodLabel(county);
 
 // County-level FAQs targeting "[county] house prices" queries
 const yoyText = county.median_sale_price_yoy !== null
@@ -164,6 +166,7 @@ const description = `${county.region} house prices: median ${formatCurrency(coun
     subtitle={`Comprehensive market data and trends for home sellers in ${county.region}, New Jersey.`}
     location={`${county.region}, NJ`}
     lastUpdated={DATA_FRESHNESS}
+    dataPeriod={dataPeriod}
   />
 
   <!-- Breadcrumb Navigation -->

@@ -96,6 +96,13 @@ netlify/functions/  # Serverless functions for form handling
 **Canonical host is `https://www.stevenfrato.com`.** Netlify's primary domain is www and the bare
 domain 301s to it, so `site`, canonicals, schema URLs and `robots.txt` must all use www.
 
+**Data period:** market pages show the period the figures cover ("Redfin figures through
+October 2026" for counties, "Redfin sales, August–October 2026" for ZIPs/towns) and the Dataset
+schema carries `temporalCoverage` and `dateModified`. All of it comes from `period_end`,
+`period_months` and `last_updated` via `src/data/dataSource.ts`, and is omitted when missing.
+Steven reversed the old "never show a data date" rule in Dec 2026. Schema has no
+`openingHours`/`priceRange`: he works by appointment as a service-area agent.
+
 **Market labels** come only from `src/utils/marketType.ts`: under 4 months of supply is a
 seller's market, 4 to 6 balanced, over 6 buyer's. Fewer than 10 sales or no supply figure is
 `unknown`: never fall back to "balanced". `market_type` is null in Supabase for these.

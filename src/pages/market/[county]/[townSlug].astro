@@ -28,7 +28,7 @@ import { getTownLocal } from '../../../data/town-local';
 
 import zipcodesData from '../../../../data/processed/zipcodes.json';
 import countiesData from '../../../../data/processed/counties.json';
-import { DATA_FRESHNESS } from '../../../data/dataSource';
+import { DATA_FRESHNESS, dataPeriodLabel, dataPeriodSchema } from '../../../data/dataSource';
 
 interface ZipData {
   zipcode: string;
@@ -198,6 +198,7 @@ const schema = [
     medianPrice: zipData.median_sale_price,
     priceChange: zipData.median_sale_price_yoy,
     inventory: zipData.inventory,
+    ...dataPeriodSchema(zipData),
   })] : []),
 ];
 ---
@@ -217,6 +218,7 @@ const schema = [
         medianPrice={zipData.median_sale_price}
         medianDom={zipData.median_dom}
         lastUpdated={DATA_FRESHNESS}
+        dataPeriod={dataPeriodLabel(zipData)}
       />
 
       <div class="container" style="padding-top: var(--space-4);">
