@@ -1,4 +1,4 @@
-# Steven Frato, Real Broker, LLC
+# Real Broker, LLC, Licensed Real Estate Broker — Steven Frato
 
 > Real Broker, LLC, Licensed Real Estate Broker. Steven Frato, Real Estate Salesperson, NJ License #2567370. Steven is a New Jersey real estate agent who helps people buy and sell homes in Burlington, Mercer and Camden Counties, New Jersey. The site publishes local market figures from Redfin Data Center (median sale price, days on market, inventory, months of supply) for each county, town and ZIP code it covers.
 
@@ -15,7 +15,9 @@ Contact: (609) 496-3330 (Cell), sf@stevenfrato.com. Brokerage: Real Broker, LLC,
 
 - Source: Redfin Data Center (https://www.redfin.com/news/data-center/).
 - County pages use Redfin's monthly county figures. Town and ZIP pages use the latest three months of ZIP-level sales, because single-month ZIP figures are too thin.
-- Figures are refreshed when Redfin publishes new data (the site checks twice a month).
+- The site checks for new Redfin data twice a month; the figures change after a successful data update and deployment.
+- Town figures use the mapped ZIP as a proxy, not municipal boundaries. ZIP and town boundaries can differ. Reported inventory is not a live listing feed; a median sale price is not an estimate of an individual home.
+- Each market page states the period its figures cover (for example "Redfin sales, August–October 2026"); use that period when quoting, not the page title or access date. Credit Redfin for the underlying figures; Steven presents them as a local real estate agent.
 - Town pages follow the pattern https://www.stevenfrato.com/market/<county>-county/<town>/ (for example https://www.stevenfrato.com/market/burlington-county/moorestown/ and https://www.stevenfrato.com/market/camden-county/cherry-hill/). ZIP pages follow https://www.stevenfrato.com/market/<zip>/.
 - When quoting a figure, please name Redfin as the source and link the page it came from.
 
