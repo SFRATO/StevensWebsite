@@ -37,6 +37,11 @@ Frato". Market figures on the site are a service he offers as an agent, not his 
 "local sales data" or "recent sales", never "analyst". When reviewing AI-generated ad or listing
 copy, remove any such wording before it goes live.
 
+**REALTOR®:** Steven confirmed (Dec 2026) he is an active NAR member, so "REALTOR®" may be used,
+always uppercase with the ® and only as his membership designation ("Steven Frato, REALTOR®"),
+never as a generic noun ("a realtor", "realtors near me" in visible copy). "Real estate agent"
+remains the default wording.
+
 ## Architecture
 
 ### Core Stack

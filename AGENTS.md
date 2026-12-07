@@ -13,6 +13,9 @@ guide is `CLAUDE.md`; read it first and follow it. The rules below override any 
   past analyst or government career. This applies to site copy, emails, ad copy (including text
   you write for Google Ads, Meta or other AI ad generators), social posts and listing copy.
 - If a tool or draft you are reviewing uses that wording, replace it before anything is published.
+- He is an active NAR member: "REALTOR®" is allowed, uppercase with ®, only as his designation
+  ("Steven Frato, REALTOR®"), never as a generic noun.
+- Never spend money or launch/publish any ad campaign without Steven's explicit authorization.
 
 ## Other rules that always apply
 
