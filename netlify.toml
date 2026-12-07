@@ -63,6 +63,11 @@
   status = 301
 
 [[redirects]]
+  from = "/tools/proceeds-calculator/*"
+  to = "/nj-seller-closing-costs/"
+  status = 301
+
+[[redirects]]
   from = "/tools/*"
   to = "/market/"
   status = 301
@@ -1107,6 +1112,443 @@
   to = "/market/"
   status = 301
 
+
+# Town home-value pages folded into the market town pages (duplicate content).
+# /home-value/[town]/ -> /market/[county]/[town]/. Generated from src/data/town-mappings.ts.
+[[redirects]]
+  from = "/home-value/beverly/"
+  to = "/market/burlington-county/beverly/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/bordentown/"
+  to = "/market/burlington-county/bordentown/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/browns-mills/"
+  to = "/market/burlington-county/browns-mills/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/burlington/"
+  to = "/market/burlington-county/burlington/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/cinnaminson/"
+  to = "/market/burlington-county/cinnaminson/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/columbus/"
+  to = "/market/burlington-county/columbus/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/delran/"
+  to = "/market/burlington-county/delran/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/eastampton/"
+  to = "/market/burlington-county/eastampton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/edgewater-park/"
+  to = "/market/burlington-county/edgewater-park/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/evesham/"
+  to = "/market/burlington-county/evesham/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/florence/"
+  to = "/market/burlington-county/florence/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/fort-dix/"
+  to = "/market/burlington-county/fort-dix/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/hainesport/"
+  to = "/market/burlington-county/hainesport/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/jobstown/"
+  to = "/market/burlington-county/jobstown/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/joint-base-mdl/"
+  to = "/market/burlington-county/joint-base-mdl/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/juliustown/"
+  to = "/market/burlington-county/juliustown/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/lumberton/"
+  to = "/market/burlington-county/lumberton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/manahawkin/"
+  to = "/market/burlington-county/manahawkin/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/maple-shade/"
+  to = "/market/burlington-county/maple-shade/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/marlton/"
+  to = "/market/burlington-county/marlton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/medford/"
+  to = "/market/burlington-county/medford/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/medford-lakes/"
+  to = "/market/burlington-county/medford-lakes/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/moorestown/"
+  to = "/market/burlington-county/moorestown/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/mount-holly/"
+  to = "/market/burlington-county/mount-holly/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/mount-laurel/"
+  to = "/market/burlington-county/mount-laurel/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/new-lisbon/"
+  to = "/market/burlington-county/new-lisbon/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/palmyra/"
+  to = "/market/burlington-county/palmyra/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/pemberton/"
+  to = "/market/burlington-county/pemberton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/rancocas/"
+  to = "/market/burlington-county/rancocas/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/riverside/"
+  to = "/market/burlington-county/riverside/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/riverton/"
+  to = "/market/burlington-county/riverton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/roebling/"
+  to = "/market/burlington-county/roebling/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/shamong/"
+  to = "/market/burlington-county/shamong/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/southampton/"
+  to = "/market/burlington-county/southampton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/tabernacle/"
+  to = "/market/burlington-county/tabernacle/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/westampton/"
+  to = "/market/burlington-county/westampton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/willingboro/"
+  to = "/market/burlington-county/willingboro/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/woodland-township/"
+  to = "/market/burlington-county/woodland-township/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/wrightstown/"
+  to = "/market/burlington-county/wrightstown/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/atco/"
+  to = "/market/camden-county/atco/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/audubon/"
+  to = "/market/camden-county/audubon/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/barrington/"
+  to = "/market/camden-county/barrington/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/bellmawr/"
+  to = "/market/camden-county/bellmawr/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/berlin/"
+  to = "/market/camden-county/berlin/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/blackwood/"
+  to = "/market/camden-county/blackwood/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/camden/"
+  to = "/market/camden-county/camden/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/cherry-hill/"
+  to = "/market/camden-county/cherry-hill/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/clementon/"
+  to = "/market/camden-county/clementon/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/collingswood/"
+  to = "/market/camden-county/collingswood/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/gibbsboro/"
+  to = "/market/camden-county/gibbsboro/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/glendora/"
+  to = "/market/camden-county/glendora/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/gloucester-city/"
+  to = "/market/camden-county/gloucester-city/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/haddon-heights/"
+  to = "/market/camden-county/haddon-heights/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/haddon-township/"
+  to = "/market/camden-county/haddon-township/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/haddonfield/"
+  to = "/market/camden-county/haddonfield/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/laurel-springs/"
+  to = "/market/camden-county/laurel-springs/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/lawnside/"
+  to = "/market/camden-county/lawnside/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/lindenwold/"
+  to = "/market/camden-county/lindenwold/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/magnolia/"
+  to = "/market/camden-county/magnolia/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/merchantville/"
+  to = "/market/camden-county/merchantville/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/mount-ephraim/"
+  to = "/market/camden-county/mount-ephraim/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/oaklyn/"
+  to = "/market/camden-county/oaklyn/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/pennsauken/"
+  to = "/market/camden-county/pennsauken/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/pine-hill/"
+  to = "/market/camden-county/pine-hill/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/runnemede/"
+  to = "/market/camden-county/runnemede/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/sicklerville/"
+  to = "/market/camden-county/sicklerville/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/somerdale/"
+  to = "/market/camden-county/somerdale/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/stratford/"
+  to = "/market/camden-county/stratford/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/voorhees/"
+  to = "/market/camden-county/voorhees/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/waterford-works/"
+  to = "/market/camden-county/waterford-works/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/west-berlin/"
+  to = "/market/camden-county/west-berlin/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/cream-ridge/"
+  to = "/market/mercer-county/cream-ridge/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/east-windsor/"
+  to = "/market/mercer-county/east-windsor/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/ewing/"
+  to = "/market/mercer-county/ewing/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/hamilton/"
+  to = "/market/mercer-county/hamilton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/hamilton-square/"
+  to = "/market/mercer-county/hamilton-square/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/hightstown/"
+  to = "/market/mercer-county/hightstown/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/lawrence/"
+  to = "/market/mercer-county/lawrence/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/mercerville/"
+  to = "/market/mercer-county/mercerville/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/pennington/"
+  to = "/market/mercer-county/pennington/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/princeton/"
+  to = "/market/mercer-county/princeton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/princeton-junction/"
+  to = "/market/mercer-county/princeton-junction/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/robbinsville/"
+  to = "/market/mercer-county/robbinsville/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/titusville/"
+  to = "/market/mercer-county/titusville/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/trenton/"
+  to = "/market/mercer-county/trenton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/west-trenton/"
+  to = "/market/mercer-county/west-trenton/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value/west-windsor/"
+  to = "/market/mercer-county/west-windsor/"
+  status = 301
 
 # Per-lead on-site activity beacons (src/utils/leadActivity.ts)
 [[redirects]]

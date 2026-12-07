@@ -25,8 +25,10 @@
  *     never fire.
  *   - Figures come from the bundled zipcodes.json, like the drip.
  *   - Emails are the React templates in src/emails/templates/behavior.tsx.
- *   - The home-value link uses the site's own town slug, and falls back to
- *     /home-value/ for a town the site has no page for, instead of a 404.
+ *   - The home-value link goes to the town's market page
+ *     (/market/[county]/[town]/, which carries the home-value figures; the old
+ *     /home-value/[town]/ pages 301 there), and falls back to the /home-value/
+ *     hub for a town the site has no page for, instead of a 404.
  */
 import { createElement } from "react";
 import { render } from "@react-email/components";
@@ -240,9 +242,16 @@ function snapshot(zipcode: string | null): MarketSnapshot | undefined {
   };
 }
 
-const knownTowns = new Set(getAllTowns().map((t) => t.name.toLowerCase()));
-export const homeValueUrl = (town: string | null) =>
-  town && knownTowns.has(town.toLowerCase()) ? `${SITE_URL}/home-value/${getTownSlug(town)}/` : `${SITE_URL}/home-value/`;
+// Town name (lowercased) -> market page path. First county wins, as on the site.
+const townPaths = new Map<string, string>();
+for (const t of getAllTowns()) {
+  const key = t.name.toLowerCase();
+  if (!townPaths.has(key)) townPaths.set(key, `/market/${t.county.toLowerCase().replace(/\s+/g, "-")}/${getTownSlug(t.name)}/`);
+}
+export const homeValueUrl = (town: string | null) => {
+  const path = town ? townPaths.get(town.toLowerCase()) : undefined;
+  return path ? `${SITE_URL}${path}` : `${SITE_URL}/home-value/`;
+};
 
 export async function renderLeadEmail(match: Match, unsubscribeUrl: string): Promise<Rendered | null> {
   const props = {

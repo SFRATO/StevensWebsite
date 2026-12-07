@@ -66,6 +66,12 @@ netlify/functions/  # Serverless functions for form handling
    its checks pass. If a download fails, check `redfin_data_center/index.json` for new paths.
 2. **Page generation**: Astro reads the JSON at build time.
 3. **Schedule**: `.github/workflows/update-market-data.yml` runs on the 8th and 18th.
+4. **IndexNow**: `npm run indexnow` submits every sitemap URL to Bing/IndexNow. The key file is
+   `public/<key>.txt` (public by design); the workflow runs it after each data deploy. Run it by
+   hand after a deploy that adds or moves pages.
+
+**Canonical host is `https://www.stevenfrato.com`.** Netlify's primary domain is www and the bare
+domain 301s to it, so `site`, canonicals, schema URLs and `robots.txt` must all use www.
 
 **Market labels** come only from `src/utils/marketType.ts`: under 4 months of supply is a
 seller's market, 4 to 6 balanced, over 6 buyer's. Fewer than 10 sales or no supply figure is
@@ -430,8 +436,7 @@ Matomo is loaded site-wide via the **Matomo Tag Manager** container snippet in `
 | `/market/[county]/[townSlug]/` | ~87 | **Primary SEO targets** — town-name queries |
 | `/market/[county]/price/[priceRange]/` | ~12 | Buyer-intent price-range pages |
 | `/market/[county]/compare/[pair]/` | 14 | Decision-stage comparison pages |
-| `/home-value/[townSlug]/` | ~87 | Seller-intent town pages (figures and FAQs; no form since the CMA offer was dropped) |
-| `/home-value/` | 1 | Hub page listing all towns |
+| `/home-value/` | 1 | Hub listing every town's median price; cards link to the market town pages |
 | `/moving-to/[townSlug]/` | 15 | Informational moving guides |
 | `/moving-to/` | 1 | Moving guides hub |
 | Static pages | ~8 | Home, about, contact, areas, market hub, listings, thank-you, privacy |
@@ -441,7 +446,9 @@ Matomo is loaded site-wide via the **Matomo Tag Manager** container snippet in `
 - `src/data/comparisons.ts` — 14 hand-curated town comparison pairs
 - `src/data/town-guides.ts` — content for 15 moving guide towns
 
-**Retired (Dec 2026):** the free tools (`/tools/*`) and the Middlesex County pages. Their old URLs
+**Retired (Dec 2026):** the free tools (`/tools/*`), the Middlesex County pages, and the
+`/home-value/<town>/` pages (folded into the market town pages, whose FAQ now answers "what is my
+home worth"; they duplicated them and Google wasn't indexing them). Their old URLs
 301 in `netlify.toml`. Camden County replaced Middlesex as the third county.
 
 ## Gotchas

@@ -17,6 +17,7 @@
     "listing:publish": "curl -fsS -X POST \"$NETLIFY_BUILD_HOOK\" && echo 'Build triggered — live in ~2 min.'",
     "listing:import": "tsx data/scripts/import-mls.ts",
     "listing:photos": "tsx data/scripts/upload-listing-photos.ts",
+    "indexnow": "node scripts/indexnow.mjs",
     "test:backend": "node tests/backend/build.mjs && node tests/backend/intake.test.mjs && node tests/backend/drip.test.mjs && node tests/backend/parity.test.mjs && node tests/backend/behavior.test.mjs && node tests/backend/lifecycle.test.mjs && node tests/backend/weekly.test.mjs"
   },
   "dependencies": {

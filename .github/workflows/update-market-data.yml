@@ -77,6 +77,25 @@ jobs:
             https://www.stevenfrato.com/.netlify/functions/sync-zipcode-data \
             -H "X-Sync-Secret: $SYNC_SECRET"
 
+      # Tell Bing and the other IndexNow engines about every page in the live
+      # sitemap. IndexNow verifies the key by fetching public/<key>.txt from the
+      # site, so wait until the deploy serves it, plus a margin for the new build
+      # to go live. The key is public by design; no secret needed. A failure here
+      # must not open a "market data update failed" issue, hence continue-on-error.
+      # Running the workflow by hand always submits, even with no data change.
+      - name: Submit URLs to IndexNow
+        if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          KEY_FILE=$(ls public | grep -E '^[0-9a-f]{32}\.txt$' | head -n1)
+          for i in $(seq 1 40); do
+            if curl -fsS "https://www.stevenfrato.com/$KEY_FILE" -o /dev/null; then break; fi
+            echo "Key file not live yet ($i/40), waiting 30s"
+            sleep 30
+          done
+          if [ "${{ steps.changes.outputs.changed }}" = "true" ]; then sleep 300; fi
+          node scripts/indexnow.mjs
+
   notify-on-failure:
     needs: update-data
     runs-on: ubuntu-latest

@@ -133,7 +133,7 @@ const sample: BaseProps = {
   town: "Moorestown",
   market: { medianPrice: "$727,127", priceChange: "+3.1%", daysOnMarket: "21", inventory: 40 },
 };
-TownRepeatEmail.PreviewProps = { ...sample, ctaUrl: "https://stevenfrato.com/home-value/moorestown/" };
+TownRepeatEmail.PreviewProps = { ...sample, ctaUrl: "https://stevenfrato.com/market/burlington-county/moorestown/" };
 ToolFollowupEmail.PreviewProps = { ...sample, toolName: "net proceeds", contactUrl: "https://stevenfrato.com/contact/" };
 DormantReturnEmail.PreviewProps = sample;
 

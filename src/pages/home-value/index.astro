@@ -1,7 +1,8 @@
 ---
 /**
  * Home Value Hub — /home-value/
- * Directory of all town-level home value pages.
+ * Directory of towns; each card links to the town's market page
+ * (/market/[county]/[town]/), which carries the home-value figures and FAQs.
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { generateBreadcrumbSchema } from '@utils/schema';
@@ -70,7 +71,7 @@ const currentYear = new Date().getFullYear();
           </h3>
           <div class="towns-grid">
             {towns.map((town) => (
-              <a href={`/home-value/${town.slug}/`} class="town-card">
+              <a href={`/market/${county.toLowerCase().replace(/\s+/g, '-')}/${town.slug}/`} class="town-card">
                 <span class="town-name">{town.name}</span>
                 {town.median_sale_price && (
                   <span class="town-price">{fmtCurrency(town.median_sale_price)}</span>

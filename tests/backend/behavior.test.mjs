@@ -89,7 +89,7 @@ check("phone labelled Cell; no retired gold", leadMail.every((m) => !/C99C33|8A6
 const townMail = leadMail.find((m) => m.subject === "Still watching Moorestown?");
 const z = (await import("../../data/processed/zipcodes.json", { with: { type: "json" } })).default.find((x) => x.zipcode === "08057");
 const price = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(z.median_sale_price);
-check(`figures from the bundled data (${price}), link to a real town page`, townMail?.html.includes(price) && townMail.html.includes("/home-value/moorestown/"));
+check(`figures from the bundled data (${price}), link to a real town page`, townMail?.html.includes(price) && townMail.html.includes("/market/burlington-county/moorestown/"));
 check("each lead email has a working unsubscribe link", leadMail.every((m) => /unsubscribe\?token=[\w-]+\.[\w-]+/.test(m.html)));
 
 console.log("\n# fixes");

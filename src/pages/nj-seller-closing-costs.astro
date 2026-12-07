@@ -1,0 +1,555 @@
+---
+/**
+ * NJ seller closing costs explainer: Realty Transfer Fee, the Graduated Percent
+ * Fee on sales over $1M, and the nonresident "exit tax" (GIT/REP estimated payment).
+ *
+ * Static on purpose: no calculator. Every figure below comes from NJ Division of
+ * Taxation pages and forms, checked December 2026:
+ *  - RTF rate tables: nj.gov/treasury/taxation/realty.shtml (last updated 11/30/26)
+ *    and the official fee schedules feeschedunder350.pdf / feeschedover350.pdf.
+ *    The worked examples were computed from the per-$500 rates and match the
+ *    official schedules to the cent.
+ *  - Reduced-fee eligibility: Form RTF-1 and the RTF FAQ page.
+ *  - Graduated Percent Fee: Division memo of July 2, 2025 (P.L. 2025, c. 69,
+ *    effective July 10, 2025) and realty.shtml.
+ *  - Exit tax: Form GIT/REP-1 (10.75% of gain, not less than 2% of consideration),
+ *    Form GIT/REP-3 (8-25) seller's assurances, GIT/REP FAQs (last updated 09/28/26).
+ *  - Smoke/CO certificate: N.J.A.C. 5:70-2.3.
+ * Re-check these sources before changing any number.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { generateBreadcrumbSchema, generateFAQSchema } from '@utils/schema';
+
+const title = 'NJ Seller Closing Costs, Realty Transfer Fee & Exit Tax (2026)';
+const description =
+  'How the NJ realty transfer fee, the fee on $1M+ sales and the "exit tax" work for home sellers in 2026, with worked examples from $300k to $750k.';
+
+const usd = (n: number) =>
+  n.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: n % 1 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+
+// Official per-$500 rates (NJ Division of Taxation, realty.shtml).
+const scheduleUnder350 = [
+  { band: 'First $150,000', std: 2.0, reduced: 0.5 },
+  { band: '$150,000 to $200,000', std: 3.35, reduced: 1.25 },
+  { band: '$200,000 to $350,000', std: 3.9, reduced: 1.25 },
+];
+const scheduleOver350 = [
+  { band: 'First $150,000', std: 2.9, reduced: 1.4 },
+  { band: '$150,000 to $200,000', std: 4.25, reduced: 2.15 },
+  { band: '$200,000 to $550,000', std: 4.8, reduced: 2.15 },
+  { band: '$550,000 to $850,000', std: 5.3, reduced: 2.65 },
+  { band: '$850,000 to $1,000,000', std: 5.8, reduced: 3.15 },
+  { band: 'Above $1,000,000', std: 6.05, reduced: 3.4 },
+];
+
+// Worked examples. Computed from the rates above; each matches the official
+// fee schedule PDFs exactly.
+const examples = [
+  { price: 300000, std: 1715, reduced: 525 },
+  { price: 400000, std: 3215, reduced: 1495 },
+  { price: 500000, std: 4175, reduced: 1925 },
+  { price: 750000, std: 6775, reduced: 3200 },
+];
+
+const gpfRates = [
+  { band: 'Over $1,000,000 up to $2,000,000', rate: '1%' },
+  { band: 'Over $2,000,000 up to $2,500,000', rate: '2%' },
+  { band: 'Over $2,500,000 up to $3,000,000', rate: '2.5%' },
+  { band: 'Over $3,000,000 up to $3,500,000', rate: '3%' },
+  { band: 'Over $3,500,000', rate: '3.5%' },
+];
+
+const otherCosts = [
+  {
+    h: 'Your attorney',
+    p: 'Most New Jersey sales go through a short attorney review period after the contract is signed, and many sellers keep an attorney through closing. Fees vary by attorney and by how much work the sale needs. Ask for a quote up front.',
+  },
+  {
+    h: 'Mortgage payoff and liens',
+    p: 'Your lender’s payoff figure includes interest to the closing date. Any home equity line, judgment or other lien also has to be cleared before title passes.',
+  },
+  {
+    h: 'Prorated property taxes',
+    p: 'Property taxes are split at closing so each side pays for the time they own the home. Depending on what you have already paid, this can be a credit to you or a charge.',
+  },
+  {
+    h: 'Smoke and carbon monoxide certificate',
+    p: 'The NJ Uniform Fire Code (N.J.A.C. 5:70-2.3) requires a certificate from the local fire official before a one- or two-family home changes occupancy. Some towns also require a resale certificate of occupancy inspection. What is checked, the fee and the lead time vary by town, so call early.',
+  },
+  {
+    h: 'Repairs or credits after inspection',
+    p: 'If the buyer’s inspection turns something up, you may agree to fix it or give a credit at closing. This is negotiated, not fixed.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How is the NJ exit tax calculated?',
+    answer:
+      'The "exit tax" is an estimated New Jersey income tax payment that nonresident sellers make at closing. It is the larger of 10.75% of the gain on the sale or 2% of the sale price. For example, 2% of a $400,000 sale is $8,000. It is a prepayment, not an extra tax: it is credited when you file your NJ-1040NR, and any overpayment is refunded. Source: NJ Division of Taxation, Form GIT/REP-1.',
+  },
+  {
+    question: 'How much is the NJ realty transfer fee on a $400,000 home?',
+    answer:
+      'On a $400,000 sale the standard Realty Transfer Fee is $3,215. A seller who qualifies for the reduced fee (age 62 or older, blind or disabled, and meeting the other conditions on Form RTF-1) pays $1,495. Source: NJ Division of Taxation realty transfer fee schedule.',
+  },
+  {
+    question: 'Who pays the realty transfer tax in NJ, the buyer or the seller?',
+    answer:
+      'The seller. New Jersey imposes the Realty Transfer Fee on the seller when the deed is recorded. Since July 10, 2025 the separate Graduated Percent Fee on sales over $1 million is also the seller’s responsibility; before that date the buyer paid it. Source: NJ Division of Taxation.',
+  },
+  {
+    question: 'Do I pay the NJ exit tax if I am selling my primary home?',
+    answer:
+      'Not if you are a New Jersey resident: residents sign Form GIT/REP-3 instead and report any gain on their normal return. A nonresident can also skip the estimated payment if the home was used exclusively as a principal residence under section 121 of the Internal Revenue Code, or if another assurance on GIT/REP-3 applies. Part-year residents count as nonresidents for this form. Source: NJ Division of Taxation, Form GIT/REP-3.',
+  },
+  {
+    question: 'What is the NJ mansion tax in 2026?',
+    answer:
+      'It is now called the Graduated Percent Fee and the seller pays it. It applies to sales over $1 million of residential property and certain other property classes, at 1% of the total price up to $2 million, rising to 3.5% above $3.5 million. It took effect for deeds recorded on or after July 10, 2025. Source: NJ Division of Taxation memo, July 2, 2025.',
+  },
+];
+
+const schema = [
+  generateBreadcrumbSchema([
+    { name: 'Home', url: 'https://www.stevenfrato.com/' },
+    { name: 'NJ Seller Closing Costs', url: 'https://www.stevenfrato.com/nj-seller-closing-costs/' },
+  ]),
+  generateFAQSchema(faqs),
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="cc-hero on-navy bar-center">
+    <div class="container">
+      <h1>NJ Seller Closing Costs</h1>
+      <p>
+        The Realty Transfer Fee, the fee on sales over $1 million, and the so-called exit tax,
+        explained in plain terms with worked examples. Last checked December 2026.
+      </p>
+    </div>
+  </section>
+
+  <section class="tile">
+    <div class="container cc-body">
+      <div class="tile-head">
+        <h2>The short version</h2>
+      </div>
+      <ul class="cc-points">
+        <li>
+          <strong>Realty Transfer Fee:</strong> paid by the seller when the deed is recorded. On a
+          $400,000 sale it is {usd(3215)}. Some sellers qualify for a reduced fee.
+        </li>
+        <li>
+          <strong>Sales over $1 million:</strong> the seller also pays a Graduated Percent Fee of 1%
+          to 3.5% of the whole price. This moved from buyer to seller on July 10, 2025.
+        </li>
+        <li>
+          <strong>"Exit tax":</strong> not a separate tax. It is an estimated income tax payment that
+          nonresident sellers make at closing, unless an exemption applies. New Jersey residents do
+          not make it.
+        </li>
+        <li>
+          <strong>Everything else:</strong> attorney fees, your mortgage payoff, prorated
+          taxes and a town smoke/CO certificate. These vary, so get real quotes.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tile tile-cloud" id="realty-transfer-fee">
+    <div class="container cc-body">
+      <div class="tile-head">
+        <h2>The NJ Realty Transfer Fee</h2>
+        <p>The seller pays it. The county collects it when the deed is recorded.</p>
+      </div>
+
+      <div class="cc-prose">
+        <p>
+          The fee is charged per $500 of the sale price (or part of $500), at rates that step up as
+          the price rises. There are two schedules. Up to $350,000, one set of rates applies. Once the
+          price goes over $350,000, a higher set applies to the whole price, not just the part above
+          $350,000. That is why the fee jumps at that line: {usd(2105)} at $350,000, but
+          {usd(2739.8)} at $350,500.
+        </p>
+      </div>
+
+      <div class="cc-tables">
+        <div class="cc-table-wrap">
+          <table class="cc-table">
+            <caption>Sale price up to $350,000 (rate per $500)</caption>
+            <thead>
+              <tr><th scope="col">Part of the price</th><th scope="col">Standard</th><th scope="col">Reduced</th></tr>
+            </thead>
+            <tbody>
+              {scheduleUnder350.map((r) => (
+                <tr><th scope="row">{r.band}</th><td>{usd(r.std)}</td><td>{usd(r.reduced)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="cc-table-wrap">
+          <table class="cc-table">
+            <caption>Sale price over $350,000 (rate per $500)</caption>
+            <thead>
+              <tr><th scope="col">Part of the price</th><th scope="col">Standard</th><th scope="col">Reduced</th></tr>
+            </thead>
+            <tbody>
+              {scheduleOver350.map((r) => (
+                <tr><th scope="row">{r.band}</th><td>{usd(r.std)}</td><td>{usd(r.reduced)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="cc-h3">Worked examples</h3>
+      <div class="cc-table-wrap cc-narrow">
+        <table class="cc-table">
+          <caption>Realty Transfer Fee at common Burlington, Mercer and Camden price points</caption>
+          <thead>
+            <tr>
+              <th scope="col">Sale price</th>
+              <th scope="col">Standard fee</th>
+              <th scope="col">Share of price</th>
+              <th scope="col">Reduced fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            {examples.map((e) => (
+              <tr>
+                <th scope="row">{usd(e.price)}</th>
+                <td>{usd(e.std)}</td>
+                <td>{((e.std / e.price) * 100).toFixed(2)}%</td>
+                <td>{usd(e.reduced)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-calc">
+        How $400,000 works out on the over-$350,000 schedule: 300 units of $500 on the first $150,000
+        at $2.90 ($870), 100 units from $150,000 to $200,000 at $4.25 ($425), and 400 units from
+        $200,000 to $400,000 at $4.80 ($1,920). Total: {usd(3215)}.
+      </p>
+
+      <h3 class="cc-h3">Who gets the reduced fee</h3>
+      <div class="cc-prose">
+        <p>The reduced rates apply if the seller is:</p>
+        <ul>
+          <li>62 or older, legally blind, or permanently and totally disabled (receiving disability payments and not gainfully employed), <em>and</em> the home is a one- or two-family residence the seller owns and lives in at the time of sale, and the seller is a New Jersey resident. Joint tenants must all qualify; for a married or civil union couple owning as tenants by the entirety, one qualifying spouse is enough.</li>
+          <li>Selling low and moderate income housing that meets the affordability, occupancy, income and resale-control conditions.</li>
+        </ul>
+        <p>
+          The seller claims it on Form RTF-1, which is notarized and recorded with the deed. It is a
+          personal exemption, so estates and trusts cannot claim it. New construction pays the
+          standard rates.
+        </p>
+      </div>
+      <p class="cc-source">
+        Source: NJ Division of Taxation,
+        <a href="https://www.nj.gov/treasury/taxation/realty.shtml" rel="noopener" target="_blank">Realty Transfer Fee</a>
+        page and official fee schedules; Form RTF-1 and the Division’s RTF FAQs.
+        Last checked December 2026.
+      </p>
+    </div>
+  </section>
+
+  <section class="tile" id="over-1-million">
+    <div class="container cc-body">
+      <div class="tile-head">
+        <h2>Sales over $1 million</h2>
+        <p>The old 1% "mansion tax" is now a graduated fee, and the seller pays it.</p>
+      </div>
+      <div class="cc-prose">
+        <p>
+          For deeds recorded on or after July 10, 2025 (P.L. 2025, c. 69), sales over $1 million of
+          residential property, and certain farm, commercial and cooperative property, carry a
+          Graduated Percent Fee on top of the Realty Transfer Fee. The rate applies to the
+          <strong>entire</strong> price, not the part above each line.
+        </p>
+      </div>
+      <div class="cc-table-wrap cc-narrow">
+        <table class="cc-table">
+          <caption>Graduated Percent Fee</caption>
+          <thead><tr><th scope="col">Sale price</th><th scope="col">Rate on the total price</th></tr></thead>
+          <tbody>
+            {gpfRates.map((r) => (
+              <tr><th scope="row">{r.band}</th><td>{r.rate}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-calc">
+        Example: a $1,200,000 sale. Realty Transfer Fee {usd(11995)}, plus a Graduated Percent Fee of
+        1% ({usd(12000)}), for {usd(23995)} in total. The Division’s own example: a $2.75 million sale
+        owes 2.5%, or $68,750, in Graduated Percent Fee alone.
+      </p>
+      <p class="cc-source">
+        Source: NJ Division of Taxation,
+        <a href="https://www.nj.gov/treasury/taxation/pdf/lpt/GraduatedPercentFeeNotice.pdf" rel="noopener" target="_blank">memo on the Graduated Percent Fee</a>
+        (July 2, 2025) and
+        <a href="https://www.nj.gov/treasury/taxation/realty.shtml" rel="noopener" target="_blank">Realty Transfer Fee</a>
+        page. Last checked December 2026.
+      </p>
+    </div>
+  </section>
+
+  <section class="tile tile-cloud" id="exit-tax">
+    <div class="container cc-body">
+      <div class="tile-head">
+        <h2>The NJ "exit tax"</h2>
+        <p>It is a prepayment of income tax by nonresident sellers. It is not an extra tax.</p>
+      </div>
+      <div class="cc-prose">
+        <p>
+          New Jersey taxes the gain when a nonresident sells property here. To make sure that tax gets
+          paid, a nonresident seller (individual, estate or trust) makes an estimated Gross Income Tax
+          payment before or at closing. The county will not record the deed without it, or without
+          proof of an exemption.
+        </p>
+        <h3 class="cc-h3">How much</h3>
+        <p>
+          The payment is the gain on the sale times 10.75% (the top New Jersey income tax rate), but
+          never less than 2% of the sale price. So for most sellers it works out to 2%:
+        </p>
+        <ul class="cc-inline-list">
+          <li>$300,000 sale: at least {usd(6000)}</li>
+          <li>$400,000 sale: at least {usd(8000)}</li>
+          <li>$500,000 sale: at least {usd(10000)}</li>
+          <li>$750,000 sale: at least {usd(15000)}</li>
+        </ul>
+        <p>
+          A seller with a large gain can owe more than 2%. You then file a New Jersey nonresident
+          return (NJ-1040NR) for the year of the sale. The payment is credited against the tax you
+          actually owe, and if you paid too much you get the difference back. A refund can also be
+          requested before year-end on Form A-3128.
+        </p>
+        <h3 class="cc-h3">The forms</h3>
+        <ul>
+          <li><strong>GIT/REP-1:</strong> the nonresident seller’s declaration, filed with the payment at closing.</li>
+          <li><strong>GIT/REP-2:</strong> used to prepay the Division before closing instead.</li>
+          <li><strong>GIT/REP-3:</strong> the residency certification and exemption form. New Jersey residents sign this one and make no payment.</li>
+          <li><strong>GIT/REP-4:</strong> a waiver, for cases the Division approves.</li>
+        </ul>
+        <h3 class="cc-h3">Who does not make the payment</h3>
+        <p>Common cases from the seller’s assurances on GIT/REP-3:</p>
+        <ul>
+          <li>The seller is a New Jersey resident and will file a resident return.</li>
+          <li>The home was used exclusively as a principal residence under section 121 of the Internal Revenue Code. If the whole gain cannot be excluded, this does not apply.</li>
+          <li>The seller receives no net proceeds, including a short sale where the lender takes all proceeds.</li>
+          <li>A foreclosure or deed in lieu of foreclosure with no extra money to the seller.</li>
+          <li>A transfer between spouses or under a divorce settlement, or by an executor to an heir under a will.</li>
+          <li>A 1031 like-kind exchange (with conditions), or a total price of $1,000 or less.</li>
+        </ul>
+        <p>
+          One trap: you are a nonresident for this form unless you have already set up your new home
+          in New Jersey. Part-year residents count as nonresidents.
+        </p>
+      </div>
+      <p class="cc-source">
+        Source: NJ Division of Taxation, Forms
+        <a href="https://www.nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/gitrep1.pdf" rel="noopener" target="_blank">GIT/REP-1</a>
+        and
+        <a href="https://www.nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/gitrep3.pdf" rel="noopener" target="_blank">GIT/REP-3</a>;
+        <a href="https://www.nj.gov/treasury/taxation/gitrepfaqs.shtml" rel="noopener" target="_blank">GIT/REP FAQs</a>;
+        <a href="https://www.nj.gov/treasury/taxation/individuals/nonsellers-property.shtml" rel="noopener" target="_blank">nonresident sellers</a>
+        page. Last checked December 2026.
+      </p>
+    </div>
+  </section>
+
+  <section class="tile" id="other-costs">
+    <div class="container cc-body">
+      <div class="tile-head">
+        <h2>Other seller costs in NJ</h2>
+        <p>These depend on your home, your town and your agreements. Get real numbers, not averages.</p>
+      </div>
+      <div class="cc-grid">
+        {otherCosts.map((c) => (
+          <div class="cc-card">
+            <h3>{c.h}</h3>
+            <p>{c.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tile tile-cloud" id="faq">
+    <div class="container">
+      <div class="tile-head">
+        <h2>Questions sellers ask</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tile">
+    <div class="container cc-body">
+      <p class="cc-disclaimer">
+        General information only, not tax or legal advice. Rates and forms change, and your situation
+        may differ. Confirm the figures for your sale with a New Jersey real estate attorney or a CPA.
+      </p>
+      <div class="tile-head cc-cta">
+        <h2>Want a net sheet for your home?</h2>
+        <p>
+          Tell me about your home and I will put together an estimate of what you would walk away with,
+          line by line.
+        </p>
+      </div>
+      <div class="tile-actions">
+        <a href="/contact/" class="btn btn-primary">Ask Steven</a>
+        <a href="/home-value/" class="link-more">See home values by town</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cc-body { max-width: 980px; }
+
+  .cc-points {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-left: var(--space-5);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+  .cc-points li + li { margin-top: var(--space-3); }
+  .cc-points strong { color: var(--text-primary); }
+
+  .cc-prose {
+    max-width: 760px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+  .cc-prose p { margin: 0 0 var(--space-4); }
+  .cc-prose ul { margin: 0 0 var(--space-4); padding-left: var(--space-5); }
+  .cc-prose li + li { margin-top: var(--space-2); }
+  .cc-prose strong { color: var(--text-primary); }
+
+  .cc-h3 {
+    max-width: 760px;
+    margin: var(--space-8) auto var(--space-4);
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+  }
+  .cc-prose .cc-h3 { margin-top: var(--space-6); }
+
+  .cc-tables {
+    display: grid;
+    gap: var(--tile-gap);
+    margin-top: var(--space-6);
+  }
+  @media (min-width: 860px) {
+    .cc-tables { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+
+  .cc-table-wrap {
+    overflow-x: auto;
+    background: var(--surface-page);
+    border: 1px solid var(--rule);
+  }
+  .cc-narrow { max-width: 760px; margin: 0 auto; }
+
+  .cc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .cc-table caption {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--rule);
+  }
+  .cc-table th,
+  .cc-table td {
+    padding: var(--space-3) var(--space-4);
+    text-align: right;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  .cc-table th:first-child { text-align: left; white-space: normal; }
+  .cc-table thead th {
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .cc-table tbody th { font-weight: var(--font-medium); color: var(--text-primary); }
+  .cc-table td { color: var(--text-secondary); }
+  .cc-table tbody tr:last-child > * { border-bottom: 0; }
+
+  .cc-calc,
+  .cc-source,
+  .cc-disclaimer {
+    max-width: 760px;
+    margin: var(--space-4) auto 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+    color: var(--text-muted);
+  }
+  .cc-source { margin-top: var(--space-8); }
+  .cc-source a { color: var(--accent); }
+
+  .cc-inline-list {
+    display: grid;
+    gap: var(--space-1) var(--space-6);
+  }
+  @media (min-width: 640px) {
+    .cc-inline-list { grid-template-columns: 1fr 1fr; }
+  }
+
+  .cc-grid {
+    display: grid;
+    gap: var(--tile-gap);
+  }
+  @media (min-width: 720px) {
+    .cc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .cc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .cc-card {
+    background: var(--surface-sunken);
+    padding: var(--space-6);
+  }
+  .cc-card h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+  }
+  .cc-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: var(--leading-body);
+  }
+
+  .cc-disclaimer {
+    margin-bottom: var(--space-10);
+    padding: var(--space-5);
+    border-left: 4px solid var(--accent);
+    background: var(--surface-sunken);
+    color: var(--text-secondary);
+  }
+  .cc-cta { margin-bottom: var(--space-6); }
+</style>

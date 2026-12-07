@@ -52,7 +52,7 @@ export interface PageLocation {
   marketType: 'seller' | 'buyer' | 'balanced' | 'unknown' | null;
 }
 
-/** Lazily-built slug -> town index. Covers /home-value/ and /moving-to/, whose URLs carry no county. */
+/** Lazily-built slug -> town index. Covers /moving-to/, whose URLs carry no county. */
 let townsBySlug: Map<string, { name: string; zipcode: string; county: string }> | null = null;
 
 function getTownBySlug(slug: string) {
@@ -130,11 +130,11 @@ function slugifyCounty(countyName: string): string {
  *   /market/[county]/compare/[pair]/      -> county
  *   /market/[county]/                     -> county
  *   /market/[zipcode]/                    -> town (via zip) or zipcode
- *   /home-value/[townSlug]/               -> town
  *   /moving-to/[townSlug]/                -> town
  *
- * Returns null for pages with no geographic context (home, about, tools, contact,
- * and the various index/hub pages).
+ * Returns null for pages with no geographic context (home, about, contact, and the
+ * various index/hub pages, including /home-value/; its old town pages 301 to
+ * /market/[county]/[town]/).
  */
 export function resolveLocationFromPath(pathname: string): PageLocation | null {
   const segments = pathname.split('/').filter(Boolean);
@@ -191,7 +191,7 @@ export function resolveLocationFromPath(pathname: string): PageLocation | null {
     return countyLocation(second);
   }
 
-  if ((first === 'home-value' || first === 'moving-to') && second) {
+  if (first === 'moving-to' && second) {
     const town = getTownBySlug(second);
     if (town) return townLocation(town, slugifyCounty(town.county));
     return null;
