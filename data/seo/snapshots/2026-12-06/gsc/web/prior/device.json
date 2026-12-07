@@ -1,0 +1,32 @@
+{
+  "site": "sc-domain:stevenfrato.com",
+  "type": "web",
+  "startDate": "2026-06-07",
+  "endDate": "2026-09-04",
+  "dimensions": [
+    "device"
+  ],
+  "rows": [
+    {
+      "device": "MOBILE",
+      "clicks": 12,
+      "impressions": 1736,
+      "ctr": 0.0069,
+      "position": 9.52
+    },
+    {
+      "device": "DESKTOP",
+      "clicks": 10,
+      "impressions": 2044,
+      "ctr": 0.0049,
+      "position": 26.48
+    },
+    {
+      "device": "TABLET",
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 12.58
+    }
+  ]
+}

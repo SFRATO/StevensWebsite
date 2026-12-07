@@ -1,0 +1,15 @@
+{
+  "site": "sc-domain:stevenfrato.com",
+  "type": "googleNews",
+  "startDate": "2026-09-05",
+  "endDate": "2026-12-03",
+  "dimensions": [
+    "page"
+  ],
+  "totals": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0
+  },
+  "rows": []
+}

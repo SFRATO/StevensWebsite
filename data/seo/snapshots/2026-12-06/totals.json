@@ -1,0 +1,54 @@
+{
+  "generated": "2026-12-06",
+  "gsc_site": "sc-domain:stevenfrato.com",
+  "bing_site": "https://stevenfrato.com/",
+  "current": {
+    "startDate": "2026-09-05",
+    "endDate": "2026-12-03"
+  },
+  "prior": {
+    "startDate": "2026-06-07",
+    "endDate": "2026-09-04"
+  },
+  "gsc": {
+    "current": {
+      "clicks": 22,
+      "impressions": 6778,
+      "ctr": 0.0032,
+      "position": 14.81
+    },
+    "prior": {
+      "clicks": 22,
+      "impressions": 3806,
+      "ctr": 0.0058,
+      "position": 18.65
+    },
+    "week": {
+      "last7": {
+        "clicks": 5,
+        "impressions": 520,
+        "position": 18.714346153846154
+      },
+      "prev7": {
+        "clicks": 2,
+        "impressions": 413,
+        "position": 18.118619854721548
+      },
+      "days": [
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ]
+    }
+  },
+  "bing": {
+    "clicks": 0,
+    "impressions": 0,
+    "last_query_date": "2026-02-20",
+    "last_traffic_date": "2026-02-17"
+  }
+}

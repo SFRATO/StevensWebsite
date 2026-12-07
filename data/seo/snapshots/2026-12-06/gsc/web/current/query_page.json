@@ -1,0 +1,1860 @@
+{
+  "site": "sc-domain:stevenfrato.com",
+  "type": "web",
+  "startDate": "2026-09-05",
+  "endDate": "2026-12-03",
+  "dimensions": [
+    "query",
+    "page"
+  ],
+  "rows": [
+    {
+      "query": "nj exit tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 2,
+      "impressions": 121,
+      "ctr": 0.0165,
+      "position": 6.37
+    },
+    {
+      "query": "best neighborhoods to invest in bordentown",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 20
+    },
+    {
+      "query": "weather near bordentown, nj",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 3
+    },
+    {
+      "query": "11 anthony ave edison nj 08820",
+      "page": "https://www.stevenfrato.com/market/middlesex-county/edison/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 58.5
+    },
+    {
+      "query": "1800",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "2 family house",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "20%",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "550000",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "60,000 down payment",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "750k",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "appraisal estimate calculator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "average home price in nj",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 40
+    },
+    {
+      "query": "average home price south brunswick",
+      "page": "https://www.stevenfrato.com/market/middlesex-county/south-brunswick/",
+      "clicks": 0,
+      "impressions": 60,
+      "ctr": 0,
+      "position": 8.93
+    },
+    {
+      "query": "average house price nj",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 44
+    },
+    {
+      "query": "best free home value estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "best home value estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 10.33
+    },
+    {
+      "query": "best property value estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "best time to sell a house in new jersey",
+      "page": "https://www.stevenfrato.com/tools/should-i-sell-now/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 45
+    },
+    {
+      "query": "best time to sell a house in nj",
+      "page": "https://www.stevenfrato.com/tools/should-i-sell-now/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "boarding town nj",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 44
+    },
+    {
+      "query": "borden nj",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "bordentown new jersey",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 16
+    },
+    {
+      "query": "bordentown nj",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.67
+    },
+    {
+      "query": "bordentown weather",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "bordentown, new jersey",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "both",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "burlington nj",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "buy",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "buy to let mortgage calculator jersey",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 80.25
+    },
+    {
+      "query": "buying a house in nj for the first time",
+      "page": "https://www.stevenfrato.com/first-time-buyer-checklist/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 57
+    },
+    {
+      "query": "buying a house new jersey",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "buying advice in bucks county",
+      "page": "https://www.stevenfrato.com/pa-vs-nj/",
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 39.22
+    },
+    {
+      "query": "capital gains calculator home sale",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 19
+    },
+    {
+      "query": "capital gains home sale calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "query": "capital gains on home sale calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 36
+    },
+    {
+      "query": "capital gains tax calculator home sale",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 20
+    },
+    {
+      "query": "capital gains tax calculator new jersey",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "query": "capital gains tax home sale calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 21.6
+    },
+    {
+      "query": "capital gains tax on home sale calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 24.29
+    },
+    {
+      "query": "cgt on house sale calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 66
+    },
+    {
+      "query": "cherry hill housing market",
+      "page": "https://www.stevenfrato.com/market/burlington-county/cherry-hill/",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 34.77
+    },
+    {
+      "query": "cherry hill nj",
+      "page": "https://www.stevenfrato.com/market/burlington-county/cherry-hill/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "cherrybrook median house price",
+      "page": "https://www.stevenfrato.com/market/burlington-county/cherry-hill/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 18.5
+    },
+    {
+      "query": "compare mortgage rates and closing costs in new jersey vs pennsylvania for the same home price",
+      "page": "https://www.stevenfrato.com/pa-vs-nj/",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "query": "compared to pa",
+      "page": "https://www.stevenfrato.com/pa-vs-nj/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 16
+    },
+    {
+      "query": "days on market by zip code",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "east windsor nj",
+      "page": "https://www.stevenfrato.com/moving-to/east-windsor/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 4.75
+    },
+    {
+      "query": "east windsor, nj",
+      "page": "https://www.stevenfrato.com/moving-to/east-windsor/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "edison nj housing market",
+      "page": "https://www.stevenfrato.com/market/middlesex-county/edison/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 28
+    },
+    {
+      "query": "edison real estate market",
+      "page": "https://www.stevenfrato.com/market/middlesex-county/edison/",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 18.92
+    },
+    {
+      "query": "en new jersey",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "estimate home values by address",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 19.5
+    },
+    {
+      "query": "estimate worth of home",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "estimating home values",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "exit tax for new jersey",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 61
+    },
+    {
+      "query": "free home valuation nj",
+      "page": "https://www.stevenfrato.com/home-value/",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 19.25
+    },
+    {
+      "query": "free home value estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 22
+    },
+    {
+      "query": "free home value estimator by address",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 15.67
+    },
+    {
+      "query": "free online home value estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.67
+    },
+    {
+      "query": "free value of my home",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 54
+    },
+    {
+      "query": "home appraisal estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "home estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
+    },
+    {
+      "query": "home property value estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "home valuation nj",
+      "page": "https://www.stevenfrato.com/home-value/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 29.33
+    },
+    {
+      "query": "home valuation nj",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 23
+    },
+    {
+      "query": "home valuation pemberton",
+      "page": "https://www.stevenfrato.com/home-value/pemberton/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 18
+    },
+    {
+      "query": "home value estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 772,
+      "ctr": 0,
+      "position": 25.91
+    },
+    {
+      "query": "home value estimator by address",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 14.73
+    },
+    {
+      "query": "home value estimator tool",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 13.2
+    },
+    {
+      "query": "house prices",
+      "page": "https://www.stevenfrato.com/market/middlesex-county/edison/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.67
+    },
+    {
+      "query": "house value checker",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 11.67
+    },
+    {
+      "query": "house value estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "query": "housing affordability statistics for middlesex county",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 66.5
+    },
+    {
+      "query": "how do i find out what my house in north brunswick is worth and who should value it",
+      "page": "https://www.stevenfrato.com/home-value/north-brunswick/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "how does a mortgage calculator work for nj homes",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 48.67
+    },
+    {
+      "query": "how does it compare to pa",
+      "page": "https://www.stevenfrato.com/pa-vs-nj/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "how expensive house can i afford in moorestown",
+      "page": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 62
+    },
+    {
+      "query": "how expensive house can i afford in moorestown",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 26.69
+    },
+    {
+      "query": "how much can i afford for a house levittown pa",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 91
+    },
+    {
+      "query": "how much can we afford for a house",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "how much could i afford mortgage in moorestown",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 42.38
+    },
+    {
+      "query": "how much home can we afford in moorestown",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 16.23
+    },
+    {
+      "query": "how much home could i afford in moorestown",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 35.75
+    },
+    {
+      "query": "how much house afford in moorestown",
+      "page": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 41.1
+    },
+    {
+      "query": "how much house afford in moorestown",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 61.25
+    },
+    {
+      "query": "how much house can i afford in moorestown",
+      "page": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 83.25
+    },
+    {
+      "query": "how much house can i afford in moorestown",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 27.25
+    },
+    {
+      "query": "how much house can i afford in new jersey",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 21.39
+    },
+    {
+      "query": "how much house can i afford in nj",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 35,
+      "ctr": 0,
+      "position": 20.89
+    },
+    {
+      "query": "how much house can i afford in philadelphia",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 55
+    },
+    {
+      "query": "how much house could i afford in moorestown",
+      "page": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 97
+    },
+    {
+      "query": "how much house could i afford in moorestown",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 33.75
+    },
+    {
+      "query": "how much house could we afford",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "how much house payment can i afford in moorestown",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 31.94
+    },
+    {
+      "query": "how much is my house worth in bergen county nj",
+      "page": "https://www.stevenfrato.com/home-value/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "how much is my house worth in east brunswick nj and which local agent can price it for me",
+      "page": "https://www.stevenfrato.com/market/middlesex-county/east-brunswick/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "how much is my house worth somerset",
+      "page": "https://www.stevenfrato.com/home-value/somerset/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.4
+    },
+    {
+      "query": "how much is nj exit tax",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 32
+    },
+    {
+      "query": "how much is the exit tax in new jersey",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 38
+    },
+    {
+      "query": "how much is the exit tax in nj",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 34
+    },
+    {
+      "query": "how much is the nj exit tax",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 20.33
+    },
+    {
+      "query": "how much mortgage afford in moorestown",
+      "page": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 78
+    },
+    {
+      "query": "how much mortgage afford in moorestown",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 15.5
+    },
+    {
+      "query": "how much mortgage can i afford",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.33
+    },
+    {
+      "query": "in nj",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "is bordentown nj a good place to live",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "query": "is bordentown nj safe",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 17
+    },
+    {
+      "query": "is it balanced?",
+      "page": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "i’m new jersey",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "mansion tax nj calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 71
+    },
+    {
+      "query": "mansion tax nj calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 44
+    },
+    {
+      "query": "maximum home purchase price",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "median home price new jersey",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+    },
+    {
+      "query": "median house price cherrybrook",
+      "page": "https://www.stevenfrato.com/market/burlington-county/cherry-hill/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 20
+    },
+    {
+      "query": "median house price in new jersey",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 54
+    },
+    {
+      "query": "median house price nj",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "moorestown new jersey",
+      "page": "https://www.stevenfrato.com/moving-to/moorestown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "query": "moorestown nj",
+      "page": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "moorestown nj",
+      "page": "https://www.stevenfrato.com/moving-to/moorestown/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 36
+    },
+    {
+      "query": "moorestown nj homes for sale",
+      "page": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "moorestown zip code",
+      "page": "https://www.stevenfrato.com/moving-to/moorestown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 24
+    },
+    {
+      "query": "mortgage affordability calculator nj",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 51,
+      "ctr": 0,
+      "position": 30.59
+    },
+    {
+      "query": "mortgage affordability calculator nyc",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "query": "mortgage and tax calculator nj",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 51
+    },
+    {
+      "query": "mortgage calculator new jersey newark",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 46
+    },
+    {
+      "query": "mortgage calculator nj with taxes",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 63
+    },
+    {
+      "query": "mortgage estimator nj",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 46
+    },
+    {
+      "query": "mortgage rates calculator nj",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "my condo value",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 17
+    },
+    {
+      "query": "need to sell my house mercer county nj",
+      "page": "https://www.stevenfrato.com/market/mercer-county/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 26.5
+    },
+    {
+      "query": "new jersey",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "query": "new jersey average home price",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "new jersey capital gains tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 43
+    },
+    {
+      "query": "new jersey exit tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 64.8
+    },
+    {
+      "query": "new jersey exit tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 43,
+      "ctr": 0,
+      "position": 10.65
+    },
+    {
+      "query": "new jersey home buying process",
+      "page": "https://www.stevenfrato.com/first-time-buyer-checklist/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "new jersey mortgage affordability tips",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "query": "new jersey mortgage calculator",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 67.5
+    },
+    {
+      "query": "new jersey real estate transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 72
+    },
+    {
+      "query": "new jersey real estate transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 49.5
+    },
+    {
+      "query": "new jersey realty transfer fee calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 58.5
+    },
+    {
+      "query": "new jersey realty transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 57.2
+    },
+    {
+      "query": "new jersey realty transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 43
+    },
+    {
+      "query": "new jersey transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 65
+    },
+    {
+      "query": "new jersey transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 46.25
+    },
+    {
+      "query": "nj",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "nj average home price",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 30.6
+    },
+    {
+      "query": "nj brokerage calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 26
+    },
+    {
+      "query": "nj brokerage calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 67
+    },
+    {
+      "query": "nj capital gains tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 46
+    },
+    {
+      "query": "nj exit tax",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 58
+    },
+    {
+      "query": "nj exit tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 64.44
+    },
+    {
+      "query": "nj exit tax rate",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 14
+    },
+    {
+      "query": "nj home sale tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 98.5
+    },
+    {
+      "query": "nj home sale tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 20.83
+    },
+    {
+      "query": "nj mansion tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 40.4
+    },
+    {
+      "query": "nj mansion tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 22
+    },
+    {
+      "query": "nj median home price",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 33
+    },
+    {
+      "query": "nj or pa",
+      "page": "https://www.stevenfrato.com/pa-vs-nj/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "nj property value",
+      "page": "https://www.stevenfrato.com/home-value/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 57
+    },
+    {
+      "query": "nj real estate market",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 57
+    },
+    {
+      "query": "nj real estate tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "query": "nj real estate transfer fee calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 62.5
+    },
+    {
+      "query": "nj real estate transfer fee calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 64.5
+    },
+    {
+      "query": "nj real estate transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 66.5
+    },
+    {
+      "query": "nj real estate transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 45
+    },
+    {
+      "query": "nj realty transfer calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 43
+    },
+    {
+      "query": "nj realty transfer calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 75
+    },
+    {
+      "query": "nj realty transfer fee calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 53.42
+    },
+    {
+      "query": "nj realty transfer fee calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 57.5
+    },
+    {
+      "query": "nj realty transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 54.6
+    },
+    {
+      "query": "nj realty transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 45
+    },
+    {
+      "query": "nj rtf calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 54.75
+    },
+    {
+      "query": "nj rtf calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 56
+    },
+    {
+      "query": "nj seller closing costs calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 61.5
+    },
+    {
+      "query": "nj seller closing costs calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 45
+    },
+    {
+      "query": "nj state transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+    },
+    {
+      "query": "nj transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 57,
+      "ctr": 0,
+      "position": 61.16
+    },
+    {
+      "query": "nj transfer tax calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 64,
+      "ctr": 0,
+      "position": 43.48
+    },
+    {
+      "query": "nj vs pa sales tax",
+      "page": "https://www.stevenfrato.com/pa-vs-nj/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 43
+    },
+    {
+      "query": "pa vs nj sales tax",
+      "page": "https://www.stevenfrato.com/pa-vs-nj/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 58
+    },
+    {
+      "query": "perkins restaurant and bakery east windsor reviews",
+      "page": "https://www.stevenfrato.com/moving-to/east-windsor/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "planning to buy a home",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "prices dropping in cherry hill",
+      "page": "https://www.stevenfrato.com/market/burlington-county/cherry-hill/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 16.71
+    },
+    {
+      "query": "princeton estates real estate market",
+      "page": "https://www.stevenfrato.com/market/mercer-county/princeton/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 47
+    },
+    {
+      "query": "princeton real estate market",
+      "page": "https://www.stevenfrato.com/market/mercer-county/princeton/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 37
+    },
+    {
+      "query": "property value estimate online",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "property value estimator",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 28.21
+    },
+    {
+      "query": "property values near me",
+      "page": "https://www.stevenfrato.com/market/middlesex-county/edison/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "real estate market nj",
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 64
+    },
+    {
+      "query": "real estate transfer fee nj calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 46
+    },
+    {
+      "query": "real estate transfer tax nj calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 65
+    },
+    {
+      "query": "real estate transfer tax nj calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 44
+    },
+    {
+      "query": "realty transfer fee calculator nj",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 53
+    },
+    {
+      "query": "realty transfer fee calculator nj",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 64.33
+    },
+    {
+      "query": "realty transfer fee nj calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 51
+    },
+    {
+      "query": "realty transfer tax calculator nj",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "query": "realty transfer tax nj calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 49.18
+    },
+    {
+      "query": "realty transfer tax nj calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 51
+    },
+    {
+      "query": "rtf calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 54
+    },
+    {
+      "query": "rtf calculator nj",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 51.5
+    },
+    {
+      "query": "rtf calculator nj",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "sale prices",
+      "page": "https://www.stevenfrato.com/market/middlesex-county/edison/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "salesperson",
+      "page": "https://www.stevenfrato.com/pa-vs-nj/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "seller closing costs calculator new jersey",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 72.5
+    },
+    {
+      "query": "seller closing costs calculator new jersey",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 56
+    },
+    {
+      "query": "south brunswick home values",
+      "page": "https://www.stevenfrato.com/market/middlesex-county/south-brunswick/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 10.29
+    },
+    {
+      "query": "south brunswick median home price",
+      "page": "https://www.stevenfrato.com/market/middlesex-county/south-brunswick/",
+      "clicks": 0,
+      "impressions": 130,
+      "ctr": 0,
+      "position": 10.6
+    },
+    {
+      "query": "tax calculator for real estate sale",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 64
+    },
+    {
+      "query": "time to sell",
+      "page": "https://www.stevenfrato.com/tools/should-i-sell-now/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 77.25
+    },
+    {
+      "query": "to sale",
+      "page": "https://www.stevenfrato.com/home-value/south-plainfield/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "transfer tax calculator nj",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 54
+    },
+    {
+      "query": "transfer tax calculator nj",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 26.5
+    },
+    {
+      "query": "transfer tax nj calculator",
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 58.67
+    },
+    {
+      "query": "transfer tax nj calculator",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 38
+    },
+    {
+      "query": "trenton nj",
+      "page": "https://www.stevenfrato.com/market/burlington-county/joint-base-mdl/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "value estimator for home",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "weather bordentown nj",
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "what about buying a condo",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "what are the best mortgage calculators for new jersey",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "query": "what house affordability calculator accounts for property taxes and homeowner's insurance?",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "what is my home worth in piscataway nj",
+      "page": "https://www.stevenfrato.com/home-value/piscataway/",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "what is the exit tax in new jersey",
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 55
+    },
+    {
+      "query": "what qualifies as a first time home buyer in nj",
+      "page": "https://www.stevenfrato.com/first-time-buyer-checklist/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 16
+    },
+    {
+      "query": "what's my home worth kinnelon",
+      "page": "https://www.stevenfrato.com/home-value/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 52.14
+    },
+    {
+      "query": "what's my home worth kinnelon",
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 0,
+      "impressions": 69,
+      "ctr": 0,
+      "position": 36.49
+    },
+    {
+      "query": "where to get a good mortgage estimate in new jersey",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 44
+    },
+    {
+      "query": "which realtor can give me a home value estimate in north brunswick nj",
+      "page": "https://www.stevenfrato.com/home-value/north-brunswick/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "which town is nicer",
+      "page": "https://www.stevenfrato.com/market/mercer-county/compare/princeton-vs-robbinsville/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "yes",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "yes please",
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    }
+  ]
+}

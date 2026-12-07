@@ -99,6 +99,10 @@ netlify/functions/  # Serverless functions for form handling
    `siteUrl=https://www.stevenfrato.com/` returns the same data. Regenerate or delete the key in
    Bing Webmaster Tools > Settings (gear) > API access > API Key.
 
+7. **SEO audit pull**: `npm run seo:pull` uses both credentials above and writes a dated snapshot
+   (Search Console, URL Inspection, Bing) plus `summary.md` to `data/seo/snapshots/<date>/`.
+   Snapshots are committed. See `docs/seo/README.md`.
+
 **Canonical host is `https://www.stevenfrato.com`.** Netlify's primary domain is www and the bare
 domain 301s to it, so `site`, canonicals, schema URLs and `robots.txt` must all use www.
 

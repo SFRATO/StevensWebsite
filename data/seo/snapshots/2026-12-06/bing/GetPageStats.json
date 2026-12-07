@@ -1,0 +1,62 @@
+{
+  "siteUrl": "https://stevenfrato.com/",
+  "method": "GetPageStats",
+  "data": [
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "2026-02-06",
+      "Impressions": 2,
+      "Query": "https://stevenfrato.com/market/07095/"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "2026-02-13",
+      "Impressions": 3,
+      "Query": "https://stevenfrato.com/market/08852/"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "2026-02-13",
+      "Impressions": 1,
+      "Query": "https://stevenfrato.com/market/08882/"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "2026-02-13",
+      "Impressions": 1,
+      "Query": "https://stevenfrato.com/market/08857/"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "2026-02-20",
+      "Impressions": 2,
+      "Query": "https://stevenfrato.com/market/08816/"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "2026-02-20",
+      "Impressions": 1,
+      "Query": "https://stevenfrato.com/market/08859/"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "2026-02-20",
+      "Impressions": 1,
+      "Query": "https://stevenfrato.com/market/08854/"
+    }
+  ]
+}
