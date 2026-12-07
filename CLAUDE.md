@@ -25,6 +25,18 @@ for the Deno runtime. No office address is published — the rule makes it optio
 display"), and Steven works as a service-area agent. Emails carry a PO box (`MAILING_ADDRESS`,
 PO Box 135, Florence, NJ 08518) because CAN-SPAM requires a postal address; it never appears on the site. The site focuses on seller-focused programmatic SEO with automated market data pages, lead capture, and email nurturing.
 
+## How Steven is described (non-negotiable)
+
+Steven is a **New Jersey real estate agent** (license title: Real Estate Salesperson, with
+Real Broker, LLC). Describe him only that way: "real estate agent", "local agent", "NJ real estate
+agent" or his license title. **Never call him a data analyst, analyst, data scientist or
+"numbers guy", and never mention a past analyst or government career**, on the site, in emails,
+in ad copy, in social posts or in anything fed to an AI ad or listing tool. Steven asked for this
+in Dec 2026 after Google's ad generator, reading the old site, called him "Data Analyst Steven
+Frato". Market figures on the site are a service he offers as an agent, not his job title: write
+"local sales data" or "recent sales", never "analyst". When reviewing AI-generated ad or listing
+copy, remove any such wording before it goes live.
+
 ## Architecture
 
 ### Core Stack
