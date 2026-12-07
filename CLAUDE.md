@@ -82,6 +82,12 @@ netlify/functions/  # Serverless functions for form handling
    `public/<key>.txt` (public by design); the workflow runs it after each data deploy. Run it by
    hand after a deploy that adds or moves pages.
 
+5. **Search Console**: `npm run gsc:check [days]` lists sites and the top queries for
+   `sc-domain:stevenfrato.com` (read-only). It authenticates as
+   `gsc-reader@stevenfrato-seo.iam.gserviceaccount.com` (Cloud project `stevenfrato-seo`, no
+   billing; "Restricted" user on the property) with the key at
+   `~/.config/stevenfrato/gsc-service-account.json` (chmod 600). The key never goes in the repo.
+
 **Canonical host is `https://www.stevenfrato.com`.** Netlify's primary domain is www and the bare
 domain 301s to it, so `site`, canonicals, schema URLs and `robots.txt` must all use www.
 
