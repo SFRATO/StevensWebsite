@@ -1,0 +1,439 @@
+[
+  {
+    "url": "https://www.stevenfrato.com/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-12-07T00:54:01Z",
+    "googleCanonical": "https://www.stevenfrato.com/",
+    "userCanonical": "https://www.stevenfrato.com/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED"
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-12-07T00:42:01Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/",
+    "userCanonical": "https://www.stevenfrato.com/market/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/burlington-county/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-12-07T00:44:00Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/burlington-county/",
+    "userCanonical": "https://www.stevenfrato.com/market/burlington-county/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/mercer-county/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-22T07:22:44Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/mercer-county/",
+    "userCanonical": "https://stevenfrato.com/market/mercer-county/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/camden-county/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-12-07T00:46:01Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/camden-county/",
+    "userCanonical": "https://www.stevenfrato.com/market/camden-county/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/nj-seller-closing-costs/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-12-07T00:42:00Z",
+    "googleCanonical": "https://www.stevenfrato.com/nj-seller-closing-costs/",
+    "userCanonical": "https://www.stevenfrato.com/nj-seller-closing-costs/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/home-value/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-20T13:10:20Z",
+    "googleCanonical": "https://www.stevenfrato.com/home-value/",
+    "userCanonical": "https://stevenfrato.com/home-value/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/moving-to/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-20T06:40:40Z",
+    "googleCanonical": "https://www.stevenfrato.com/moving-to/",
+    "userCanonical": "https://stevenfrato.com/moving-to/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/about/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-20T09:10:43Z",
+    "googleCanonical": "https://www.stevenfrato.com/about/",
+    "userCanonical": "https://stevenfrato.com/about/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/contact/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-03T09:07:51Z",
+    "googleCanonical": "https://www.stevenfrato.com/contact/",
+    "userCanonical": "https://stevenfrato.com/contact/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-24T23:11:07Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+    "userCanonical": "https://stevenfrato.com/market/burlington-county/moorestown/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/mercer-county/princeton/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-30T13:03:08Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/mercer-county/princeton/",
+    "userCanonical": "https://stevenfrato.com/market/mercer-county/princeton/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/burlington-county/mount-laurel/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-30T11:20:34Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/burlington-county/mount-laurel/",
+    "userCanonical": "https://stevenfrato.com/market/burlington-county/mount-laurel/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/burlington-county/mount-holly/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-22T16:55:16Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/burlington-county/mount-holly/",
+    "userCanonical": "https://stevenfrato.com/market/burlington-county/mount-holly/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/mercer-county/ewing/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-25T12:22:00Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/mercer-county/ewing/",
+    "userCanonical": "https://stevenfrato.com/market/mercer-county/ewing/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/mercer-county/hamilton/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-19T06:57:20Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/mercer-county/hamilton/",
+    "userCanonical": "https://stevenfrato.com/market/mercer-county/hamilton/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/mercer-county/princeton-junction/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-10-25T12:19:01Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/mercer-county/princeton-junction/",
+    "userCanonical": "https://stevenfrato.com/market/mercer-county/princeton-junction/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/burlington-county/willingboro/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-10-11T12:17:32Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/burlington-county/willingboro/",
+    "userCanonical": "https://stevenfrato.com/market/burlington-county/willingboro/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/mercer-county/east-windsor/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-22T21:20:49Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/mercer-county/east-windsor/",
+    "userCanonical": "https://stevenfrato.com/market/mercer-county/east-windsor/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/burlington-county/evesham/",
+    "retiredTo": null,
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-20T20:07:05Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/burlington-county/evesham/",
+    "userCanonical": "https://stevenfrato.com/market/burlington-county/evesham/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/tools/affordability-calculator/",
+    "retiredTo": "/market/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-12-04T16:43:15Z",
+    "googleCanonical": "https://www.stevenfrato.com/tools/affordability-calculator/",
+    "userCanonical": "https://stevenfrato.com/tools/affordability-calculator/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/tools/home-value-estimator/",
+    "retiredTo": "/home-value/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-12-05T18:05:48Z",
+    "googleCanonical": "https://www.stevenfrato.com/tools/home-value-estimator/",
+    "userCanonical": "https://stevenfrato.com/tools/home-value-estimator/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+    "retiredTo": "/nj-seller-closing-costs/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-18T06:14:12Z",
+    "googleCanonical": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+    "userCanonical": "https://stevenfrato.com/tools/proceeds-calculator/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/middlesex-county/edison/",
+    "retiredTo": "/market/camden-county/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-09T00:04:52Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/middlesex-county/edison/",
+    "userCanonical": "https://stevenfrato.com/market/middlesex-county/edison/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  },
+  {
+    "url": "https://www.stevenfrato.com/market/burlington-county/cherry-hill/",
+    "retiredTo": "/market/camden-county/cherry-hill/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "indexingState": "INDEXING_ALLOWED",
+    "robotsTxtState": "ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "lastCrawlTime": "2026-11-20T23:41:54Z",
+    "googleCanonical": "https://www.stevenfrato.com/market/burlington-county/cherry-hill/",
+    "userCanonical": "https://stevenfrato.com/market/burlington-county/cherry-hill/",
+    "crawledAs": "MOBILE",
+    "mobileVerdict": "VERDICT_UNSPECIFIED",
+    "richResults": [
+      "Breadcrumbs",
+      "Datasets"
+    ]
+  }
+]

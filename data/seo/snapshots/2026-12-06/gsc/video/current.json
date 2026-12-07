@@ -1,0 +1,17 @@
+{
+  "site": "sc-domain:stevenfrato.com",
+  "type": "video",
+  "startDate": "2026-09-05",
+  "endDate": "2026-12-03",
+  "dimensions": [
+    "query",
+    "page"
+  ],
+  "totals": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "position": 0
+  },
+  "rows": []
+}

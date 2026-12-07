@@ -1,0 +1,78 @@
+{
+  "siteUrl": "https://stevenfrato.com/",
+  "method": "GetQueryStats",
+  "data": [
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "2026-02-06",
+      "Impressions": 2,
+      "Query": "07095 market trends"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "2026-02-13",
+      "Impressions": 1,
+      "Query": "08882 market conditions"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "2026-02-13",
+      "Impressions": 1,
+      "Query": "08857 market trends"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "2026-02-13",
+      "Impressions": 1,
+      "Query": "08852 market trends"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "2026-02-13",
+      "Impressions": 1,
+      "Query": "08852 market trends redfin"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "2026-02-20",
+      "Impressions": 1,
+      "Query": "08859 30 years real estate market trends"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "2026-02-20",
+      "Impressions": 1,
+      "Query": "08816 market trend"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "2026-02-20",
+      "Impressions": 1,
+      "Query": "eclegeno martket 08854"
+    },
+    {
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "2026-02-20",
+      "Impressions": 1,
+      "Query": "08816 mraket trend"
+    }
+  ]
+}

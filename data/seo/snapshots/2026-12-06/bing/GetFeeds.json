@@ -1,0 +1,26 @@
+{
+  "siteUrl": "https://stevenfrato.com/",
+  "method": "GetFeeds",
+  "data": [
+    {
+      "Compressed": false,
+      "FileSize": 1222,
+      "LastCrawled": "2026-12-07",
+      "Status": "Success",
+      "Submitted": "2026-12-07",
+      "Type": "Sitemap Index",
+      "Url": "https://www.stevenfrato.com/sitemap-index.xml",
+      "UrlCount": 1
+    },
+    {
+      "Compressed": false,
+      "FileSize": 674,
+      "LastCrawled": "2026-01-26",
+      "Status": "Success",
+      "Submitted": "2026-01-26",
+      "Type": "Sitemap Index",
+      "Url": "https://stevenfrato.com/sitemap-index.xml",
+      "UrlCount": 1
+    }
+  ]
+}

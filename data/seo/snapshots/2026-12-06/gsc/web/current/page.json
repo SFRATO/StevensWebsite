@@ -1,0 +1,1285 @@
+{
+  "site": "sc-domain:stevenfrato.com",
+  "type": "web",
+  "startDate": "2026-09-05",
+  "endDate": "2026-12-03",
+  "dimensions": [
+    "page"
+  ],
+  "rows": [
+    {
+      "page": "https://www.stevenfrato.com/tools/proceeds-calculator/",
+      "clicks": 6,
+      "impressions": 609,
+      "ctr": 0.0099,
+      "position": 18.63
+    },
+    {
+      "page": "https://www.stevenfrato.com/",
+      "clicks": 3,
+      "impressions": 46,
+      "ctr": 0.0652,
+      "position": 3.7
+    },
+    {
+      "page": "https://www.stevenfrato.com/tools/affordability-calculator/",
+      "clicks": 3,
+      "impressions": 2288,
+      "ctr": 0.0013,
+      "position": 9.65
+    },
+    {
+      "page": "https://www.stevenfrato.com/about/",
+      "clicks": 2,
+      "impressions": 43,
+      "ctr": 0.0465,
+      "position": 9.07
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/edison/",
+      "clicks": 2,
+      "impressions": 330,
+      "ctr": 0.0061,
+      "position": 10.83
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/bordentown/",
+      "clicks": 2,
+      "impressions": 35,
+      "ctr": 0.0571,
+      "position": 11.2
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/",
+      "clicks": 1,
+      "impressions": 47,
+      "ctr": 0.0213,
+      "position": 26.87
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/edison/",
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/pa-vs-nj/",
+      "clicks": 1,
+      "impressions": 147,
+      "ctr": 0.0068,
+      "position": 13.43
+    },
+    {
+      "page": "https://www.stevenfrato.com/tools/home-value-estimator/",
+      "clicks": 1,
+      "impressions": 982,
+      "ctr": 0.001,
+      "position": 24.98
+    },
+    {
+      "page": "https://stevenfrato.com/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1.5
+    },
+    {
+      "page": "https://stevenfrato.com/home-value/east-brunswick/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "page": "https://stevenfrato.com/home-value/metuchen/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://stevenfrato.com/market/burlington-county/compare/mount-laurel-vs-moorestown/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 6.17
+    },
+    {
+      "page": "https://stevenfrato.com/market/burlington-county/price/homes-under-500k/",
+      "clicks": 0,
+      "impressions": 34,
+      "ctr": 0,
+      "position": 8.47
+    },
+    {
+      "page": "https://www.stevenfrato.com/areas/",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 7.56
+    },
+    {
+      "page": "https://www.stevenfrato.com/contact",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 3.17
+    },
+    {
+      "page": "https://www.stevenfrato.com/contact/",
+      "clicks": 0,
+      "impressions": 66,
+      "ctr": 0,
+      "position": 64.52
+    },
+    {
+      "page": "https://www.stevenfrato.com/first-time-buyer-checklist/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 42.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/barrington/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/berlin/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/beverly/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/bordentown/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/browns-mills/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/burlington/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/cherry-hill/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/cinnaminson/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.57
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/colonia/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/cream-ridge/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/east-brunswick/",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 7.11
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/east-windsor/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/eastampton/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/edgewater-park/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/edison/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/ewing/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/florence/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/haddonfield/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.67
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/hamilton-square/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/hamilton/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/highland-park/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/kendall-park/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/marlton/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/medford/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 6.75
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/middlesex/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/milltown/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/monroe-township/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.8
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/moorestown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/mount-holly/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/mount-laurel/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/new-brunswick/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/north-brunswick/",
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 5.62
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/old-bridge/",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 6.56
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/parlin/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/pemberton/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/pennington/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/perth-amboy/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/piscataway/",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 7.17
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/plainsboro/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/port-reading/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/princeton-junction/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 35
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/princeton/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.67
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/robbinsville/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 6.17
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/roebling/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 45
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/somerset/",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 7.44
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/somerville/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/south-amboy/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/south-plainfield/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.75
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/spotswood/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/trenton/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/voorhees/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/willingboro/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/home-value/woodbridge/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.33
+    },
+    {
+      "page": "https://www.stevenfrato.com/listings/10-boxwood-ct-ewing/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/listings/10-edinburgh-ln-mount-laurel/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10.67
+    },
+    {
+      "page": "https://www.stevenfrato.com/listings/100-kingsdale-ave-cherry-hill/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/listings/206-chestnut-st-mount-holly/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/listings/3229-howard-ave-pennsauken/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.33
+    },
+    {
+      "page": "https://www.stevenfrato.com/listings/402-starfish-ln-egg-harbor-township/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/",
+      "clicks": 0,
+      "impressions": 120,
+      "ctr": 0,
+      "position": 24.86
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/07095/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08550/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10.25
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08608/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08611/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08620/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08628/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08641/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08648/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08816/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08828/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08830/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.25
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08837/",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08850/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08861/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08876/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08884/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/08904/",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 4.63
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/atco/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/barrington/",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/berlin/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/beverly/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.4
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/bordentown/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/cherry-hill/",
+      "clicks": 0,
+      "impressions": 322,
+      "ctr": 0,
+      "position": 11.32
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/cinnaminson/",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 8.86
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/columbus/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/compare/marlton-vs-mount-laurel/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 11.25
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/compare/medford-vs-marlton/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/compare/moorestown-vs-cherry-hill/",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 8.75
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/compare/mount-laurel-vs-moorestown/",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 6.53
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/delran/",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 8.87
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/eastampton/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/evesham/",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 7.47
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/florence/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.2
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/haddonfield/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/hainesport/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/jobstown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/joint-base-mdl/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/lumberton/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 6.4
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/manahawkin/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 8.83
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/medford/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9.29
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/moorestown/",
+      "clicks": 0,
+      "impressions": 278,
+      "ctr": 0,
+      "position": 13.49
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/mount-holly/",
+      "clicks": 0,
+      "impressions": 33,
+      "ctr": 0,
+      "position": 9.03
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/mount-laurel/",
+      "clicks": 0,
+      "impressions": 35,
+      "ctr": 0,
+      "position": 11.2
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/palmyra/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/pemberton/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/price/homes-under-500k/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/rancocas/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/riverside/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/southampton/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/voorhees/",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 8.25
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/willingboro/",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 9.57
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/burlington-county/wrightstown/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/",
+      "clicks": 0,
+      "impressions": 145,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/compare/princeton-vs-lawrence/",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/compare/princeton-vs-robbinsville/",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 6.11
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/compare/robbinsville-vs-east-windsor/",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/cream-ridge/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/east-windsor/",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 6.85
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/ewing/",
+      "clicks": 0,
+      "impressions": 32,
+      "ctr": 0,
+      "position": 9.19
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/hamilton/",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 8.22
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/lawrence/",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 7.63
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/mercerville/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.75
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/pennington/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.67
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/price/homes-under-600k/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/price/homes-under-800k/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/princeton-junction/",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 7.7
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/mercer-county/princeton/",
+      "clicks": 0,
+      "impressions": 42,
+      "ctr": 0,
+      "position": 10.9
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/avenel/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/cranbury/",
+      "clicks": 0,
+      "impressions": 40,
+      "ctr": 0,
+      "position": 8.82
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/dayton/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/dunellen/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/east-brunswick/",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 10.85
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/iselin/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/jamesburg/",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 7.75
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/kendall-park/",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 8.91
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/milltown/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/monroe-township/",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 8.73
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/new-brunswick/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.8
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/north-brunswick/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/old-bridge/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/parlin/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/plainsboro/",
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 8.63
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/port-reading/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/sewaren/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/somerville/",
+      "clicks": 0,
+      "impressions": 34,
+      "ctr": 0,
+      "position": 8.68
+    },
+    {
+      "page": "https://www.stevenfrato.com/market/middlesex-county/south-brunswick/",
+      "clicks": 0,
+      "impressions": 216,
+      "ctr": 0,
+      "position": 9.86
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 8.73
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/cinnaminson/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/east-brunswick/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/east-windsor/",
+      "clicks": 0,
+      "impressions": 41,
+      "ctr": 0,
+      "position": 8.02
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/hamilton/",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 6.92
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/lawrence/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/medford/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.8
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/metuchen/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/moorestown/",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 29.31
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/mount-laurel/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/old-bridge/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/piscataway/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/robbinsville/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/south-brunswick/",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 11.56
+    },
+    {
+      "page": "https://www.stevenfrato.com/moving-to/woodbridge/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://www.stevenfrato.com/tools/",
+      "clicks": 0,
+      "impressions": 244,
+      "ctr": 0,
+      "position": 49.3
+    },
+    {
+      "page": "https://www.stevenfrato.com/tools/should-i-sell-now/",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 29.58
+    }
+  ]
+}
