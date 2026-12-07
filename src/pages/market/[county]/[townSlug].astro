@@ -138,7 +138,9 @@ const localZipRows = (local?.zips ?? [])
 const hasMovingGuide = Boolean(getTownGuide(townName));
 
 // SEO
-const metaTitle = `${townName}, NJ House Prices & Real Estate Market | ${currentMonthYear}`;
+// Short month keeps the title near 60 characters before the brand suffix.
+const shortMonthYear = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+const metaTitle = `${townName}, NJ Housing Market & Home Values (${shortMonthYear})`;
 const metaDesc = zipData?.median_sale_price
   ? `${townName}, NJ house prices: median sale price ${formatCurrency(zipData.median_sale_price)}${zipData.inventory != null ? `, ${zipData.inventory} homes for sale` : ''}${zipData.median_dom != null ? `, median ${Math.round(zipData.median_dom)} days on market` : ''}. ${townName} home values, updated monthly.`
   : `${townName}, NJ home values, house prices, homes for sale and real estate market data from local agent Steven Frato.`;
