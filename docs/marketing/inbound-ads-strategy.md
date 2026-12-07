@@ -1,334 +1,393 @@
 # Inbound and paid ads strategy
 
-Status: draft for Steven's review, Dec 2026. Nothing in this document has been launched, and
-nothing gets spent until Steven sets the budget himself. Ad copy is written separately (task A1).
-This document gives the plan, the angles and the rules that copy has to follow.
+Draft for Steven's review · December 6, 2026 · S3
 
-**Goal:** seller leads first, buyer leads second, from Burlington, Mercer and Camden Counties.
-**Who is advertising:** Real Broker, LLC, Licensed Real Estate Broker, with Steven Frato as Real
-Estate Salesperson (NJ License #2567370). Describe Steven only as a New Jersey real estate agent.
-See `AGENTS.md` and `CLAUDE.md`.
+**Real Broker, LLC, Licensed Real Estate Broker**
+Steven Frato, Real Estate Salesperson · NJ License #2567370
+Cell (609) 496-3330
 
----
+Generate seller leads first, buyer leads second, in Burlington, Mercer and Camden Counties.
+This is a planning document, not launch authority. Steven sets all budgets and authorizes any
+spending. No campaigns, billing, tracking code or website pages were changed for this task.
+Final ad copy belongs to A1; this document supplies angles and acceptance criteria only.
+Follow `AGENTS.md`, `CLAUDE.md` and the identity constants in `src/data/contact.ts`.
 
-## 1. What we start with
+## 1. Decision and evidence
 
-| Asset | State |
+Use one tightly scoped seller campaign for the promotional pilot **only if** Steven accepts the
+actual offer terms and its compliant ad previews pass review. Prefer controlled Search for the
+ongoing program. Do not split a small pilot across buyer, brand, Meta and Performance Max campaigns.
+Maintain organic inbound content regardless of whether Steven elects to advertise.
+
+Inputs below are supplied by the assignment, not a fresh account export:
+
+| Input | Implication |
 |---|---|
-| Google promo credit | $500, offered through the Business Profile flow for a simplified ("Smart") campaign. **Read the offer terms in the account before accepting.** These credits usually need a minimum spend in a set window first, and that spend is Steven's decision. |
-| Call number | (609) 496-3330, labelled **Cell** in every ad and asset (N.J.A.C. 11:5-6.1(d)) |
-| Default final URL | `https://www.stevenfrato.com/` (home page) |
-| Special ad category | Housing on Google and Meta: no targeting or exclusion by age, gender, parental status, marital status or ZIP code |
-| Organic demand (GSC, last 3 months) | `nj exit tax calculator` (141 impressions, most clicks), `home value estimator` (772 impressions), `south brunswick median home price`, `nj transfer tax calculator`, many `how much house can i afford in moorestown` variants |
-| Offers on the site | Seller net sheet (`/nj-seller-closing-costs/`, "Ask Steven"), market report form, first-time seller and buyer checklists, cash-offer intake, town matcher, contact form and qualification quiz |
-| Not available | No free CMA or instant valuation offer, no calculator tools (the `/tools/*` pages were retired and 301), and no testimonials |
-| Tracking | Matomo (cookieless until consent), GA4 loaded only after consent, Meta Pixel on every page (not consent-gated, an owner-approved decision recorded in `MetaPixel.astro`). There is no Google Ads tag yet. |
+| $500 Google promotional credit through the Business Profile simplified/“Smart” flow | Credit is not a $500 cash budget or proof that advertising will be free. Verify eligibility, qualifying spend, deadlines, eligible campaign types and expiration in the account. |
+| Four headlines (30 characters each), up to five long headlines (90), descriptions (90), call button and home-page final URL | These are the observed wizard constraints, not proof of campaign type. Confirm the actual type before launch; do not assume Smart, Search and PMax controls are interchangeable. |
+| `nj exit tax calculator`: 141 impressions, strongest clicks over the supplied three-month GSC window | Organic education opportunity; clicks do not establish paid conversion demand. |
+| `home value estimator`: 772 impressions | Interest in property value, but the site provides town figures, not a personal estimate. |
+| `nj transfer tax calculator`, `south brunswick median home price`, Moorestown affordability variants | Separate seller fee education, out-of-area demand and buyer research instead of bidding on all GSC queries. |
+| Retired tools; `/nj-seller-closing-costs/` now covers exit tax and transfer fees | Never send ads to `/tools/*`, even through redirects. Never promise an interactive calculator. |
+| No CMA/free valuation offer; no testimonials exist | No personal valuation CTA, review assets, invented ratings or client quotations. |
 
-What the GSC data tells us: the searches that already find the site are seller money questions
-(exit tax, transfer fee, what is my home worth) and buyer budget questions in particular towns. Paid
-search should start with those two groups, because the site already has pages that answer them.
+The supplied campaign falls under Google's US Housing targeting restrictions. Meta requires the
+Housing special ad category. Neither channel should use age, gender, parental or marital status,
+ZIP targeting/exclusions, or proxies for protected traits. Google's policy explicitly includes
+real estate services. [Google Housing policy](https://support.google.com/adspolicy/answer/16701755?hl=en)
 
----
+## 2. Inbound architecture
 
-## 2. Campaign architecture
+Organic search / Business Profile → relevant existing educational page → one clear next step
+(contact Steven, request a town report, or request a checklist) → existing validated intake →
+Steven follows up → record qualification, conversation and appointment outcome.
 
-### 2.1 Options compared
+- **Seller path:** closing-cost guide or town sales figures → net-sheet conversation through
+  `/contact/`, town report or seller checklist → seller follow-up. A town report is not a CMA.
+- **Buyer path:** town figures / relocation guidance → buyer checklist, town matcher or contact →
+  buyer follow-up. A median sale price is not a borrowing limit or mortgage approval.
+- Keep useful answers readable before requesting contact information (reciprocity). Explain exactly
+  what arrives after submission (reduce uncertainty). Give one primary CTA per intent (choice
+  simplicity), with Cell as a practical alternative. Do not use preselected marketing consent,
+  false urgency, pressure about taxes or fabricated social proof.
+- Maintain and internally link `/nj-seller-closing-costs/`, `/home-value/`, actual town pages and
+  the seller checklist. Use GSC to inspect destination pages and retired-tool redirects, not just
+  query counts. Keep Business Profile identity, service areas and website link accurate; add
+  campaign UTMs to its website link if Steven chooses to measure it separately.
+- Existing follow-up is subject to the intake/drip switches documented in `CLAUDE.md`; do not
+  assume production enrollment is enabled. Verify notification, consent, suppression and delivery
+  before relying on nurture. Never reenroll unsubscribed leads or treat a cookie decision as email
+  or SMS marketing consent.
 
-| Option | Fit for Steven | Control | Verdict |
-|---|---|---|---|
-| **Smart campaign** (Business Profile flow) | Easy, and the $500 credit is tied to it | Low. Keyword *themes* rather than keywords, one final URL, little search-term control, small reporting | **Use it for the credit** with the guardrails in 2.2. Google has been moving Smart campaigns into Performance Max. If the flow offers PMax instead, apply the PMax guardrails below. |
-| **Search campaign** (Expert mode) | Best fit for seller intent: exact and phrase keywords, one landing page per ad group, negatives, call assets | High | **The main campaign after the credit.** |
-| **Performance Max** | Spends across YouTube, Display, Discover and Gmail. Tends to find cheap, low-intent form fills. Housing limits weaken its audience signals | Low to medium | **Not yet.** Revisit only after Search has 30 or more tracked conversions a month and offline lead quality is being fed back. |
-| **Local Services Ads** (Google Screened, pay per lead) | Real estate agents are an LSA category in many US markets. Charged per lead, not per click, and appears above Search ads | Low (Google sets the ranking from reviews, responsiveness and budget) | **Check eligibility now.** Steven checks it in the LSA sign-up flow for his service-area towns. It needs license verification and a background check, and the brokerage may have to confirm. Reviews strongly affect ranking, and there are none yet, so expect slow volume at first. |
-| **Meta lead ads** (Facebook/Instagram, Housing category) | Good for sellers who are *thinking about* selling but not searching yet. The pixel and the cash-offer and town-matcher funnels are already built | Medium. Housing category means a broad audience with at least a 15-mile radius and no lookalikes | **Second channel**, after Google Search is tracking properly. Send traffic to the site funnels (`/cash-offer/`, `/town-matcher/`) rather than instant forms, so leads go through our intake, gate and drip. |
+## 3. Paid campaign architecture
 
-### 2.2 Phase 1: the $500 credit (Smart campaign)
-
-What to set up (Steven does this in the Google Ads UI, with his own budget):
-
-1. **Business name:** the account and ads must carry **Real Broker, LLC** as well as Steven's name. If the
-   Smart flow uses only the Business Profile name, check that the profile name and the ad text together
-   meet the rule: brokerage named, and more prominent than Steven (see section 7).
-2. **Final URL:** the home page leads with a buyer message ("Get in a house and start building your
-   equity"). For a seller-first campaign, set the final URL to **`/home-value/`** or
-   **`/nj-seller-closing-costs/`**. If the flow insists on the home page, accept it and treat it as a known
-   weakness. Gap G1 below fixes this properly.
-3. **Location:** the Burlington, Mercer and Camden county areas, or a radius around Bordentown that covers
-   them. ZIP targeting is not allowed under Housing. Set "people in or regularly in" the area, not
-   "interested in".
-4. **Keyword themes:** keep to five to seven seller themes from section 3 (for example "sell my house",
-   "home value", "real estate agent", "NJ realty transfer fee", "exit tax"). Remove any theme Google
-   adds automatically that points at rentals, jobs or licensing.
-5. **Negative themes:** add every negative keyword theme the flow accepts, using section 3.3.
-6. **Call button:** (609) 496-3330, with the label "Cell" in the ad text. Turn call reporting on.
-7. **Ad text:** from task A1, checked against section 7 before it is saved. **Review every ad Google's
-   generator suggests**; it reads the site and has written "data analyst" before.
-
-What the credit is for: learning which seller themes bring calls and form fills, at a cost that is
-mostly Google's money. It is not meant to run unattended.
-
-### 2.3 Phase 2: Search campaign (after the credit, if Steven approves a budget)
-
-| Campaign | Ad groups | Match types | Bidding |
-|---|---|---|---|
-| **S-Seller** (most of whatever budget Steven sets) | 1 Sell + agent (sell my house / listing agent + county or town), 2 Home value (what is my home worth + town), 3 Closing costs and fees (transfer fee, exit tax, seller closing costs NJ), 4 Cash/as-is (sell house fast/as-is NJ, to `/cash-offer/`) | Exact and phrase only | Manual CPC or Maximize Clicks with a bid cap for the first 30 conversions, then Maximize Conversions with seller form + qualified calls as the primary goals |
-| **B-Buyer** (smaller share) | 1 Town buyers (homes for sale / real estate agent + town), 2 Affordability (how much house can I afford in + town), 3 First-time buyer NJ | Exact and phrase | Same, with buyer conversions as primary goals for this campaign only |
-| **Brand** (tiny) | "steven frato", "steven frato real estate" | Exact | Manual CPC. Protects the name and is cheap |
-
-Settings for every campaign: Search Network only (no Display expansion, no search partners at first),
-call assets with the "Cell" label in the text, a location asset is not used (no office address is
-published), sitelinks to `/home-value/`, `/nj-seller-closing-costs/`, `/first-time-seller-checklist/`
-and `/contact/`, and ad schedule matching the hours Steven can answer his cell.
-
-### 2.4 Phase 3: Meta (optional, once Google is measured)
-
-- **Seller campaign:** Housing special ad category, objective Leads with website conversions, optimise
-  on the existing `Lead` event, which `cash-offer.astro` fires only for qualified sellers. Destination
-  `/cash-offer/`. Audience: the three counties as a radius of 15 miles or more, broad, no detailed
-  targeting.
-- **Buyer campaign:** destination `/town-matcher/`, optimise on `TownMatcherCompleted`.
-- Do not use Meta instant forms at first. They bypass our validation, the registration gate and the
-  drip enrolment, and they usually bring lower-intent leads.
-
----
-
-## 3. Keyword themes and negatives
-
-### 3.1 Seller themes (primary)
-
-| Theme | Example keywords (exact/phrase) | Source / intent |
+| Channel | Pilot decision | Later decision / guardrails |
 |---|---|---|
-| Exit tax and transfer fee | `nj exit tax`, `nj exit tax calculator`, `nj realty transfer fee`, `nj transfer tax calculator`, `nj seller closing costs`, `who pays transfer tax in nj` | GSC top clicks. High seller intent: people about to sell |
-| Home value | `what is my home worth [town]`, `home value [town] nj`, `[town] home prices`, `home value estimator nj` | GSC 772 impressions on `home value estimator`. See the warning below |
-| Sell + agent | `sell my house [town] nj`, `listing agent [county] county`, `real estate agent [town] nj`, `how to sell my house nj` | Core seller intent |
-| Cash / as-is | `sell house as is nj`, `sell my house fast [county] county`, `cash offer house nj` | Goes to `/cash-offer/`, which compares a direct cash sale with a listing |
-| Timing and first sale | `first time selling a house nj`, `when to sell my house`, `selling a house checklist` | Goes to `/first-time-seller-checklist/` |
+| Smart / simplified Business Profile campaign | One seller campaign if the actual type, promo terms, budget and compliance are confirmed. Keyword themes and negative themes offer less control than Search. | Inspect the available search-term report. If controls cannot enforce compliance or query relevance, keep paused; the credit is not a reason to launch. |
+| Standard Search | Prefer instead of Smart if the offer permits it; otherwise the preferred successor. | One seller campaign with intent ad groups, exact/phrase keywords, campaign negatives, fixed landing pages and campaign-specific goals. Add a separately capped buyer campaign only with Steven's authorization. |
+| Performance Max | Defer; do not silently accept it if the wizard changes campaign type. | Consider only after reliable seller lead measurement, quality feedback and an approved incremental test budget. It spans multiple surfaces and uses automation; disable text customization and final URL expansion, supply reviewed assets, and review generated video/image treatments. No numerical conversion threshold guarantees readiness. |
+| Local Services Ads (LSA) | Research eligibility, no enrollment/spend. Real estate is a supported US category; **Steven's NJ account/service-area eligibility is unverified**. | Check real estate category availability for his actual service areas, professional license and any background/business/insurance checks requested, GBP verification/matching, headshot, review requirements and brokerage approval. Pay-per-lead pricing does not guarantee qualified sellers. Do not assume zero reviews merely reduces rank: category review requirements may prevent launch. Current Google documentation uses “Google Verified”; do not promise a badge before approval. |
+| Meta website lead campaign | Optional second channel after Search measurement and response process work. | Seller-first, Housing category, broad permitted geography. `/cash-offer/` has an existing qualified Meta `Lead` funnel; audit the offer and qualification before use. Do not optimize on low-intent starts. Buyer town matcher remains separate. |
+| Meta instant lead ads | Optional alternative, not launch-ready. | Higher-intent/review-step form where available, privacy link, explicit expected follow-up and only necessary contact/seller-intent questions. Connect delivery to validated intake, deduplication, suppression and notifications before spending; test failures and delivery latency. Native forms bypass existing site forms and are not automatically in the drip system. Compare qualified conversations, not cheap form counts. |
 
-Warning about "estimator" and "calculator": there is no calculator or instant estimate on the site
-any more. An ad that promises one is misleading and will get a poor landing page experience score.
-Bid on these words only with ad text that says what the page really has (the fee schedule and exit tax
-figures worked out, or recent sale prices by town). Gap G2 would let us honestly use the word again.
+LSA availability and checks remain account-specific; no sign-in or eligibility checker was used.
+[Google LSA overview](https://support.google.com/localservices/answer/6224841?hl=en)
+PMax automation can change text and destinations; disabling those settings is a deliberate control
+choice. [Google text customization controls](https://support.google.com/google-ads/answer/14337369?hl=en)
 
-### 3.2 Buyer themes (secondary)
+### Promotional pilot setup (Steven or an authorized operator)
 
-| Theme | Example keywords | Landing page |
-|---|---|---|
-| Affordability by town | `how much house can i afford in moorestown` (and other towns), `[town] home prices` | Town page `/market/[county]/[town]/` (gap G3) |
-| Price range | `homes under 400k burlington county`, `houses under 300k camden county` | `/market/[county]/price/homes-under-[n]k/` |
-| Relocation | `moving to [town] nj`, `living in [town] nj` | `/moving-to/[town]/` |
-| First-time buyer | `first time home buyer nj`, `first time buyer checklist nj` | `/first-time-buyer-checklist/` |
-| Town choice | `best towns to live in south jersey` is a Fair Housing risk as ad text. Bid on `south jersey towns`, `where to live south jersey` | `/town-matcher/` |
+1. Record offer terms: redemption date, required eligible cash spend, deadline, credit activation
+   delay, credit expiry, eligible products, taxes/fees and billing after exhaustion. Get Steven's
+   explicit maximum cash exposure and run dates. Do not assume spend made before redemption counts,
+   or that switching modes preserves the offer. [Promotional offers](https://support.google.com/google-ads/answer/6388096)
+2. Confirm the campaign type in settings. For true Smart, choose a few coherent seller themes:
+   listing agent, selling a home and seller closing-cost guidance. Use only themes whose ad and
+   single destination agree. Do not mix buyer affordability into this campaign.
+3. Prefer `/nj-seller-closing-costs/` for a fee-education pilot or a relevant town page for town-sales
+   intent. `/home-value/` is a directory, adding another step. The supplied default is
+   `https://www.stevenfrato.com/`; if the wizard fixes it there, audit the seller path and message
+   match before proceeding. Record the limitation; a mismatched destination is not automatically
+   acceptable for the credit.
+4. Select permitted county/city geography where offered. In Search use presence (“in or regularly
+   in”) rather than interest targeting. A radius may spill into PA or outside service counties;
+   inspect the map and location report. Never replace service-area targeting with ZIPs. If Smart
+   lacks a Search control, record the limitation rather than claiming it is configured.
+5. Use only A1's approved assets within the observed character limits. Test **every served
+   combination**, including mobile, long-headline and call presentations. Brokerage first and
+   more prominent, full brokerage designation, licensed name and Cell label must survive truncation
+   and asset rotation. If the format cannot retain them, do not run that format. Landing-page
+   disclosures do not repair an incomplete ad. Do not rename the GBP solely to stuff disclosures.
+6. Call button routes to **Cell (609) 496-3330**. Enable call reporting if available; schedule call
+   assets during Steven's confirmed answering hours. No call-hours or response-time promise is
+   assumed. Disable unreviewed auto-applied creative/budget changes wherever available.
+7. Add supported negative themes, review actual search terms and test conversions before enabling.
+   Smart negatives do not cover close variants automatically. [Smart negative themes](https://support.google.com/google-ads/answer/10138845)
 
-### 3.3 Negative keywords (account-level list)
+### Search successor
 
-| Group | Negatives |
+Start with one seller campaign rather than separate county budgets that fragment learning:
+
+| Ad group | Role / destination |
 |---|---|
-| Out of area | `south brunswick`, `middlesex`, `monmouth`, `ocean county`, `bergen`, `essex`, `hudson`, `morris`, `somerset`, `union county`, `philadelphia`, `pa`, `pennsylvania`, `delaware`, `new york`, `ny`. Note: `south brunswick median home price` appears in GSC from the retired Middlesex pages, so it is **not** demand we can serve. |
-| Portals and DIY | `zillow`, `zestimate`, `redfin`, `realtor.com`, `trulia`, `fsbo`, `for sale by owner`, `opendoor`, `offerpad` |
-| Rentals | `rent`, `rental`, `rentals`, `apartment`, `apartments`, `lease`, `section 8`, `landlord`, `tenant` |
-| Careers and licensing | `job`, `jobs`, `salary`, `career`, `license`, `course`, `exam`, `school`, `become a`, `hiring` |
-| Commission and fees | `commission`, `commission rate`, `discount realtor`, `flat fee`, `1 percent` (we never discuss commission in ads, and these searches want a price comparison) |
-| Non-housing tax noise | `exit tax florida`, `exit tax new york`, `property tax appeal`, `tax lien`, `sheriff sale` (review: foreclosure searches can be sellers, decide after seeing search terms) |
-| Other | `free` alone is *not* a negative (people search "free home value"), `mortgage rates`, `refinance`, `heloc`, `appraiser`, `home inspector`, `contractor` |
+| Sell + listing agent + served town/county | Highest commercial priority; relevant town page and contact until a seller service page exists. |
+| Seller fees / exit-tax explanation | Small, separately observed education group → closing-cost guide. |
+| Town sale prices | Recent local sales → actual town page; no estimator offer. |
+| Seller checklist | Optional informational group → seller checklist; evaluate quality separately. |
+| Cash/as-is | Optional only after offer and measurement audit; `/cash-offer/` is not ready for Google site conversion optimization. |
 
-Review the search-terms report weekly in Search campaigns and add to this list. Smart campaigns show
-less, so check what they do show.
+Use exact and phrase initially; review close variants. Search only, Display expansion and search
+partners off initially, AI text/URL expansion off, reviewed sitelinks and call assets. Avoid broad
+match until quality and spend can be controlled. Capped Maximize Clicks or manual CPC where
+available can establish a baseline; conversion bidding requires clean primary actions and reliable
+volume/quality, not an arbitrary “30 conversions” switch. No fabricated target CPA or revenue values.
+A separate buyer campaign and optional exact brand group need Steven's own approved allocations;
+brand may be unnecessary at this stage and its results must remain separate from new demand.
 
----
+## 4. Keyword themes and negatives
 
-## 4. Landing pages
+Examples are research seeds, **not final ad text**. Replace town placeholders only with actually
+served towns. Start narrow; GSC impressions do not establish CPCs, profitability or purchase intent.
 
-### 4.1 One page per theme (existing pages)
-
-| Theme | Landing page | Conversion on the page |
+| Priority | Theme / keyword seeds | Treatment |
 |---|---|---|
-| Exit tax / transfer fee / closing costs | `/nj-seller-closing-costs/` (anchors `#exit-tax`) | "Want a net sheet for your home?" → `/contact/` |
-| Home value | `/home-value/` (hub), then the town page `/market/[county]/[town]/` | Market report form, exit popup |
-| Sell + agent | Town page for town keywords, otherwise `/home-value/` | Market report form, call |
-| Cash / as-is | `/cash-offer/` (LandingLayout, no navigation) | Cash-offer intake (Meta `Lead` for qualified sellers) |
-| First sale | `/first-time-seller-checklist/` | Seller checklist form |
-| Affordability by town | Town page | Market report form, call |
-| Price range | `/market/[county]/price/homes-under-[n]k/` | Market report form |
-| Relocation | `/moving-to/[town]/` | Contact / quiz |
-| Town choice | `/town-matcher/` | Town matcher |
-| First-time buyer | `/first-time-buyer-checklist/` | Buyer checklist form |
-| Brand | `/` | Any |
+| Seller primary | `listing agent burlington county nj`, `sell my house mercer county nj`, `real estate agent camden county nj` | Exact/phrase; generic agent searches may include buyers, so record intent at intake. |
+| Seller education | `nj seller closing costs`, `nj realty transfer fee`, `nj exit tax`, `who pays transfer tax in nj` | Guide destination; separate informational lead quality from listing-agent traffic. |
+| Organic first | `nj exit tax calculator`, `nj transfer tax calculator` | Keep useful explanatory content. Do not bid on calculator demand in the first pilot; no tool exists. Reconsider only if query-to-page expectations can honestly match. |
+| Organic first | `home value estimator`, `instant home valuation`, `free cma` | No matching offer. Do not purchase these in the pilot; no implied personal estimate. |
+| Seller research | `moorestown nj recent home sale prices`, `burlington county home prices`, `first time selling a house nj` | Town figures or seller checklist, never personal valuation. |
+| Out of service area | `south brunswick median home price` | South Brunswick is in Middlesex County, outside this brief. Organic appearance is not a reason to expand paid geography. |
+| Buyer secondary | `how much house can i afford in moorestown` and town variants | Organic research signal; **hold paid affordability terms** until a page answers the question with reviewed assumptions. |
+| Buyer secondary | `first time buyer checklist nj`, `moving to moorestown nj`, county price-range research | Checklist / relocation / price-band pages, only after seller pilot and buyer budget approval. |
 
-### 4.2 Landing page gaps
+### Negative implementation
 
-| # | Gap | Why it matters | Suggested fix |
-|---|---|---|---|
-| G1 | **No seller landing page for ads.** The home page leads with a buyer message, and its `<title>` says "NJ Realtor — Burlington County Real Estate" while the site covers three counties. | The Smart campaign's single final URL is the home page by default. A seller searching "sell my house" lands on a buyer headline. | A `/sell/` page (or a LandingLayout page like `/cash-offer/`) for listing with Steven: how he prices from recent local sales, the net sheet offer, the brokerage lockup, a call button labelled Cell. Also confirm Steven is a NAR member before using "Realtor" (a trademark) anywhere; otherwise say "real estate agent". |
-| G2 | **No exit tax / transfer fee calculator.** | It is the best-clicking organic query, and ads cannot honestly say "calculator". | A small calculator on `/nj-seller-closing-costs/` using the schedule and the 2%/10.75% rule the page already states. Track use as an Engagement event and the net sheet request as the conversion. |
-| G3 | **No affordability content on town pages.** | Many "how much house can I afford in Moorestown" queries land on a page that does not answer the question. | An affordability section on town pages: the town's median sale price and what income and down payment that implies, with clear assumptions. No lender claims and no rate promises. Describe the homes, never who lives there. |
-| G4 | **No valuation offer.** | "Home value" searchers expect a number. Without a CMA offer the page gives town figures only. | Steven decides whether to offer a free comparative market analysis. If he does, it becomes the main seller conversion. If not, ad copy must not imply a personal valuation. |
-| G5 | **No social proof.** | Searchers comparing agents look for reviews. LSA ranking depends on them. | Ask past clients for Google reviews on the Business Profile. Never write or imply testimonials that do not exist. |
-| G6 | **No tracking on `/cash-offer/` beyond the Meta Pixel.** | LandingLayout leaves out Matomo and CookieConsent, so GA4 and a consent-gated Google Ads tag can never fire there. | Add the consent banner and the Google Ads tag to LandingLayout (section 5), or use `/cash-offer/` only for Meta traffic. |
+Use campaign lists, not a blanket account list that blocks future approved themes. Negative phrase
+examples are in quotes and exact examples in brackets. Add plurals/variants explicitly as needed;
+positive close matching does not mean negatives catch them. Adapt to Smart's theme controls.
 
----
-
-## 5. Conversion tracking plan
-
-### 5.1 Principles
-
-- One source of truth for site events: `src/utils/analytics.ts` `trackEvent()`. Add Google Ads
-  dispatch there, not as separate snippets in each component.
-- **The Google Ads tag is consent-gated**, like GA4: load it in `consent.ts` `applyConsent('granted')`
-  (next to `loadGA4()`), with Consent Mode v2 defaults set to denied before anything loads. Without
-  consent, Google models conversions; that is acceptable.
-- Calls from the ad's call button are tracked by Google itself and need no site tag.
-
-### 5.2 Conversions
-
-| Conversion | Source today | Google Ads action | Primary? |
-|---|---|---|---|
-| Call from ad (call asset / Smart call button) | Google forwarding number, calls of 60 seconds or more | Calls from ads | **Yes** (seller and buyer) |
-| Click-to-call on site | `initLinkTracking()` → `Contact / Phone Click / <location>` | Phone click (website) | Secondary (a click is not a call) |
-| Market report request | `Lead / Market Report Request` | Seller lead | **Yes** |
-| Contact form (incl. net sheet request) | `Lead / Contact Form` | Contact lead | **Yes** |
-| Qualification quiz complete | `Lead / ...` (QualificationQuiz, value = lead score) | Quiz lead, value = score | **Yes** |
-| Seller checklist | `Lead / Seller Checklist Submit` | Seller checklist | **Yes** (seller campaign) |
-| Buyer checklist | `Lead / Buyer Checklist Submit` | Buyer checklist | **Yes** (buyer campaign only) |
-| Cash-offer qualified seller | Meta `Lead` in `cash-offer.astro` (no Matomo/GA4 there today, gap G6) | Cash-offer lead | Yes, once G6 is fixed |
-| Town matcher complete | Meta `TownMatcherCompleted` | Town matcher | Buyer campaign |
-| Exit popup signup | `Lead / Exit Intent Popup` | Secondary | No (would teach the bidder to buy popup signups) |
-| Thank-you page view | `Lead / Thank You Page View` | Do not use (it would double-count the form events) | No |
-
-### 5.3 Implementation notes
-
-1. **GA4 event names.** `trackEvent()` sends the Matomo action as the GA4 event name, so GA4 receives
-   names like `Market Report Request`. GA4 event names may only use letters, numbers and underscores,
-   so events with spaces may be dropped or rejected. Map them to snake_case for GA4 (for example
-   `generate_lead` with `lead_type: market_report`) before importing GA4 conversions into Google Ads.
-2. **Google Ads tag.** Add `PUBLIC_GADS_ID` (the `AW-` ID) and a table of conversion labels. In
-   `trackEvent()`, when `window.gtag` exists and the event is in that table, send
-   `gtag('event', 'conversion', { send_to: 'AW-.../label', value })`. Fire it only on server success
-   (the same places the `Lead` events fire now), never on button click.
-3. **Lead quality.** Store `gclid`/`gbraid`/`wbraid`, `fbclid` and UTM parameters with the lead in
-   Supabase at intake. Later, import "met with Steven" and "listing signed" as offline conversions so
-   bidding learns from real leads, not form fills. Any such change updates `/privacy/`.
-4. **Enhanced conversions** (hashed email) only with consent, and only after `/privacy/` says so.
-5. **Matomo.** Create goals in idSite 27 for the same Lead actions, so ad traffic (`utm_source=google`,
-   `utm_medium=cpc`) can be compared with organic traffic in a tool that also counts cookieless visits.
-6. **UTMs.** Search: `utm_source=google&utm_medium=cpc&utm_campaign={campaign}&utm_content={adgroup}`,
-   with auto-tagging on. Meta: `utm_source=meta&utm_medium=paid_social&utm_campaign=...`.
-7. **Check before launch:** with `PUBLIC_ANALYTICS_DEBUG=true`, submit each form once and confirm the
-   event in Matomo real-time, GA4 DebugView and Google Ads Tag Assistant.
-
----
-
-## 6. Budget, pacing and retargeting
-
-### 6.1 Budget rules
-
-- **Steven sets every budget.** Nothing here authorizes spending: no campaign is turned on, no budget
-  raised and no payment method added without Steven's explicit OK each time.
-- Use the $500 credit first, inside whatever minimum spend its terms require, if Steven accepts them.
-- After the credit, a simple split for Steven to adjust: most to S-Seller, a smaller share to B-Buyer,
-  a token amount to Brand. Pick a daily budget Steven is comfortable losing for a full month while the
-  campaign learns.
-- **Pacing check weekly:** spend against the monthly figure Steven set, cost per tracked lead, and calls
-  answered. If a theme has spent about three times Steven's target cost per lead with no conversion,
-  pause it and tell Steven; do not move money between campaigns without asking.
-- Google can spend up to twice the daily budget on a single day. The monthly total stays capped at
-  about 30.4 times the daily figure. Set the daily budget with that in mind.
-
-### 6.2 Retargeting within Housing policy
-
-| Allowed | Not allowed |
+| Scope | Initial negatives / treatment |
 |---|---|
-| Website visitor lists (Google remarketing, Meta website custom audiences) for site visitors in the last 30 to 180 days, where the platform permits it under the Housing category | Targeting or excluding by age, gender, parental status, marital status or ZIP code |
-| Excluding people who already converted | Lookalike or similar audiences on Meta, and similar segments on Google for housing ads |
-| Customer lists only from people who opted in (our leads) and only if the platform permits them for Housing | Detailed targeting that stands in for a protected class (for example interests linked to religion, national origin or disability) |
-| Same ad rules as prospecting: brokerage first, Cell label, Fair Housing language | Messages that suggest who should or shouldn't live somewhere |
+| All initial campaigns | “real estate jobs”, “real estate salary”, “real estate license course”, “real estate exam”, “real estate school”; rental-intent phrases such as “apartments for rent”, “house for rent”, “rental application”. |
+| Seller pilot | “mortgage refinance”, “mortgage rates today”, “tax preparation jobs”, “property tax appeal”, “commercial property for lease”, “instant valuation”, “free cma”; exact `[home value estimator]`, `[nj exit tax calculator]`, `[nj transfer tax calculator]` while these expectations are unsupported. |
+| Seller commercial groups | Exclude buyer-only terms and add calculator/estimator variants seen in search terms; preserve seller fee education in its own group. |
+| Out-of-area property intent | “south brunswick median home price” and reviewed out-of-area property phrases. Do not broadly negative “Delaware” (Delaware River), “PA” (moving from PA), or “Mercer”/“Burlington” without context. |
+| Review rather than blanket block | Portal brands, FSBO, cash-buyer brands, foreclosure and tax terms: may be irrelevant, comparative or valid seller demand. Use exact irrelevant searches after review; do not exclude sensitive hardship groups or build hardship audiences. |
 
-Practical plan: one retargeting audience, "visited a seller page (`/nj-seller-closing-costs/`,
-`/home-value/`, `/cash-offer/`, town pages) and did not convert", shown seller angles. Check the
-current Housing rules in each platform before building it; they change.
+Do not negative `free`, `tax`, `fee`, `home`, `school` or county names as single broad terms.
+They can remove useful checklist, guide and local-intent searches. Keep buyer/seller cross-negatives
+at campaign/ad-group scope only where needed. Review search terms weekly and daily early in the
+pilot if Steven's operator can do so; do not broaden spending to compensate for low volume.
 
----
+## 5. Existing landing pages and gaps
 
-## 7. Compliance checklist for every ad
+All destinations use `https://www.stevenfrato.com` plus these paths. Files were inspected locally;
+this is not a production availability audit. Verify generated URLs and live destinations before launch.
 
-Run every ad, asset, extension and auto-generated suggestion through this list before it goes live.
+| Theme | Existing destination | Actual next step / limitation |
+|---|---|---|
+| Seller closing costs / transfer fees / exit tax | `/nj-seller-closing-costs/` (`#exit-tax` exists) | Guide → net-sheet inquiry via `/contact/`. Preserve source campaign through that hop. No calculator. |
+| Town values / recent sales | `/home-value/`, or `/market/burlington-county/moorestown/` and other generated served towns | Hub links to town figures; report form is on town pages. Not an individual estimate. |
+| Sell + agent | Relevant town page; `/contact/` for direct inquiry | Interim only: town figures are not a focused listing-service pitch. |
+| Cash/as-is | `/cash-offer/` | Existing qualified Meta seller funnel; isolated `LandingLayout` has no consent banner, Matomo or GA4. Hold Google site-conversion campaign until measurement is added. |
+| First sale | `/first-time-seller-checklist/` | Seller checklist request; do not equate download with qualified appointment. |
+| Town affordability | `/market/burlington-county/moorestown/` | Current town figures do not calculate personal affordability. Organic/interim only; paid gap. |
+| County price-band research | `/market/burlington-county/price/homes-under-400k/` (other generated tiers/counties exist) | Areas whose median sales fall under a cap, **not a feed of active homes under that price**; market-report form. Do not promise listings. |
+| Relocation | `/moving-to/moorestown/` and generated served-town pages | Review content and contact path for each town. |
+| Town choice | `/town-matcher/` | Uses `BaseLayout`; accepted submission fires Meta `TownMatcherCompleted`, not standard seller `Lead`. |
+| First-time buyer | `/first-time-buyer-checklist/` | Buyer checklist request. |
+| Brand | `/` | Review current content and seller path. |
 
-**Licensing (N.J.A.C. 11:5-6.1)**
-- [ ] **Real Broker, LLC** appears, followed by **Licensed Real Estate Broker** (not "realty" or "real estate" alone).
-- [ ] Steven's licensed name, **Steven Frato**, appears (in the ad or the business name shown with it).
-- [ ] The brokerage is **more prominent** than Steven: it comes first or is larger. Never put Steven's name in the headline alone without the brokerage in the same ad.
-- [ ] The phone number is labelled: "**Cell** (609) 496-3330".
-- [ ] The landing page carries the BrandLockup and the footer link to the brokerage.
+Prioritized gaps (follow-up implementation, outside this documentation task):
 
-**How Steven is described**
-- [ ] He is a "New Jersey real estate agent", "local agent" or "Real Estate Salesperson".
-- [ ] **No "data analyst", "analyst", "data scientist" or "numbers guy"**, and no mention of a past analyst or government career. Remove it from any Google or Meta auto-generated text.
-- [ ] Figures are "recent sales" or "local sales data": a service Steven offers as an agent, not a job title.
-- [ ] "Realtor" only if Steven is a NAR member (confirm first).
+1. **Launch blockers:** compliant immutable ad combinations; Google tag/consent and valid GA4 event
+   mapping; verified call/form measurement; reviewed production pages. Keep the campaign paused if
+   any fails. Correct automated assets that misdescribe Steven before use.
+2. **Seller service destination:** proposed `/sell/` with process, served areas, existing net-sheet
+   conversation, brokerage lockup and contact/Cell CTA. It does not exist today; do not use as a URL.
+3. **Offer alignment:** clarify that `/home-value/` provides town sales figures. Do not add a CMA or
+   valuation offer as an assumption. Existing calculator queries can be served organically by
+   accurate guide content; rebuilding tools is not required by this strategy.
+4. **Buyer affordability:** reviewed explanatory content with dated assumptions and limits; distinguish
+   town median from mortgage eligibility. Hold that paid group until it exists.
+5. **Funnel measurement:** instrument `/cash-offer/` for Google only with the requisite consent surface;
+   add analytics.ts completion dispatch to town matcher before using it as a Google/GA4 goal.
+6. **Trust:** use verifiable licensing, brokerage and documented local service. No testimonials today.
+   Any later real review requests must be neutral, unincentivized and never fabricated; confirm LSA's
+   category requirements before including it in forecasts.
 
-**Claims**
-- [ ] **No commission** wording at all (no rates, "low commission", "discount", "save on fees").
-- [ ] **No superlatives or unprovable claims:** no "best", "#1", "top agent", "guaranteed", "highest price", "sell fast guaranteed", "lowest price".
-- [ ] No testimonials, review stars or "trusted by" claims unless real and provided by Steven.
-- [ ] No calculator, instant estimate or free valuation promised unless the page delivers it (gaps G2, G4).
-- [ ] Any figure matches the site's data (`zipcodes.json`) and is dated.
-- [ ] No market-type labels ("seller's market", "buyer's market").
+## 6. Conversion tracking plan
 
-**Fair Housing**
-- [ ] Describes homes and places, never people: no "family-friendly", "good schools", "safe neighborhood", "perfect for young professionals", "quiet community", "exclusive".
-- [ ] No targeting by protected class or proxies, and the Housing special ad category is on.
-- [ ] Images (Meta) show homes or Steven, not a chosen type of resident.
-- [ ] Equal Housing Opportunity statement or logo where the format allows it.
+### Observed implementation versus proposed work
 
-**Platform**
-- [ ] Special ad category Housing is selected.
-- [ ] Final URL is the page for that theme (section 4), on `https://www.stevenfrato.com`.
-- [ ] Steven has approved the budget for this campaign.
+`src/utils/analytics.ts` dispatches Matomo positional category/action/name/value and calls GA4
+using the action as event name. Actions contain spaces, so implement a GA4-safe snake_case mapping
+before depending on GA4 events. Keep Matomo's existing labels stable. `PUBLIC_GA4_ID` is optional;
+code presence does not prove production configuration. No Google Ads conversion dispatch was found.
 
----
+`BaseLayout.astro` seeds Matomo with `requireCookieConsent`: cookieless collection before consent,
+cookies after grant. `consent.ts` loads GA4 only on grant. Its current deny/reset handling clears
+Matomo cookie consent but does not fully stop a previously loaded GA4 instance. Google Ads work must
+address revocation and reset as well as initial grant; `window.gtag` existence is not permission.
+`MetaPixel.astro` explicitly documents an owner-approved, ungated Pixel implementation. Preserve
+that recorded decision in this task; it is not authority to install ungated Google Ads tracking.
 
-## 8. Ad angles (for task A1, not final copy)
+| Existing source | Proposed normalized GA4 event | Optimization role |
+|---|---|---|
+| `Contact / Phone Click / <location>` from analytics.ts | `phone_click` | Secondary diagnostic; a tap is not a connected call. |
+| Google call reporting, if available | Platform call action | Primary only after a connected/qualified-call rule is configured and tested. A provisional 60-second threshold is a proxy to validate with Steven, not proof of quality. |
+| `Lead / Contact Form` | `contact_form_submit` | Candidate primary after accepted response; distinguish seller intent/net-sheet request from general or buyer inquiry. |
+| `Lead / Market Report Request` | `market_report_request` | Initially secondary; report forms include buyer intent too. Do not label every report a seller lead. |
+| `Lead / Qualification Quiz` with temperature/score | `qualification_quiz_submit` | Primary only for verified seller-qualified submissions; score is not money. Add non-identifying intent mapping. |
+| `Lead / Seller Checklist Submit` | `seller_checklist_submit` | Secondary initially; promote only if quality supports it. |
+| `Lead / Buyer Checklist Submit` | `buyer_checklist_submit` | Buyer diagnostic initially, never seller campaign goal. |
+| `Lead / Exit Intent Popup` | `exit_popup_submit` | Secondary; avoid optimizing to easy email signups. |
+| Meta `Lead` in cash-offer.astro after accepted qualified submission | Proposed `cash_offer_qualified` | Meta seller goal today; Google dispatch is missing. Audit server notification/qualification outcome before treating it as qualified. |
+| Meta `TownMatcherCompleted` after accepted submission | Proposed `town_matcher_submit` | Buyer-only completion; currently no equivalent analytics.ts completion call. |
+| `Lead / Thank You Page View`, Form Start, CTA Click, scroll | Normalized diagnostic names if retained | Never primary conversions. Reloading a thank-you URL must not create a lead. |
 
-**Seller**
-1. *Know your net before you list:* the NJ realty transfer fee and exit tax worked out, and a line-by-line net sheet.
-2. *Nonresident sellers:* the exit tax is a prepayment, not an extra tax, and here is roughly what it comes to.
-3. *Priced from recent local sales:* real figures for your town from recent sales, from a local agent.
-4. *Two ways to sell:* a direct cash sale or a listing, compared side by side (`/cash-offer/`).
-5. *First time selling:* a free three-page NJ seller checklist from getting ready to closing day.
-6. *Local agent, three counties:* Burlington, Mercer and Camden, call or text Steven's cell.
+### Implementation specification (not installed here)
 
-**Buyer**
-1. *What your budget buys in [town]:* recent sale prices for the town (after G3).
-2. *Homes under $[n]K in [county] County:* the price-range pages.
-3. *Not sure which town?* The town matcher sends about three South Jersey towns that fit.
-4. *First-time buyer in NJ:* the buyer checklist.
+1. Configure Matomo goals for the exact successful actions and separate seller/buyer reporting.
+   Normalize GA4 names in analytics.ts while retaining Matomo taxonomy. Add non-identifying
+   `lead_type`, `intent` and placement where needed; never send email, phone, address, free-text
+   messages, income or quiz answers to analytics/ad events or URL parameters.
+2. Add an Ads `AW-` ID and explicit per-action label allowlist. Use **direct Ads conversion tags as
+   the sole bidding source** initially; GA4 key events are for analysis, not duplicate primary Ads
+   imports. Use one-count per lead action and a non-PII submission ID for retries/deduplication.
+   Cross-action repeats still need CRM deduplication; a checklist then a contact form is not two
+   unique people. Later offline qualified-lead imports must not double-count the same primary stage.
+3. Use a shared consent-aware Google loader; configure GA4 and Ads independently even if either
+   loads gtag first (the current GA4 guard skips when gtag already exists). Set Consent Mode v2
+   defaults for `ad_storage`, `analytics_storage`, `ad_user_data`, `ad_personalization` to denied
+   before configuration. **Basic consent mode:** no Google tag network loads/pings before explicit
+   grant; no replay of pre-consent conversions. Update choices on grant, denial, reset and tab
+   changes; guard each dispatch by current consent and stop collection on withdrawal. Do not assume
+   consent modeling works: basic mode may leave attribution gaps. Validate eligibility separately.
+4. Calls from ads: turn on reporting where supported, verify forwarding routes to Steven's cell,
+   retain visible Cell labeling and reconcile duration with Steven's quality notes. Website call
+   clicks remain secondary unless a separately consented website-call reporting implementation is
+   verified. Do not count both a click and its connected call as primary. No recordings assumed.
+5. Google: enable auto-tagging if approved. Use valid ValueTrack tokens such as
+   `utm_source=google&utm_medium=cpc&utm_campaign=seller_search&utm_content={creative}&utm_term={keyword}`;
+   use `{campaignid}` and `{adgroupid}` for IDs if needed, not unsupported `{campaign}`/`{adgroup}`.
+   Smart support may differ: use a static campaign slug where necessary. Meta uses
+   `utm_source=meta&utm_medium=paid_social&utm_campaign=seller_pilot&utm_content=<approved_asset_id>`.
+   Business Profile organic link can use `utm_source=google&utm_medium=organic&utm_campaign=gbp`.
+6. Audit attribution through guide → contact → successful intake. Some funnels already collect UTMs;
+   do not assume all forms persist them or that gclid/gbraid/wbraid storage exists. Proposed changes
+   must preserve only consent-permitted identifiers, update intake/schema and privacy disclosures,
+   test persistence and limit retention/access. Keep PII out of query strings and analytics referrers.
+7. Later import qualified conversations/appointments with allowed click identifiers and consent,
+   deduplicated against CRM outcomes. Enhanced conversions/hashed contact uploads are deferred:
+   hashing does not remove consent, policy or disclosure requirements. Never upload hardship,
+   protected-class or financial qualification data for targeting.
 
-Psychology to use honestly: loss aversion and clarity about money ("know what you'll walk away with"),
-specific numbers over vague promises, low-friction next steps (a checklist or net sheet rather than a
-"consultation"), and local familiarity. Do not use false scarcity or urgency, invented social proof or
-fear about the market.
+Report GA4/Ads gaps from declined consent and blockers explicitly. Matomo cookieless totals,
+Google attribution, Meta attribution and deduplicated CRM leads will differ; do not add them together.
 
----
+## 7. Budget pacing and review
 
-## 9. Test plan
+Steven supplies the total cash ceiling, dates, daily settings, acceptable qualified-lead cost and
+any allocation between channels. This strategy authorizes **zero spending**. Do not increase spend,
+add billing or chase qualifying promo spend merely to unlock $500. Offer eligibility and budget
+approval precede a launch decision. A credit is reported separately from gross media cost and
+actual billed cash, and may expire unused.
 
-| # | When | Test | Measure | Decide |
-|---|---|---|---|---|
-| T0 | Before launch | Every form and the click-to-call fire in Matomo, GA4 DebugView and Tag Assistant, both with and without consent | Events seen | Fix before any spend |
-| T1 | Credit period | Seller themes in the Smart campaign: closing costs/exit tax vs home value vs sell + agent | Calls of 60s+, form leads, cost per lead per theme (where Smart reports it) | Which themes become Search ad groups |
-| T2 | Credit period | Final URL `/home-value/` vs `/nj-seller-closing-costs/` (two short periods, or two Smart campaigns if Steven approves) | Conversion rate | Default seller page until G1 exists |
-| T3 | Search, month 1 | Two ads per ad group from A1's angles (money clarity vs local recent sales) | CTR, conversion rate | Keep the winner, write a new challenger |
-| T4 | Search, month 1 to 2 | Call-first (call asset prominent, call-only hours) vs form-first | Qualified conversations reported by Steven | Where to put the call button |
-| T5 | After G1 | New `/sell/` page vs the best existing seller page | Seller conversion rate | Switch final URLs |
-| T6 | After 30+ conversions a month | Manual CPC vs Maximize Conversions | Cost per qualified lead | Bidding strategy |
-| T7 | After Google is stable, with Steven's budget | Meta seller campaign to `/cash-offer/` | Qualified `Lead` events, appointments | Keep Meta or not |
+For an unchanged full-month Search budget, a planning bound is daily budget ≤ approved monthly
+ceiling / 30.4. Google notes most campaigns can bill up to 2× the average daily budget on one day
+and 30.4× over a month; campaign exceptions and budget changes matter. A daily setting is not a
+hard pilot-total cap. [Google spending limits](https://support.google.com/google-ads/answer/10486637)
 
-Run one test per campaign at a time, keep each running for at least two weeks or until each side has
-enough conversions to compare, and judge by leads Steven says are real, not by clicks.
+- Before activation, record the exact ceiling/run dates, pilot stop condition, any account limit
+  available, and owner of daily pacing checks. Schedule an end-date/pause where supported and a
+  reminder before credit expiry; neither billing nor campaigns are assumed to stop at credit exhaustion.
+- Compare cumulative gross spend, applied credit and cash exposure to the approved ceiling daily
+  early on. Inspect billing delay and leave headroom; alerts and scripts are not guaranteed hard caps.
+  Pause on tracking/compliance failure or approaching the authorized limit. Only Steven authorizes
+  further spending or reallocations.
+- Weekly: spend by theme; accepted submissions; unique seller/buyer inquiries; qualified
+  conversations; appointments; cost per qualified seller; missed calls and response time. Record
+  spam, duplicate and out-of-area rates. Steven supplies the quality definition and cost target.
+- If a theme reaches a pre-agreed no-result spend limit, pause and investigate. Do not invent a
+  target CPA, guaranteed lead count or financial return. If too little data arrives, report
+  “inconclusive” and keep spending within the approved limit.
 
-### Weekly routine (about 20 minutes)
+## 8. Retargeting within Housing policy
 
-1. Search terms: add negatives.
-2. Spend against Steven's figure; flag anything over pace.
-3. Conversions by theme, and lead quality notes from Steven.
-4. Check auto-applied recommendations and auto-generated assets are **off** or reviewed against section 7.
-5. Disapprovals and policy notices (Housing).
+No retargeting in the initial pilot. Do not infer general permission from a generic ads skill.
+Google's older Housing FAQ conditionally permits remarketing/Customer Match without prohibited
+signals, while its current restricted-targeting documentation distinguishes audience types.
+Use a conservative launch posture: **no Google visitor lists, Customer Match, lookalikes or
+advertiser-curated audience signals in this plan** until the specific product/account policy is
+verified; Search intent and permitted geography suffice. Never use negative lists to recreate a
+prohibited positive audience. [Google Housing FAQ](https://support.google.com/adspolicy/answer/9997418?hl=en),
+[restricted targeting](https://support.google.com/adspolicy/answer/143465?hl=en)
+
+If Meta later permits a seller-page visitor/engagement Custom Audience under Housing, test a
+short, consent-appropriate window (for example 30 days) only with Steven's separate budget and
+policy review. Use broad permitted geography and the platform's enforced radius (verify the
+current Housing minimum, commonly 15 miles, in setup); do not carve neighborhoods out using ZIPs,
+protected traits or proxies. No lookalike/Special Ad Audience workaround, income/credit segments,
+divorce/foreclosure audiences, or customer-list upload in this initial design. Use neutral service
+creative; do not imply knowledge of a person's finances or selling circumstances. Suppress recent
+leads only where currently permitted and based on neutral conversion status; never treat suppression
+as a means to discriminate. If permitted audience volume is too small, skip retargeting.
+Meta's controls must be rechecked at launch; its discrimination framework is described in
+[Meta's Housing advertising overview](https://about.fb.com/wp-content/uploads/2023/01/Toward_fairness_in_personalized_ads.pdf).
+
+## 9. Checklist for every ad and landing page
+
+Repository requirements are the minimum, even where a platform allows more. Brokerage reviews
+legal compliance for the actual format. The NJ rule applies to electronic advertising; keep a
+record of the reviewed rendering, not only a spreadsheet of asset text.
+[NJDOBI advertising-rule text](https://www.nj.gov/dobi/proposed/aa260120njac11_5.pdf)
+
+- [ ] **Real Broker, LLC** followed by **Licensed Real Estate Broker**, brokerage first and larger
+  or demonstrably more prominent than **Steven Frato**, his licensed name. Merely appearing
+  earlier in a small description is insufficient if his headline dominates.
+- [ ] Steven is described only as a New Jersey real estate agent/local agent or Real Estate
+  Salesperson; no “data analyst”, “analyst”, “data scientist”, “numbers guy” or prior career claims.
+  Remove them from all AI suggestions. Use recent sales/local sales data only as a service.
+- [ ] Every phone display identified **Cell (609) 496-3330**. Test call assets and substituted
+  forwarding displays, not just body copy. A1 must reserve room for mandatory disclosures.
+- [ ] Brokerage website link or required brokerage main-office phone disclosure under the project
+  guide; landing pages retain BrandLockup and brokerage link. Do not invent an office address.
+- [ ] All asset combinations, truncation, mobile placements, native lead forms, auto-created video
+  and dynamic text preserve required identity. Disable unsafe automation. If unachievable,
+  reject the format; do not rely on the destination footer to fix it.
+- [ ] No commission wording on the website or in ad copy; no superlatives, guarantees, unsupported
+  savings, “best/#1”, invented transactions, testimonials, stars or review claims.
+- [ ] No CMA/free personal valuation, calculator, instant estimate or active-inventory promise
+  unsupported by the destination. Dated local figures are verifiable and never a personal prediction.
+- [ ] No market-type labels. No tax/legal/lending advice, refunds or approvals promised; educational
+  tax content needs current sources and limitations, not fear-based targeting.
+- [ ] Fair Housing: describe places and homes, never who lives there or belongs there. No “good
+  schools”, “family-friendly”, safety claims or resident-type preferences. Images and form questions
+  must not steer or exclude protected groups. Equal Housing Opportunity treatment where applicable.
+- [ ] Meta Housing category selected; Google Housing restrictions respected, all restricted
+  demographics enabled without exclusions/bid adjustments; no ZIPs or proxy targeting.
+- [ ] Correct canonical host, working existing final URL, privacy link, truthful offer, consent-aware
+  Google tracking, validated intake, notification and response coverage verified.
+- [ ] Steven authorized this campaign's cash ceiling and dates; promotion terms recorded.
+
+## 10. Angles for A1 (not final copy)
+
+Seller priorities: understanding net proceeds before listing; transfer-fee/exit-tax education;
+recent sales in a served town; preparing for a first sale with the existing checklist; discussing
+listing versus cash/as-is options after offer review; direct access to a local NJ real estate agent.
+Buyer priorities later: understanding town sale prices, relocation steps, town choice and the buyer
+checklist. Affordability and price-band angles must match educational content, not promise a loan
+amount or available listings. No personal valuation angle is authorized.
+
+Use clarity and reduced effort from the marketing-psychology skill: answer the immediate question,
+name the next step and disclose the limits. Do not use loss aversion to frighten nonresident sellers,
+false scarcity, invented authority or social proof. A1 owns the wizard's 30/90-character asset
+validation and served-combination review; no finished headlines or descriptions are supplied here.
+
+## 11. Test plan and handoff
+
+| Test | Before / during | Evidence / decision |
+|---|---|---|
+| T0 Compliance and destination | Before launch | Review each rendered combination, call display, category/geo settings, live URL/redirect and offer match. Any failure blocks activation. |
+| T1 Consent and analytics | Before launch | Fresh/denied/granted/revoked/reset/tab-change states: no Google requests before grant or after withdrawal; Matomo cookieless behavior retained; GA4 valid names; one Ads event per allowed successful submission. Test GA4-only, Ads-only and both IDs. |
+| T2 Intake and calls | Before launch | Each promoted form: accepted, invalid, duplicate/retry and server-failure paths. Failed submissions emit no success; thank-you refresh no conversion. Verify notification/CRM delivery, guide→contact UTMs, correct cell routing and call reporting. No live paid test clicks needed. |
+| T3 Promo pilot | Authorized run only | Coherent seller theme and single destination. Reconcile spend/credit/cash daily, terms and qualified outcomes weekly. Smart reporting may not support theme-level attribution: label limits rather than assign causality. |
+| T4 Search intent | After pilot, approved budget | Compare listing-agent versus fee education by qualified seller conversations and appointments, not CTR alone. Distinguish intent mix from creative effects. |
+| T5 Creative or page | Once volume supports a comparison | One variable at a time: two approved angles on the same intent/page, or a future seller page versus interim page with the same ad. Keep budget, geo and timing comparable. Do not send affordability tests to an unanswered page. |
+| T6 Bidding | Only after measurement is reliable | Separate approved experiment, measure cost per qualified seller with CRM lag; no mandatory conversion-count threshold or automatic spend increase. |
+| T7 Meta | Optional separate approved budget | Website qualified seller completion versus integrated higher-intent native form, matched offer/geo. Compare unique qualified conversations, response time and appointments; buyer town matcher tracked separately. |
+
+For a paid comparison, predeclare the success metric, minimum detectable difference, sample plan,
+run window and spend stop before launch using observed baseline rates. No baseline exists here;
+a $500 credit alone is unlikely to establish statistical certainty. A two-week observation window
+can expose issues, but is not evidence of significance. Sequential Smart URL changes are directional,
+not a controlled A/B test. Report denominators and qualification lag; do not select a winner from
+one or two leads or spend more to force significance.
+
+Weekly owner checklist: review terms/negatives, pacing and credit expiry, lead quality/response,
+consent/tag health, disapprovals and newly generated assets. Record each change and its date.
+Handoff to Steven: actual promo terms, budget/dates, preferred seller theme and answering hours.
+Handoff to implementation: consent/tag and attribution gaps in section 6, any chosen page gaps,
+and native-form integration only if selected. Handoff to A1: angles, observed character limits and
+mandatory format disclosures. No campaign launch or offer expansion is implied by this document.
