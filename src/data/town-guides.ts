@@ -38,7 +38,7 @@ export const townGuides: TownGuide[] = [
     zipcode: '08057',
     blurb: 'Moorestown is one of the most sought-after addresses in South Jersey — a historic town center and tree-lined streets give it a distinctive character. The housing stock includes grand Victorians, colonials, and newer custom homes.',
     commute: '20–30 minutes to Philadelphia. Easy access to Route 38, I-295, and NJ Turnpike.',
-    schoolNote: 'Served by the Moorestown School District. Families are encouraged to review current performance data on the NJ Department of Education website.',
+    schoolNote: 'Served by the Moorestown School District. Current district data is available on the NJ Department of Education website.',
     lifestyle: 'Charming main street with boutique shops and restaurants. Strong historic-preservation ethic and a highly walkable town center.',
   },
   {
@@ -58,7 +58,7 @@ export const townGuides: TownGuide[] = [
     zipcode: '08505',
     blurb: 'Bordentown is a historic river town with a charming main street and a growing arts scene. Its antique storefronts, colonial architecture, and close-knit community make it increasingly popular with buyers seeking character over cookie-cutter development.',
     commute: '40–50 minutes to Philadelphia via I-295. NJ Transit River Line light rail connects to Trenton.',
-    schoolNote: 'Bordentown Regional School District — small district with strong community involvement.',
+    schoolNote: 'Served by the Bordentown Regional School District. Current district data is available on the NJ Department of Education website.',
     lifestyle: 'Vibrant arts district on Farnsworth Avenue. Delaware River waterfront. Growing restaurant scene. Annual festivals and community events.',
   },
   {
@@ -89,7 +89,7 @@ export const townGuides: TownGuide[] = [
     zipcode: '08540',
     blurb: 'Princeton is home to Princeton University and carries a distinctive cultural and intellectual energy unlike anywhere else in central NJ. The borough combines a vibrant arts scene with exceptional dining and historic architecture.',
     commute: '60–75 minutes to Midtown Manhattan via NJ Transit (Princeton Junction station). 45–55 minutes to Philadelphia via Route 1.',
-    schoolNote: 'Served by Princeton Public Schools. Families are encouraged to review current performance data on the NJ Department of Education website.',
+    schoolNote: 'Served by Princeton Public Schools. Current district data is available on the NJ Department of Education website.',
     lifestyle: 'World-class dining, theater, and museums. Palmer Square shopping and events. High walkability in the borough. Exceptional cultural programming.',
   },
   {
@@ -99,7 +99,7 @@ export const townGuides: TownGuide[] = [
     zipcode: '08691',
     blurb: 'Robbinsville is one of central NJ\'s fastest-growing communities, offering newer planned developments and a growing town center.',
     commute: '65–80 minutes to NYC via NJ Transit from Hamilton Station. 45–55 minutes to Philadelphia via I-295.',
-    schoolNote: 'Served by the Robbinsville School District. Families are encouraged to review current performance data on the NJ Department of Education website.',
+    schoolNote: 'Served by the Robbinsville School District. Current district data is available on the NJ Department of Education website.',
     lifestyle: 'Town Center with shops, restaurants, and community events. Strong youth athletics programs. Newer construction with modern amenities.',
   },
   {
@@ -140,7 +140,7 @@ export const townGuides: TownGuide[] = [
     zipcode: '08002',
     blurb: 'Cherry Hill is one of South Jersey\'s most established suburban communities, known for its tree-lined neighborhoods and convenient access to Philadelphia. It offers a wide range of housing styles from mid-century ranches to newer construction.',
     commute: '15–25 minutes to Center City Philadelphia via Route 38 and I-676. NJ Transit bus service available.',
-    schoolNote: 'Served by the Cherry Hill School District, which operates two high schools (Cherry Hill East and Cherry Hill West). Families are encouraged to review current performance data on the NJ Department of Education website.',
+    schoolNote: 'Served by the Cherry Hill School District, which operates two high schools (Cherry Hill East and Cherry Hill West). Current district data is available on the NJ Department of Education website.',
     lifestyle: 'Abundant shopping and dining along Route 70 and the Cherry Hill Mall area. A wide range of housing types and price points with a strong sense of neighborhood pride.',
   },
   {
@@ -160,7 +160,7 @@ export const townGuides: TownGuide[] = [
     zipcode: '08108',
     blurb: 'Collingswood is a compact, walkable borough just outside Philadelphia, with a busy Haddon Avenue main street and blocks of early-1900s homes, twins and bungalows.',
     commute: 'PATCO Speedline from Collingswood station to Center City Philadelphia in about 15 minutes. Quick access to Route 130 and I-676.',
-    schoolNote: 'Served by the Collingswood Public Schools. Families are encouraged to review current performance data on the NJ Department of Education website.',
+    schoolNote: 'Served by the Collingswood Public Schools. Current district data is available on the NJ Department of Education website.',
     lifestyle: 'A well-known restaurant scene along Haddon Avenue, a weekly farmers market in season, and Knight Park and Newton Lake Park for green space.',
   },
   {

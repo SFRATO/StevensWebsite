@@ -79,11 +79,11 @@ const schema = [
   generateFAQSchema(faqs),
 ];
 
-const metaDesc = `${townName}, NJ city guide: schools, commute, neighborhoods, and cost of living. ${zipData?.median_sale_price ? `Median home price: ${fmtCurrency(zipData.median_sale_price)}.` : ''} Everything you need to know before moving to ${townName}.`;
+const metaDesc = `Living in ${townName}, NJ: home prices, commute, neighborhoods and local life. ${zipData?.median_sale_price ? `Median home price: ${fmtCurrency(zipData.median_sale_price)}.` : ''} Everything you need to know before moving to ${townName}.`;
 ---
 
 <BaseLayout
-  title={`Moving to ${townName}, NJ — ${currentYear} City Guide & Neighborhood Overview`}
+  title={`Moving to ${townName}, NJ (${currentYear}): Living There & Buying a Home`}
   description={metaDesc}
   schema={schema}
 >

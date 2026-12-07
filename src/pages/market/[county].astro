@@ -149,7 +149,8 @@ const faqSchema = generateFAQSchema(countyFaqs);
 const combinedSchema = [breadcrumbSchema, marketDataSchema, faqSchema];
 
 // Page meta
-const title = `${county.region} NJ House Prices & Real Estate Market | ${currentMonthYear}`;
+const shortMonthYear = currentDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+const title = `${county.region}, NJ Housing Market & Home Prices (${shortMonthYear})`;
 const description = `${county.region} house prices: median ${formatCurrency(county.median_sale_price)}. ${county.inventory ?? 'N/A'} active listings, ${county.median_dom ?? 'N/A'} days on market. Updated monthly.`;
 ---
 
