@@ -19,6 +19,7 @@
     "listing:photos": "tsx data/scripts/upload-listing-photos.ts",
     "indexnow": "node scripts/indexnow.mjs",
     "gsc:check": "node scripts/gsc-check.mjs",
+    "test:estimator": "tsx tests/closing-costs.test.ts",
     "test:backend": "node tests/backend/build.mjs && node tests/backend/intake.test.mjs && node tests/backend/drip.test.mjs && node tests/backend/parity.test.mjs && node tests/backend/behavior.test.mjs && node tests/backend/lifecycle.test.mjs && node tests/backend/weekly.test.mjs"
   },
   "dependencies": {

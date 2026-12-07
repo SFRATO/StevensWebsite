@@ -430,7 +430,7 @@ On a successful submit the server returns `lead_token`. Storage depends on conse
 
 ### Behavior tracking
 
-`src/utils/leadActivity.ts` beacons page views to `/api/track` → `netlify/functions/track-activity.ts` → `lead_activity`. It **no-ops unless consent is granted AND a lead token exists** — anonymous visitors are never recorded. Geography comes from the `sf:town` / `sf:zip` / `sf:county` meta tags `BaseLayout` emits (so `zipcodes.json` never ships to the browser). The tool islands that sent `tool_use` were retired in Dec 2026, so the `tool_completed` trigger no longer fires.
+`src/utils/leadActivity.ts` beacons page views to `/api/track` → `netlify/functions/track-activity.ts` → `lead_activity`. It **no-ops unless consent is granted AND a lead token exists** — anonymous visitors are never recorded. Geography comes from the `sf:town` / `sf:zip` / `sf:county` meta tags `BaseLayout` emits (so `zipcodes.json` never ships to the browser). The tool islands that sent `tool_use` were retired in Dec 2026, so the `tool_completed` trigger no longer fires (the closing-costs estimator only sends an analytics event, not `tool_use`).
 
 `process-behavior-triggers` (hourly 11am–3pm ET, after the drip) runs the engine in `netlify/functions/_shared/behavior.ts` when `BEHAVIOR_IN_NODE=1`, otherwise calls the `send-behavior-triggers` edge function once a day. Rules live in the `behavior_triggers` table: `town_repeat`, `tool_completed`, `high_intent_return` (agent alert only), `dormant_return`. Suppression, enforced before any send: lead must be `active`; at most one behaviour email **to the lead** per day (Steven removed the old one-per-week limit, Dec 2026); no lead email on a day the drip has mail for them; per-trigger per-subject cooldown. Alerts to Steven are held back only by their own cooldown. A suppressed rule falls through to the next one. `dormant_return` means "came back in the last 7 days after 30+ days with no activity" (it compares the start of the return with the visit before it; the edge-function version could never fire).
 
@@ -450,12 +450,12 @@ Matomo is loaded site-wide via the **Matomo Tag Manager** container snippet in `
 - Tracking is production-only unless `PUBLIC_ANALYTICS_DEBUG=true`.
 - **Goals** are matched on event Actions in the Matomo UI (idSite 27) — see the integration plan; they must be created manually (no goal-create API).
 
-## Page Architecture (357 pages total)
+## Page Architecture (229 HTML pages in the Dec 2026 build)
 
 | Route pattern | Count | Notes |
 |---|---|---|
 | `/market/[county]/` | 3 | County hubs — link to town grid, price ranges, comparisons |
-| `/market/[zipcode]/` | 84 | ZIP pages — canonical → town page when 1:1 mapping |
+| `/market/[zipcode]/` | 79 | ZIP pages — canonical → town page when 1:1 mapping |
 | `/market/[county]/[townSlug]/` | ~87 | **Primary SEO targets** — town-name queries |
 | `/market/[county]/price/[priceRange]/` | ~12 | Buyer-intent price-range pages |
 | `/market/[county]/compare/[pair]/` | 14 | Decision-stage comparison pages |
@@ -473,6 +473,20 @@ Matomo is loaded site-wide via the **Matomo Tag Manager** container snippet in `
 `/home-value/<town>/` pages (folded into the market town pages, whose FAQ now answers "what is my
 home worth"; they duplicated them and Google wasn't indexing them). Their old URLs
 301 in `netlify.toml`. Camden County replaced Middlesex as the third county.
+
+**The one deliberate exception:** a small inline estimator on `/nj-seller-closing-costs/`
+(Steven approved it, Dec 2026). It shows the Realty Transfer Fee (standard or reduced), the
+Graduated Percent Fee over $1M and the nonresident GIT/REP 2%-of-price minimum, nothing else.
+Rates live in `src/utils/njSellerFees.ts`, which also feeds the page's tables; `npm run
+test:estimator` checks it against the page's worked examples to the cent. It is hidden without
+JavaScript (the tables carry the page) and fires `trackEvent('Engagement', 'Estimator',
+'closing-costs')` once per view. Do not grow it into a proceeds or commission calculator, and do
+not bring back `/tools/`.
+
+**Removed (Dec 2026):** Manahawkin (08050, Ocean County, was misfiled under Burlington). Its
+town page, ZIP page and old `/market/Manahawkin/` and `/home-value/manahawkin/` URLs all 301
+straight to `/market/burlington-county/`. `data:update` only tracks ZIPs already in `zipcodes.json`,
+so it will not come back on its own.
 
 ## Gotchas
 
