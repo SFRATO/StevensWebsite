@@ -34,7 +34,7 @@ export function generateDescription(description: string): string {
 /**
  * Generate canonical URL
  */
-export function generateCanonicalUrl(path: string, siteUrl: string = 'https://stevenfrato.com'): string {
+export function generateCanonicalUrl(path: string, siteUrl: string = 'https://www.stevenfrato.com'): string {
   // Remove trailing slash from siteUrl if present
   const baseSite = siteUrl.replace(/\/$/, '');
   // Ensure path starts with /

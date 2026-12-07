@@ -20,7 +20,7 @@ export function generateRealEstateAgentSchema() {
     '@context': 'https://schema.org',
     '@type': 'RealEstateAgent',
     name: 'Steven Frato',
-    image: 'https://stevenfrato.com/images/headshot-2026.jpg',
+    image: 'https://www.stevenfrato.com/images/headshot-2026.jpg',
     // Steven is a salesperson licensed through Real Broker, LLC. Declaring the
     // brokerage in structured data mirrors what N.J.A.C. 11:5-6.1(b) requires
     // on the visible page, and gives search engines the affiliation explicitly
@@ -63,7 +63,7 @@ export function generateRealEstateAgentSchema() {
     ],
     priceRange: '$$',
     knowsAbout: ['Residential Real Estate', 'First-Time Homebuyers', 'Property Investment'],
-    url: 'https://stevenfrato.com',
+    url: 'https://www.stevenfrato.com',
     sameAs: [
       'https://www.linkedin.com/in/steven-frato/',
       // Add Facebook, Instagram, etc. when available
@@ -79,9 +79,9 @@ export function generateLocalBusinessSchema() {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: 'Steven Frato',
-    image: 'https://stevenfrato.com/images/headshot-2026.jpg',
-    '@id': 'https://stevenfrato.com',
-    url: 'https://stevenfrato.com',
+    image: 'https://www.stevenfrato.com/images/headshot-2026.jpg',
+    '@id': 'https://www.stevenfrato.com',
+    url: 'https://www.stevenfrato.com',
     // Steven is a salesperson licensed through Real Broker, LLC. Declaring the
     // brokerage in structured data mirrors what N.J.A.C. 11:5-6.1(b) requires
     // on the visible page, and gives search engines the affiliation explicitly
@@ -223,7 +223,7 @@ export function generateMarketDataSchema(data: {
       `${data.location} home prices`,
       `${data.location} homes for sale`,
     ],
-    url: `https://stevenfrato.com/market/${data.locationType === 'county' ? data.location.toLowerCase().replace(/\s+/g, '-') : data.location}/`,
+    url: `https://www.stevenfrato.com/market/${data.locationType === 'county' ? data.location.toLowerCase().replace(/\s+/g, '-') : data.location}/`,
     // No dateModified: the site deliberately never publishes a data date, in
     // structured data or anywhere else. Trade-off: gives up the recency signal
     // Google uses on these pages. Reversible in one line.
@@ -240,11 +240,11 @@ export function generateMarketDataSchema(data: {
     creator: {
       '@type': 'RealEstateAgent',
       name: 'Steven Frato',
-      url: 'https://stevenfrato.com',
+      url: 'https://www.stevenfrato.com',
     },
     distribution: {
       '@type': 'DataDownload',
-      contentUrl: `https://stevenfrato.com/market/${data.locationType === 'county' ? data.location.toLowerCase().replace(/\s+/g, '-') : data.location}/`,
+      contentUrl: `https://www.stevenfrato.com/market/${data.locationType === 'county' ? data.location.toLowerCase().replace(/\s+/g, '-') : data.location}/`,
       encodingFormat: 'text/html',
     },
     variableMeasured: [
@@ -293,7 +293,7 @@ export function generateSoftwareApplicationSchema(tool: {
     provider: {
       '@type': 'RealEstateAgent',
       name: 'Steven Frato',
-      url: 'https://stevenfrato.com',
+      url: 'https://www.stevenfrato.com',
     },
   };
 }
@@ -343,20 +343,20 @@ export function generateWebsiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Steven Frato — NJ Real Estate',
-    url: 'https://stevenfrato.com',
+    url: 'https://www.stevenfrato.com',
     description: 'NJ real estate market data, free calculators, and expert guidance for buyers and sellers in Burlington, Mercer, and Camden Counties.',
     potentialAction: {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: 'https://stevenfrato.com/market/?q={search_term_string}',
+        urlTemplate: 'https://www.stevenfrato.com/market/?q={search_term_string}',
       },
       'query-input': 'required name=search_term_string',
     },
     publisher: {
       '@type': 'RealEstateAgent',
       name: 'Steven Frato',
-      url: 'https://stevenfrato.com',
+      url: 'https://www.stevenfrato.com',
     },
   };
 }
@@ -388,7 +388,7 @@ export function generateHowToSchema(data: {
     author: {
       '@type': 'RealEstateAgent',
       name: 'Steven Frato',
-      url: 'https://stevenfrato.com',
+      url: 'https://www.stevenfrato.com',
     },
   };
 }

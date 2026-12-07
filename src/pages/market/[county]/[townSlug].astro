@@ -164,10 +164,10 @@ const faqs = [
 // Schema
 const schema = [
   generateBreadcrumbSchema([
-    { name: 'Home', url: 'https://stevenfrato.com/' },
-    { name: 'Market Data', url: 'https://stevenfrato.com/market/' },
-    { name: countyName, url: `https://stevenfrato.com/market/${countySlug}/` },
-    { name: townName, url: `https://stevenfrato.com/market/${countySlug}/${getTownSlug(townName)}/` },
+    { name: 'Home', url: 'https://www.stevenfrato.com/' },
+    { name: 'Market Data', url: 'https://www.stevenfrato.com/market/' },
+    { name: countyName, url: `https://www.stevenfrato.com/market/${countySlug}/` },
+    { name: townName, url: `https://www.stevenfrato.com/market/${countySlug}/${getTownSlug(townName)}/` },
   ]),
   generateFAQSchema(faqs),
   generatePlaceSchema(townName, countyName, 'NJ', zipcode),
@@ -186,7 +186,7 @@ const schema = [
   title={metaTitle}
   description={metaDesc}
   schema={schema}
-  canonical={`https://stevenfrato.com/market/${countySlug}/${getTownSlug(townName)}/`}
+  canonical={`https://www.stevenfrato.com/market/${countySlug}/${getTownSlug(townName)}/`}
 >
   {zipData ? (
     <>

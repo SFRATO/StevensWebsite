@@ -524,6 +524,590 @@
   to = "/moving-to/"
   status = 301
 
+# Old capitalised town URLs (/market/Evesham/) that Google still crawls and
+# reports as 404s. Generated from src/data/town-mappings.ts (Dec 2026).
+# Without force, an existing page always wins, so these can't shadow real pages.
+[[redirects]]
+  from = "/market/Beverly/"
+  to = "/market/burlington-county/beverly/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Bordentown/"
+  to = "/market/burlington-county/bordentown/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Browns%20Mills/"
+  to = "/market/burlington-county/browns-mills/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Browns-Mills/"
+  to = "/market/burlington-county/browns-mills/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Burlington/"
+  to = "/market/burlington-county/burlington/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Cinnaminson/"
+  to = "/market/burlington-county/cinnaminson/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Columbus/"
+  to = "/market/burlington-county/columbus/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Delran/"
+  to = "/market/burlington-county/delran/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Eastampton/"
+  to = "/market/burlington-county/eastampton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Edgewater%20Park/"
+  to = "/market/burlington-county/edgewater-park/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Edgewater-Park/"
+  to = "/market/burlington-county/edgewater-park/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Evesham/"
+  to = "/market/burlington-county/evesham/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Florence/"
+  to = "/market/burlington-county/florence/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Fort%20Dix/"
+  to = "/market/burlington-county/fort-dix/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Fort-Dix/"
+  to = "/market/burlington-county/fort-dix/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Hainesport/"
+  to = "/market/burlington-county/hainesport/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Jobstown/"
+  to = "/market/burlington-county/jobstown/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Joint%20Base%20MDL/"
+  to = "/market/burlington-county/joint-base-mdl/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Joint-Base-MDL/"
+  to = "/market/burlington-county/joint-base-mdl/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Juliustown/"
+  to = "/market/burlington-county/juliustown/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Lumberton/"
+  to = "/market/burlington-county/lumberton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Manahawkin/"
+  to = "/market/burlington-county/manahawkin/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Maple%20Shade/"
+  to = "/market/burlington-county/maple-shade/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Maple-Shade/"
+  to = "/market/burlington-county/maple-shade/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Marlton/"
+  to = "/market/burlington-county/marlton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Medford/"
+  to = "/market/burlington-county/medford/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Medford%20Lakes/"
+  to = "/market/burlington-county/medford-lakes/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Medford-Lakes/"
+  to = "/market/burlington-county/medford-lakes/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Moorestown/"
+  to = "/market/burlington-county/moorestown/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Mount%20Holly/"
+  to = "/market/burlington-county/mount-holly/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Mount-Holly/"
+  to = "/market/burlington-county/mount-holly/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Mount%20Laurel/"
+  to = "/market/burlington-county/mount-laurel/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Mount-Laurel/"
+  to = "/market/burlington-county/mount-laurel/"
+  status = 301
+
+[[redirects]]
+  from = "/market/New%20Lisbon/"
+  to = "/market/burlington-county/new-lisbon/"
+  status = 301
+
+[[redirects]]
+  from = "/market/New-Lisbon/"
+  to = "/market/burlington-county/new-lisbon/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Palmyra/"
+  to = "/market/burlington-county/palmyra/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Pemberton/"
+  to = "/market/burlington-county/pemberton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Rancocas/"
+  to = "/market/burlington-county/rancocas/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Riverside/"
+  to = "/market/burlington-county/riverside/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Riverton/"
+  to = "/market/burlington-county/riverton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Roebling/"
+  to = "/market/burlington-county/roebling/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Shamong/"
+  to = "/market/burlington-county/shamong/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Southampton/"
+  to = "/market/burlington-county/southampton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Tabernacle/"
+  to = "/market/burlington-county/tabernacle/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Westampton/"
+  to = "/market/burlington-county/westampton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Willingboro/"
+  to = "/market/burlington-county/willingboro/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Woodland%20Township/"
+  to = "/market/burlington-county/woodland-township/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Woodland-Township/"
+  to = "/market/burlington-county/woodland-township/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Wrightstown/"
+  to = "/market/burlington-county/wrightstown/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Atco/"
+  to = "/market/camden-county/atco/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Audubon/"
+  to = "/market/camden-county/audubon/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Barrington/"
+  to = "/market/camden-county/barrington/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Bellmawr/"
+  to = "/market/camden-county/bellmawr/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Berlin/"
+  to = "/market/camden-county/berlin/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Blackwood/"
+  to = "/market/camden-county/blackwood/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Camden/"
+  to = "/market/camden-county/camden/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Cherry%20Hill/"
+  to = "/market/camden-county/cherry-hill/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Cherry-Hill/"
+  to = "/market/camden-county/cherry-hill/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Clementon/"
+  to = "/market/camden-county/clementon/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Collingswood/"
+  to = "/market/camden-county/collingswood/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Gibbsboro/"
+  to = "/market/camden-county/gibbsboro/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Glendora/"
+  to = "/market/camden-county/glendora/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Gloucester%20City/"
+  to = "/market/camden-county/gloucester-city/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Gloucester-City/"
+  to = "/market/camden-county/gloucester-city/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Haddon%20Heights/"
+  to = "/market/camden-county/haddon-heights/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Haddon-Heights/"
+  to = "/market/camden-county/haddon-heights/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Haddon%20Township/"
+  to = "/market/camden-county/haddon-township/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Haddon-Township/"
+  to = "/market/camden-county/haddon-township/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Haddonfield/"
+  to = "/market/camden-county/haddonfield/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Laurel%20Springs/"
+  to = "/market/camden-county/laurel-springs/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Laurel-Springs/"
+  to = "/market/camden-county/laurel-springs/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Lawnside/"
+  to = "/market/camden-county/lawnside/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Lindenwold/"
+  to = "/market/camden-county/lindenwold/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Magnolia/"
+  to = "/market/camden-county/magnolia/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Merchantville/"
+  to = "/market/camden-county/merchantville/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Mount%20Ephraim/"
+  to = "/market/camden-county/mount-ephraim/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Mount-Ephraim/"
+  to = "/market/camden-county/mount-ephraim/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Oaklyn/"
+  to = "/market/camden-county/oaklyn/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Pennsauken/"
+  to = "/market/camden-county/pennsauken/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Pine%20Hill/"
+  to = "/market/camden-county/pine-hill/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Pine-Hill/"
+  to = "/market/camden-county/pine-hill/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Runnemede/"
+  to = "/market/camden-county/runnemede/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Sicklerville/"
+  to = "/market/camden-county/sicklerville/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Somerdale/"
+  to = "/market/camden-county/somerdale/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Stratford/"
+  to = "/market/camden-county/stratford/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Voorhees/"
+  to = "/market/camden-county/voorhees/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Waterford%20Works/"
+  to = "/market/camden-county/waterford-works/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Waterford-Works/"
+  to = "/market/camden-county/waterford-works/"
+  status = 301
+
+[[redirects]]
+  from = "/market/West%20Berlin/"
+  to = "/market/camden-county/west-berlin/"
+  status = 301
+
+[[redirects]]
+  from = "/market/West-Berlin/"
+  to = "/market/camden-county/west-berlin/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Cream%20Ridge/"
+  to = "/market/mercer-county/cream-ridge/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Cream-Ridge/"
+  to = "/market/mercer-county/cream-ridge/"
+  status = 301
+
+[[redirects]]
+  from = "/market/East%20Windsor/"
+  to = "/market/mercer-county/east-windsor/"
+  status = 301
+
+[[redirects]]
+  from = "/market/East-Windsor/"
+  to = "/market/mercer-county/east-windsor/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Ewing/"
+  to = "/market/mercer-county/ewing/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Hamilton/"
+  to = "/market/mercer-county/hamilton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Hamilton%20Square/"
+  to = "/market/mercer-county/hamilton-square/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Hamilton-Square/"
+  to = "/market/mercer-county/hamilton-square/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Hightstown/"
+  to = "/market/mercer-county/hightstown/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Lawrence/"
+  to = "/market/mercer-county/lawrence/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Mercerville/"
+  to = "/market/mercer-county/mercerville/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Pennington/"
+  to = "/market/mercer-county/pennington/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Princeton/"
+  to = "/market/mercer-county/princeton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Princeton%20Junction/"
+  to = "/market/mercer-county/princeton-junction/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Princeton-Junction/"
+  to = "/market/mercer-county/princeton-junction/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Robbinsville/"
+  to = "/market/mercer-county/robbinsville/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Titusville/"
+  to = "/market/mercer-county/titusville/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Trenton/"
+  to = "/market/mercer-county/trenton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/West%20Trenton/"
+  to = "/market/mercer-county/west-trenton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/West-Trenton/"
+  to = "/market/mercer-county/west-trenton/"
+  status = 301
+
+[[redirects]]
+  from = "/market/West%20Windsor/"
+  to = "/market/mercer-county/west-windsor/"
+  status = 301
+
+[[redirects]]
+  from = "/market/West-Windsor/"
+  to = "/market/mercer-county/west-windsor/"
+  status = 301
+
+[[redirects]]
+  from = "/market/burlington-county/lawrence/"
+  to = "/market/mercer-county/lawrence/"
+  status = 301
+
+[[redirects]]
+  from = "/market/mercer-county/cranbury/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Sayreville/"
+  to = "/market/"
+  status = 301
+
+[[redirects]]
+  from = "/market/Jamesburg/"
+  to = "/market/"
+  status = 301
+
+
 # Per-lead on-site activity beacons (src/utils/leadActivity.ts)
 [[redirects]]
   from = "/api/track"

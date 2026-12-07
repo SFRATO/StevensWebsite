@@ -6,7 +6,7 @@ import netlify from '@astrojs/netlify';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://stevenfrato.com',
+  site: 'https://www.stevenfrato.com',
   // DO NOT change this to 'server'. In Astro 5 `output: 'hybrid'` was removed and
   // `static` + an adapter behaves exactly the way hybrid used to: everything
   // prerenders by default and a route opts out with `export const prerender = false`.
@@ -31,7 +31,7 @@ export default defineConfig({
         const url = item.url;
 
         // Home page - highest priority
-        if (url === 'https://stevenfrato.com/' || url === 'https://stevenfrato.com') {
+        if (url === 'https://www.stevenfrato.com/' || url === 'https://www.stevenfrato.com') {
           return {
             ...item,
             changefreq: 'weekly',
@@ -80,15 +80,6 @@ export default defineConfig({
           return {
             ...item,
             changefreq: 'weekly',
-            priority: 0.75,
-          };
-        }
-
-        // Tools pages — high intent searches
-        if (url.includes('/tools/')) {
-          return {
-            ...item,
-            changefreq: 'monthly',
             priority: 0.75,
           };
         }
@@ -146,7 +137,10 @@ export default defineConfig({
         // someone later flipping a prerender flag.
         !page.includes('/admin') &&
         // Paid-traffic landing page: noindex'd and not an SEO surface.
-        !page.includes('/cash-offer'),
+        !page.includes('/cash-offer') &&
+        // noindex pages: listing them sends Google mixed signals.
+        !page.includes('/thank-you') &&
+        !page.includes('/photo-credits'),
     }),
   ],
 });

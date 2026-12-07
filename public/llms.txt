@@ -1,0 +1,27 @@
+# Steven Frato, Real Broker, LLC
+
+> Real Broker, LLC, Licensed Real Estate Broker. Steven Frato, Real Estate Salesperson, NJ License #2567370. Steven helps people buy and sell homes in Burlington, Mercer and Camden Counties, New Jersey. The site publishes local market figures from Redfin Data Center (median sale price, days on market, inventory, months of supply) for each county, town and ZIP code it covers. The figures are refreshed twice a month.
+
+Contact: (609) 496-3330 (Cell), sf@stevenfrato.com. Brokerage: https://www.onereal.com/
+
+## Market data
+
+- [New Jersey market overview](https://www.stevenfrato.com/market/): figures for all three counties
+- [Burlington County market](https://www.stevenfrato.com/market/burlington-county/): county figures, with links to every town
+- [Mercer County market](https://www.stevenfrato.com/market/mercer-county/): county figures, with links to every town
+- [Camden County market](https://www.stevenfrato.com/market/camden-county/): county figures, with links to every town
+- [Home values by town](https://www.stevenfrato.com/home-value/): median sale price for each town served
+
+## Guides
+
+- [Moving guides](https://www.stevenfrato.com/moving-to/): what living in each town is like (commute, schools, housing stock)
+- [Pennsylvania vs New Jersey](https://www.stevenfrato.com/pa-vs-nj/): taxes, costs and commutes compared
+- [First-time buyer checklist](https://www.stevenfrato.com/first-time-buyer-checklist/)
+- [First-time seller checklist](https://www.stevenfrato.com/first-time-seller-checklist/)
+- [Town matcher](https://www.stevenfrato.com/town-matcher/): narrows the towns that fit a budget and commute
+
+## About
+
+- [About Steven Frato](https://www.stevenfrato.com/about/)
+- [Areas served](https://www.stevenfrato.com/areas/)
+- [Contact](https://www.stevenfrato.com/contact/)

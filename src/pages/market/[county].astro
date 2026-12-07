@@ -110,9 +110,9 @@ const otherCounties = counties.filter((c) => c.slug !== county.slug);
 
 // Generate schema
 const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: 'https://stevenfrato.com/' },
-  { name: 'Market Data', url: 'https://stevenfrato.com/market/' },
-  { name: county.region, url: `https://stevenfrato.com/market/${county.slug}/` },
+  { name: 'Home', url: 'https://www.stevenfrato.com/' },
+  { name: 'Market Data', url: 'https://www.stevenfrato.com/market/' },
+  { name: county.region, url: `https://www.stevenfrato.com/market/${county.slug}/` },
 ]);
 
 const marketDataSchema = generateMarketDataSchema({

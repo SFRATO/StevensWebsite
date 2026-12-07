@@ -85,10 +85,10 @@ const nextTier = tierIdx < PRICE_TIERS.length - 1 ? PRICE_TIERS[tierIdx + 1] : n
 
 const schema = [
   generateBreadcrumbSchema([
-    { name: 'Home', url: 'https://stevenfrato.com/' },
-    { name: 'Market Data', url: 'https://stevenfrato.com/market/' },
-    { name: countyName, url: `https://stevenfrato.com/market/${countySlug}/` },
-    { name: `Homes ${tier.label}`, url: `https://stevenfrato.com/market/${countySlug}/price/${tier.slug}/` },
+    { name: 'Home', url: 'https://www.stevenfrato.com/' },
+    { name: 'Market Data', url: 'https://www.stevenfrato.com/market/' },
+    { name: countyName, url: `https://www.stevenfrato.com/market/${countySlug}/` },
+    { name: `Homes ${tier.label}`, url: `https://www.stevenfrato.com/market/${countySlug}/price/${tier.slug}/` },
   ]),
   generateFAQSchema([
     {
