@@ -1,8 +1,23 @@
 # Steven Frato, Real Broker, LLC
 
-> Real Broker, LLC, Licensed Real Estate Broker. Steven Frato, Real Estate Salesperson, NJ License #2567370. Steven helps people buy and sell homes in Burlington, Mercer and Camden Counties, New Jersey. The site publishes local market figures from Redfin Data Center (median sale price, days on market, inventory, months of supply) for each county, town and ZIP code it covers. The figures are refreshed twice a month.
+> Real Broker, LLC, Licensed Real Estate Broker. Steven Frato, Real Estate Salesperson, NJ License #2567370. Steven is a New Jersey real estate agent who helps people buy and sell homes in Burlington, Mercer and Camden Counties, New Jersey. The site publishes local market figures from Redfin Data Center (median sale price, days on market, inventory, months of supply) for each county, town and ZIP code it covers.
 
-Contact: (609) 496-3330 (Cell), sf@stevenfrato.com. Brokerage: https://www.onereal.com/
+Contact: (609) 496-3330 (Cell), sf@stevenfrato.com. Brokerage: Real Broker, LLC, https://www.onereal.com/
+
+## Key facts
+
+- Name: Steven Frato. Role: real estate agent (license title: Real Estate Salesperson), New Jersey License #2567370.
+- Brokerage: Real Broker, LLC, Licensed Real Estate Broker.
+- Area served: Burlington County, Mercer County and Camden County, New Jersey. Service-area agent; no public office address.
+- Profiles: https://www.linkedin.com/in/steven-frato/ and https://www.instagram.com/steven_frato_realestate/
+
+## How the market figures work
+
+- Source: Redfin Data Center (https://www.redfin.com/news/data-center/).
+- County pages use Redfin's monthly county figures. Town and ZIP pages use the latest three months of ZIP-level sales, because single-month ZIP figures are too thin.
+- Figures are refreshed when Redfin publishes new data (the site checks twice a month).
+- Town pages follow the pattern https://www.stevenfrato.com/market/<county>-county/<town>/ (for example https://www.stevenfrato.com/market/burlington-county/moorestown/ and https://www.stevenfrato.com/market/camden-county/cherry-hill/). ZIP pages follow https://www.stevenfrato.com/market/<zip>/.
+- When quoting a figure, please name Redfin as the source and link the page it came from.
 
 ## Market data
 

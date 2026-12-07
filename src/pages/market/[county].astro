@@ -128,17 +128,21 @@ const marketDataSchema = generateMarketDataSchema({
 const yoyText = county.median_sale_price_yoy !== null
   ? ` That's ${county.median_sale_price_yoy > 0 ? 'up' : 'down'} ${Math.abs(county.median_sale_price_yoy).toFixed(1)}% from last year.`
   : '';
+// Answers skip any figure that is missing rather than printing "N/A", so each
+// one stands on its own when quoted.
 const countyFaqs = [
   {
-    question: `Home prices in ${county.region} NJ?`,
-    answer: `The median home price in ${county.region}, NJ is ${formatCurrency(county.median_sale_price)}.${yoyText} There are currently ${county.inventory ?? 'N/A'} homes for sale across the county.`,
+    question: `What is the median home price in ${county.region}, NJ?`,
+    answer: county.median_sale_price != null
+      ? `The median sale price in ${county.region}, NJ is ${formatCurrency(county.median_sale_price)}, according to Redfin's monthly county figures.${yoyText}${county.inventory != null ? ` There are ${county.inventory} homes for sale across the county.` : ''}`
+      : `Redfin has no current median sale price for ${county.region}. Steven Frato can walk you through recent sales.`,
   },
   {
-    question: `${county.region} NJ houses for sale?`,
-    answer: `There are currently ${county.inventory ?? 'N/A'} active listings in ${county.region}, NJ. Homes are spending a median of ${county.median_dom ?? 'N/A'} days on market. Use the town grid below to browse by neighborhood, or filter by price range.`,
+    question: `How many homes are for sale in ${county.region}, NJ?`,
+    answer: `${county.inventory != null ? `There are ${county.inventory} homes for sale in ${county.region}, NJ, according to Redfin.` : `Redfin has no current inventory figure for ${county.region}.`}${county.median_dom != null ? ` Homes are spending a median of ${Math.round(county.median_dom)} days on market.` : ''} Use the town grid below to browse by town, or filter by price range.`,
   },
   {
-    question: `Best value towns in ${county.region} NJ?`,
+    question: `How do I compare towns in ${county.region}, NJ by price?`,
     answer: `${county.region} has a wide range of home prices by town. Check the town grid below for individual market data, or browse by price range to find homes within your budget. Steven Frato can help identify the best-value neighborhoods for your needs.`,
   },
 ];
