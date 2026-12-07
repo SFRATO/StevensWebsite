@@ -88,6 +88,12 @@ netlify/functions/  # Serverless functions for form handling
    billing; "Restricted" user on the property) with the key at
    `~/.config/stevenfrato/gsc-service-account.json` (chmod 600). The key never goes in the repo.
 
+6. **Bing Webmaster API**: the key is `BING_WEBMASTER_API_KEY` in `~/.config/stevenfrato/bing.env`
+   (chmod 600, never in the repo); calls go to `https://ssl.bing.com/webmaster/api.svc/json/<Method>?apikey=...`.
+   Bing registers the site as `https://stevenfrato.com/` (bare host, verified), though
+   `siteUrl=https://www.stevenfrato.com/` returns the same data. Regenerate or delete the key in
+   Bing Webmaster Tools > Settings (gear) > API access > API Key.
+
 **Canonical host is `https://www.stevenfrato.com`.** Netlify's primary domain is www and the bare
 domain 301s to it, so `site`, canonicals, schema URLs and `robots.txt` must all use www.
 
