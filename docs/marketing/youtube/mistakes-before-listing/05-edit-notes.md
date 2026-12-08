@@ -4,13 +4,13 @@
 
 Steven Frato, Real Estate Salesperson, NJ License #2567370.
 
-Reviewed 2026-12-07. Input: [draft](04-script-draft.md), both [NJ](02a-research-nj.md) and [general](02b-research-general.md) research files, [accepted outline](03-hook-outline.md), CLAUDE.md and AGENTS.md. Applied `/Users/stevie/.claude/skills/youtube-scriptwriting/SKILL.md`, Checkpoint 6 and `references/editing.md`. Read `steven-voice-and-brand.md` and linked caption voice, Reel format, prohibited identity wording and NAR membership notes. Output: [final package](06-final-script.md).
+Reviewed 2026-12-07. Input: [draft](04-script-draft.md), both [NJ](02a-research-nj.md) and [general](02b-research-general.md) research files, [accepted outline](03-hook-outline.md), CLAUDE.md and AGENTS.md. Applied `/Users/stevie/.claude/skills/youtube-scriptwriting/SKILL.md`, Checkpoint 6 and `references/editing.md`. Read `steven-voice-and-brand.md` and linked caption voice, Reel format, prohibited identity wording and NAR membership notes. Output: [final package](06-final-script.md). Updated after Lead send-back: 1,475 expanded words at 155 words/minute, with a sharper hook and fewer repeated caveats. The earlier 1,648-word version at head `479fc4d` is superseded.
 
 **Result: all three editing audits and the added voice audit pass. Text compliance pass: zero open violations.** This is a review of words and production specifications, not legal approval or verification of an unmade video. The recorded read, artwork and current property-specific checks remain explicit production items in README. No publication is authorized by this audit.
 
 ## 1. Story Flow — line-by-line keep/cut
 
-Each row below covers one complete nonblank SPOKEN source line in the unchanged draft, identified by its physical file line. Read each sentence within each line in sequence. KEEP + REWRITE means retain the factual/story function with wording changes in the final, including cuts described after the table. No spoken source line is omitted from the audit. Timestamps here identify the original; the final has retimed targets.
+Each row below covers one complete nonblank SPOKEN source line in the unchanged draft, identified by its physical file line. Read each sentence within each line in sequence. KEEP + REWRITE means retain the factual/story function with wording changes in the final, including cuts described after the table and the send-back revision log below. No spoken source line is omitted from the audit. Timestamps here identify the original; the final has retimed targets.
 
 | Original line / beat | Full source line | Decision | Reason |
 | --- | --- | --- | --- |
@@ -71,25 +71,47 @@ Non-spoken source lines were reviewed too: KEEP six-item order, source labels, d
 
 Through-line test: check requirements before dates → compare project scope → budget seller charges → check flood facts → close the permit file → prepare one coordinated listing launch. Each section supplies a concrete check and who/what can answer it. Township expiry pays off the first hook; the regional kitchen comparison pays off the second. The ending turns the checks into three lists, then adds a records-gathering question answered by an existing resource. No abandoned story thread or invented client result.
 
+### Send-back revision log — all final spoken beats reviewed again
+
+The 50-row source-line audit above remains the original-draft trace. This log records the additional changes from rejected head `479fc4d` to the current final; it supersedes earlier KEEP decisions where a clause was trimmed. All retained lines were desk-read again in order. No new facts, figures or anecdotes were added.
+
+| Beat | Additional keep/cut decision and reason |
+| --- | --- |
+| Hook | KEEP all three labelled beats and kitchen setup. REWRITE weak tag to “Get it too early, and you can pay twice.” CUT cabinets/memo joke and redundant “I'll show you” sentence. |
+| Town timing | KEEP sixty days, posted October 2023 and expiry consequence. CUT repeated spoken township confirmation; it remains on screen and in description. |
+| Town differences | KEEP covered properties, exclusions, exterior/fire distinction and practical questions. CUT repeated closing summary; keep local-approval qualification. |
+| Kitchen evidence | KEEP 2025, Middle Atlantic estimates, both percentages and simple cost-share explanation. CUT repeated estimate/quote/guarantee caveats from speech; retain in graphic and description. |
+| Kitchen application | KEEP repair/refresh/remodel, leak check and buyer inspection limit. CUT redundant comparison instruction and magic-shield joke so the showroom joke stands alone. |
+| Fee schedule | KEEP standard amounts, whole-price rule, eligibility and written estimate. CUT repeated “not your closing bill”; graphic/description preserve scope. Shorten couch joke. |
+| Tax payment | KEEP conditional payment, higher-of rule, exemptions, floor versus final tax, residency and professional referral. CUT repeated completeness caveat; retain single spoken legal/tax disclaimer. |
+| Flood context | KEEP effective date, mapped/known risk, obligation timing and simpler restatement. CUT extra attorney reminder and confidence aside; professional guidance remains next beat and description. |
+| Flood application | KEEP state lookup, records, current form, attorney, unknown-answer guidance and outside-zone limit. CUT third dry-basement repetition and shorten transition. |
+| Permits context | KEEP unchanged: municipal requirement, City/Township distinction, hypothetical file request, no violation presumption. |
+| Permits application | KEEP next steps, recurring stain, plumbing joke and town-approval distinction. CUT second buyer-inspection reminder (already in kitchen beat). |
+| Launch evidence | KEEP 2019, sample size, Redfin.com pageviews, ratio and plain-language takeaway. CUT current-showings/dollar-loss caveat from speech; retain on screen and in description. |
+| Launch application | KEEP dated county medians, no home forecast, local comparisons and review plan. CUT repeated causal-limit sentence; retain on screen. |
+| Recap | KEEP three lists, action sequence and sample-board callback. CUT “unknowns smaller/bills bigger” slogan-like repeat. |
+| Outro | KEEP unchanged: new records question, existing checklist, SELL and single showroom callback. |
+
 ## 2. Comprehension — score, vocabulary and second explanations
 
 Measured only SPOKEN blocks, excluding hook labels and all graphics, description, headings and directions. Expanded dates, decimals, currency and GIT/REP into the intended spoken words before scoring. `textstat` 0.7.13, English default, Flesch–Kincaid grade formula: 0.39 × words/sentences + 11.8 × syllables/words − 15.59. Syllable and sentence detection are software estimates; this is not a listener test.
 
 | Measure | Draft | Final |
 | --- | ---: | ---: |
-| Whitespace words as written | 1,484 | 1,595 |
-| Expanded spoken words | 1,537 | 1,648 |
-| Detected sentences | 151 | 167 |
-| Detected syllables | 2,416 | 2,465 |
-| Mean words/sentence | 10.18 | 9.87 |
-| Flesch–Kincaid grade | 6.93 | **5.91** |
-| Flesch reading ease | 63.52 | 70.28 |
+| Whitespace words as written | 1,484 | 1,422 |
+| Expanded spoken words | 1,537 | 1,475 |
+| Detected sentences | 151 | 150 |
+| Detected syllables | 2,416 | 2,192 |
+| Mean words/sentence | 10.18 | 9.83 |
+| Flesch–Kincaid grade | 6.93 | **5.78** |
+| Flesch reading ease | 63.52 | 71.13 |
 
 The final meets the sixth-grade target overall. Proper town names, the official flood-area names and tax-form name remain for accuracy. Short clauses and plain restatements carry those terms. Most instructions use active verbs: ask, check, compare, gather, get. “Work inspected and passed” remains to describe the actual municipal requirement; do not simplify away the approval step. First-person conditional plans express Steven's proposed checks without claiming past client work.
 
 | Complex idea | First explanation | Second, simpler explanation in final |
 | --- | --- | --- |
-| Certificate expiry | Burlington Township CO lasts sixty days; repeat inspection/fee on expiry | Getting a certificate so early it expires means paying for paperwork again; ask early, time issuance |
+| Certificate expiry | Burlington Township CO lasts sixty days; repeat inspection/fee on expiry | Hook: get it too early and you can pay twice; later ask early, time issuance |
 | Cost recovery | Named regional projects and percentages | Share of project cost returned at sale; bigger job earned back a smaller share |
 | Fee boundary | Whole-price higher schedule | Not just the extra five hundred bucks |
 | Nonresident estimate | Higher of gain-based and price-based amounts; exemptions/waivers | Money paid ahead; eight grand is not an extra final bill |
@@ -100,41 +122,41 @@ The final meets the sixth-grade target overall. Proper town names, the official 
 
 ## 3. Speed-to-Value — measured target gaps
 
-Opening words: “Selling in Jersey? Check before you spend.” Seven spoken words: 2.33 seconds at the 180-word/minute planning rate. Matching on-screen spending check appears from frame one. Topic and practical value arrive within three seconds in this model; the actual delivery must be timed. No biography or logo intro blocks it.
+Opening words: “Selling in Jersey? Check before you spend.” Seven spoken words take 2.71 seconds at 155 words/minute. Matching spending-check text is on screen from frame one. Topic and value arrive within three seconds in this model; actual delivery still needs timing. No biography or logo intro blocks it.
 
-Final timestamps are recomputed from cumulative expanded beat words at 180 words/minute, rounded to a whole second. This replaces the draft's uniformly spaced 40-second labels. These are calculated edit-target gaps, **not measured recording gaps**. Each rehook is the opening line of its beat; the final resource question occurs at the start of the outro.
+The final contains **1,475 expanded spoken words**, trimmed by **173** from the sent-back 1,648-word package. At 155 words/minute it runs **9:31**; at 165, **8:56**, before extra holds. Targets below use cumulative expanded words at **155 words/minute**, rounded to whole seconds. They replace the rejected 180-word/minute schedule. Every rehook is the opening line of its beat. These are calculated edit-target gaps, **not measured recording gaps**.
 
 | From | To | Gap (seconds) | Next rehook / payoff |
 | --- | --- | ---: | --- |
-| 00:00 | 00:32 | 32 | Town check before dates |
-| 00:32 | 01:07 | 35 | Next town may differ |
-| 01:07 | 01:43 | 36 | What does the bigger kitchen buy? |
-| 01:43 | 02:28 | 45 | Not every kitchen needs a remodel |
-| 02:28 | 03:04 | 36 | Check seller charges |
-| 03:04 | 03:52 | 48 | Moving out of state? |
-| 03:52 | 04:41 | 49 | Check the map |
-| 04:41 | 05:22 | 41 | Dry basement does not answer map question |
-| 05:22 | 05:59 | 37 | Is the permit closed? |
-| 05:59 | 06:34 | 35 | Fresh paint does not close it |
-| 06:34 | 07:11 | 37 | No second launch day |
-| 07:11 | 07:53 | 42 | Price the house in front of me |
-| 07:53 | 08:33 | 40 | Three lists before spending |
-| 08:33 | 08:53 | 20 | Which records first? |
-| 08:53 | 09:10 | 17 | End / final hold |
+| 00:00 | 00:33 | 33 | Town check before dates |
+| 00:33 | 01:11 | 38 | Next town may differ |
+| 01:11 | 01:48 | 37 | What does the bigger kitchen buy? |
+| 01:48 | 02:31 | 43 | Not every kitchen needs a remodel |
+| 02:31 | 03:08 | 37 | Check seller charges |
+| 03:08 | 04:00 | 52 | Moving out of state? |
+| 04:00 | 04:52 | 52 | Check the map |
+| 04:52 | 05:31 | 39 | Riverside lookup and records |
+| 05:31 | 06:06 | 35 | Is the permit closed? |
+| 06:06 | 06:48 | 42 | Fresh paint does not close it |
+| 06:48 | 07:26 | 38 | No second launch day |
+| 07:26 | 08:10 | 44 | Price the house in front of me |
+| 08:10 | 08:53 | 43 | Three lists before spending |
+| 08:53 | 09:12 | 19 | Which records first? |
+| 09:12 | 09:31 | 19 | End |
 
-Longest target gap: **49 seconds**, below 60. Stress check at slower 160 expanded words/minute: longest content beat is 147 words, or 55.125 seconds before pauses. This slower read would exceed the requested runtime; it is a gap stress check only. At 170–190 words/minute the 1,648-word read is 9:42–8:40 before extra holds; at 180 it is 9:09.3, targeted to end at 9:10. A slower Steven read requires trims, not rushed tax explanations. Do not claim these targets were audio-measured.
+Longest gap between rounded target cues: **52 seconds**, below 60. The longest beat is 136 expanded words, or 52.65 seconds at 155 words/minute before pauses. The full read leaves about 29 seconds for extra holds before ten minutes; confirm this in the recording and trim further if needed. No fast-read assumption is required.
 
-All six mini-payoffs survive: town timing, job-scope comparison, written budget, flood lookup, permit next steps, launch/review plan. The roughly 17-second spoken outro links the six checks to a new question (which records first), then the existing seller checklist. It extends value instead of merely asking for a follow. SELL is the sole comment keyword, with no automatic fulfilment promise.
+All six mini-payoffs survive: town timing, job-scope comparison, written budget, flood lookup, permit next steps, launch/review plan. The roughly 19-second spoken outro links the six checks to a new question (which records first), then the existing seller checklist. It extends value instead of merely asking for a follow. SELL is the sole comment keyword, with no automatic fulfilment promise.
 
 ## 4. Voice — every spoken line
 
-Reviewed every source row above and its final replacement against Steven's voice notes. Retain blunt first-person checks, direct questions and subject-linked jokes: paperwork's victory lap, sidewalks versus backsplash, imaginary couch, paint as plumbing detective, kitchen showroom recognizing the car. These are illustrative jokes, not personal history. Local sale applications say “hypothetical,” “imagine” or “say.”
+Reviewed every source row above and its final replacement against Steven's voice notes. Retain blunt first-person checks, direct questions and subject-linked jokes: paperwork's victory lap, sidewalks versus backsplash, imaginary couch, paint as plumbing detective, kitchen showroom recognizing the car. The opening now says “Get it too early, and you can pay twice.” It turns the sourced expiry/reinspection risk into a blunt consequence. Cut the second opening joke about cabinets getting the memo; one punch line is enough for that beat. These are illustrative jokes, not personal history. Local sale applications say “hypothetical,” “imagine” or “say.”
 
 Rewrite polished phrases: “project scopes” → “kinds of jobs”; “cost recovery” is explained as the share earned back; “supported starting price” → “starting price we can back up”; “residency/principal-residence assurances” → plain closing-residency and main-home explanation, with professional confirmation. Replace the script-aware “kitchen reveal” line with the actual takeaway. Keep three separately labelled hook beats. No invented anecdotes, slogans in the spoken hook, or unsupported personal track record. Voice pass is an editorial judgment; Steven's recorded delivery and feedback are still pending.
 
 ## Compliance pass and figure-by-figure source recheck
 
-Live source pages below were reopened in this session on 2026-12-07, independently of the accepted research report. Repository statistics were re-read locally; live Redfin downloads were not reproduced. Every retained empirical figure in speech and graphics is covered below. Source IDs refer to the unchanged outline; dates, six-item numbering and edit targets are editorial structure, not market findings.
+Live source pages below were reopened in Attempt 1 on 2026-12-07, independently of the accepted research report. Attempt 2 is an editorial trim of those same supported claims; it adds no new facts or figures and does not claim fresh external verification. Repository statistics were re-read locally; live Redfin downloads were not reproduced. Every retained empirical figure in speech and graphics is covered below. Source IDs refer to the unchanged outline; dates, six-item numbering and edit targets are editorial structure, not market findings.
 
 | Figure / statement retained | Evidence rechecked | Result / scope |
 | --- | --- | --- |
@@ -184,8 +206,8 @@ result={'textstat_version':importlib.metadata.version('textstat'),'files':{}}
 for name in ['04-script-draft.md','06-final-script.md']:
  bs=beats(name);s='\n\n'.join(b for _,b in bs);e=expanded(s)
  result['files'][name]={'whitespace_words':len(s.split()),'expanded_words':len(e.split()),'fk_grade':textstat.flesch_kincaid_grade(e),'reading_ease':textstat.flesch_reading_ease(e),'sentences':textstat.sentence_count(e),'lexicon':textstat.lexicon_count(e,removepunct=True),'syllables':textstat.syllable_count(e),'beat_words':[len(expanded(b).split()) for _,b in bs]}
-result['final_model_gaps_seconds']=[round(w/160*60,2) for w in result['files']['06-final-script.md']['beat_words']]
+result['final_model_gaps_seconds']=[round(w/155*60,2) for w in result['files']['06-final-script.md']['beat_words']]
 print(json.dumps(result,indent=2));pass
 ```
 
-Run from repository root in an environment with `textstat==0.7.13`. Expansion uses English conversational readings; actual number delivery can vary. At 180 words/minute, each expanded word takes one third of a second; cumulative sums produce the target timestamps. No application build/tests were run because only documentation changed. Final desk read completed; a human audible recording is still a production item.
+Run from repository root in an environment with `textstat==0.7.13`. Expansion uses English conversational readings; actual number delivery can vary. At 155 words/minute, each expanded word takes 60/155 seconds; cumulative sums produce the target timestamps. No application build/tests were run because only documentation changed. Final desk read completed; a human audible recording is still a production item.

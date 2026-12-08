@@ -4,7 +4,7 @@
 
 Steven Frato, Real Estate Salesperson, NJ License #2567370.
 
-Final text is ready for review. Title: **6 Costly Mistakes NJ Homeowners Make Before Listing**. Thumbnail phrase: **BEFORE YOU SPEND**. Target: about 9:10 at 180 expanded spoken words/minute; recording must confirm timing. Nothing has been published.
+Final text is ready for review. Title: **6 Costly Mistakes NJ Homeowners Make Before Listing**. Thumbnail phrase: **BEFORE YOU SPEND**. Target: about 9:31 at 155 expanded spoken words/minute; recording must confirm timing. Nothing has been published.
 
 | File | Purpose |
 | --- | --- |
@@ -17,7 +17,7 @@ Final text is ready for review. Title: **6 Costly Mistakes NJ Homeowners Make Be
 | [05-edit-notes.md](05-edit-notes.md) | Line-by-line story audit, readability, rehook measurements, voice and compliance/source checks |
 | [06-final-script.md](06-final-script.md) | Recording script, title, thumbnail phrase, paste-ready description, exact end card and shot list |
 
-The final has 1,595 written words / 1,648 expanded spoken words, Flesch–Kincaid grade 5.91 and a longest calculated target rehook gap of 49 seconds. Text compliance audit: zero open violations. Timing is a word-based model, not an audio measurement. Earlier research and draft are historical records; their production instructions do not supersede the final. In particular, the final omits the optional personal Cell number to resolve the advertising rule's separate office-number requirement.
+The final has 1,422 written words / 1,475 expanded spoken words, Flesch–Kincaid grade 5.78 and a longest calculated target rehook gap of 52 seconds between rounded cues (longest unrounded beat: 52.65 seconds). Text compliance audit: zero open violations. At 155–165 words/minute the spoken read is about 9:31–8:56, before extra holds. Timing is a word-based model, not an audio measurement. Earlier research and draft are historical records; their production instructions do not supersede the final. In particular, the final omits the optional personal Cell number to resolve the advertising rule's separate office-number requirement.
 
 Open production items (all repeated in final handoff):
 
