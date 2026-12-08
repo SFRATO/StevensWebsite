@@ -19,6 +19,8 @@ Final text is ready for review. Title: **6 Costly Mistakes NJ Homeowners Make Be
 
 The final has 1,422 written words / 1,475 expanded spoken words, Flesch–Kincaid grade 5.78 and a longest calculated target rehook gap of 52 seconds between rounded cues (longest unrounded beat: 52.65 seconds). Text compliance audit: zero open violations. At 155–165 words/minute the spoken read is about 9:31–8:56, before extra holds. Timing is a word-based model, not an audio measurement. Earlier research and draft are historical records; their production instructions do not supersede the final. In particular, the final omits the optional personal Cell number to resolve the advertising rule's separate office-number requirement.
 
+**AI-speak QA pass (2026-12-07):** a subagent rewrote the SPOKEN blocks and the description intro using Steven's 7-rule "remove AI speak" prompt (tone: blunt, funny, conversational). It took out contrast reframes, self-Q&A punchlines, tidy triplets and section-ending morals, without changing any figure, source, hook beat, mistake order or the SELL CTA. Spoken text is now 1,496 words (about 9:39 at 155 wpm), so the timestamps above are approximate until the recorded read.
+
 Open production items (all repeated in final handoff):
 
 - [STEVEN TO FILL: timed recorded read; retime chapters and rehooks to actual delivery.]

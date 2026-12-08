@@ -26,9 +26,9 @@ From frame one, show **Real Broker, LLC — Licensed Real Estate Broker** above 
 
 **The lean:** You want the house ready without blowing your moving money.
 
-**Contrarian snapback:** But I'd check the paperwork before ordering a kitchen. Some of that paperwork can expire before you close. Get it too early, and you can pay twice.
+**Contrarian snapback:** But I'd check the paperwork before you order a kitchen. Some of it can expire before you close, and if you get it too early, you can pay twice.
 
-I'm Steven Frato, a New Jersey real estate agent with Real Broker, LLC. I work in Burlington, Mercer and Camden counties. Keep that kitchen in mind. In the report I'll show you, the bigger job earned back less of its cost.
+I'm Steven Frato, a New Jersey real estate agent with Real Broker, LLC, and I work Burlington, Mercer and Camden counties. Hang onto that kitchen thought. In the report I'll show you, the bigger job earned back less of its cost.
 
 **ON-SCREEN TEXT:** “Selling in NJ? Check before you spend.” from frame one. Then “Check requirements before spending.” Burlington Township example: “CO valid 60 days · posted 10/2023 instructions · confirm with township.” [NJ02 / S1; kitchen setup F4 / S4]
 
@@ -38,11 +38,11 @@ I'm Steven Frato, a New Jersey real estate agent with Real Broker, LLC. I work i
 
 **SPOKEN**
 
-I'd check what the town wants before I start picking dates. Mistake one is treating town paperwork like something you can grab whenever.
+I'd check what the town wants before I start picking dates. Mistake one is treating town paperwork like something you can just grab whenever.
 
-Burlington Township's posted instructions say its certificate of occupancy lasts sixty days. If it expires before closing, those instructions call for another inspection and fee. That sheet is dated October 2023.
+Burlington Township's posted instructions say its certificate of occupancy lasts sixty days. If it expires before closing, those instructions call for another inspection and another fee. That sheet's dated October 2023.
 
-Say you're planning a sale there. I'd ask what applies to the property, when to apply, and when the certificate should actually be issued. Ask early. Getting a certificate so early it expires? That's paperwork doing a victory lap at your expense.
+Say you're planning a sale there. I'd ask what actually applies to the property and when the certificate should be issued. Ask early, sure. But get it so early that it expires, and that's paperwork taking a victory lap on your dime.
 
 **ON-SCREEN TEXT:** “1. Check requirements before dates.” “Burlington Township ≠ Burlington City.” “60-day CO · reconfirm posted 10/2023 instructions.” [NJ02 / S1]
 
@@ -52,11 +52,11 @@ Say you're planning a sale there. I'd ask what applies to the property, when to 
 
 **SPOKEN**
 
-And I wouldn't assume the next town wants the same thing. In Cherry Hill, the town checks the outside of homes covered by its resale rule. That's separate from the fire inspection. Some condos and townhomes are excluded.
+And don't assume the next town wants the same thing. Cherry Hill checks the outside of homes covered by its resale rule, and that's separate from the fire inspection. Some condos and townhomes are excluded.
 
 So, hypothetical Cherry Hill sale: I'd get the exterior checklist before spending my prep budget inside. Sidewalks and drainage don't care about your new backsplash.
 
-Ask the town and fire office which approvals apply, what they cost, how long they last, and how scheduling works. Fire compliance can be part of a local approval. Get the town's checklist.
+Ask the town and the fire office which approvals apply to your house. Then ask what they cost and how long they're good for. Fire compliance can be part of a local approval, so don't skip that call.
 
 **ON-SCREEN TEXT:** “Property-specific checklist → fees → validity → scheduling.” “Cherry Hill: covered properties; exclusions apply.” [NJ01, NJ05 / S2–S3]
 
@@ -66,13 +66,11 @@ Ask the town and fire office which approvals apply, what they cost, how long the
 
 **SPOKEN**
 
-Before I order a kitchen, I'd want to know what the bigger project actually buys me. Mistake two is assuming more spending means more money back.
+Before I order a kitchen, I want to know what the bigger project actually buys me. Mistake two is assuming more spending means more money back.
 
-The 2025 Cost vs. Value report has Middle Atlantic estimates. A minor midrange kitchen earned back an estimated 107.2 percent of its cost. A major upscale kitchen? 34.9 percent. That's the share of the project cost the report says you'd get back at sale.
+The 2025 Cost vs. Value report has estimates for the Middle Atlantic. A minor midrange kitchen earned back an estimated 107.2 percent of its cost. A major upscale kitchen got back 34.9 percent. That's the share of the project cost the report says you'd get back when you sell.
 
-Those are different kinds of jobs. The costs and estimated resale values are on screen.
-
-So the bigger job earned back a smaller share of its cost. I'd compare options before picking cabinets.
+They're very different jobs, and the costs and estimated resale values are up on screen. But the big one got back way less of what it cost. So I'd compare options before anybody hands me cabinet samples.
 
 **ON-SCREEN TEXT:** “2. Compare scope before spending.” “2025 Middle Atlantic estimates — not a quote or guarantee.” Equal-size comparison: “Minor midrange: cost $31,212 / estimated resale value $33,456 / 107.2%” and “Major upscale: cost $181,994 / estimated resale value $63,538 / 34.9%.” [F4 / S4]
 
@@ -82,11 +80,11 @@ So the bigger job earned back a smaller share of its cost. I'd compare options b
 
 **SPOKEN**
 
-I wouldn't turn that into “every kitchen needs a remodel,” either. Imagine you're selling in Mount Laurel and the kitchen works, but it's dated. I'd compare necessary repairs, a modest refresh, and a full remodel. Get written local estimates.
+I wouldn't turn that into “every kitchen needs a remodel,” either. Imagine you're selling in Mount Laurel and the kitchen works, but it's dated. I'd price the repairs it actually needs against a modest refresh, and get a full remodel number if you're curious. Get it all in writing from local people.
 
-If there's a recurring leak, I'd investigate that before buying prettier doors to put in front of it. A pre-sale inspection can help. The buyer may still inspect.
+If there's a recurring leak, I'd look into that before buying prettier doors to put in front of it. A pre-sale inspection can help, but the buyer may still do their own.
 
-My question is what the house needs for this sale. Not how quickly I can become a kitchen showroom's favorite person. And projects aren't the whole moving budget.
+I just want to know what the house needs for this sale. The kitchen showroom can find a new favorite customer. And projects aren't the only thing eating your moving budget.
 
 **ON-SCREEN TEXT:** “Hypothetical Mount Laurel example.” “Repair / refresh / remodel: compare written estimates.” “Optional inspection; buyer may still inspect; not a guarantee.” [F4, F7 / S4–S5]
 
@@ -96,13 +94,13 @@ My question is what the house needs for this sale. Not how quickly I can become 
 
 **SPOKEN**
 
-I'd check the seller charges before mentally furnishing the next place. Mistake three is spending the sale price in your head.
+I'd check the seller charges before you mentally furnish the next place. Mistake three is spending the sale price in your head.
 
-New Jersey's standard Realty Transfer Fee is $2,105 at a $350,000 sale price. At $350,500, it's $2,739.80. The higher fee schedule applies to the whole price. Not just the extra five hundred bucks. Ask whether you qualify for a lower fee or an exemption.
+New Jersey's standard Realty Transfer Fee is $2,105 at a $350,000 sale price. At $350,500, it's $2,739.80. Five hundred bucks more on the price, and the higher fee schedule kicks in on the whole thing. Ask whether you qualify for a lower fee or an exemption.
 
-Say you're planning a move from Bordentown. I'd ask the closing professional for a written estimate using your property and expected price before committing that cash elsewhere.
+Say you're planning a move from Bordentown. I'd ask the closing professional for a written estimate on your property and expected price, before that cash gets spoken for.
 
-I want the budget before the imaginary couch arrives. I can't sit on money I already spent.
+Get that number before the imaginary couch gets delivered. Hard to sit on money you already spent.
 
 **ON-SCREEN TEXT:** “3. Budget applicable seller charges.” Standard RTF: “$350,000 → $2,105” / “$350,500 → $2,739.80.” “Eligibility/exemptions matter; not a complete closing estimate.” [NJ11 / S7]
 
@@ -112,11 +110,11 @@ I want the budget before the imaginary couch arrives. I can't sit on money I alr
 
 **SPOKEN**
 
-Moving out of state? I'd ask about tax paperwork, too. There's a nonresident tax form called GIT/REP. If you owe that estimated payment, the rule compares 10.75 percent of gain with two percent of the sale price. It uses the higher amount. Exemptions and waivers can apply.
+If you're moving out of state, I'd ask about tax paperwork too. There's a nonresident tax form called GIT/REP. If you owe that estimated payment, it's whichever is higher: 10.75 percent of your gain, or two percent of the sale price. Exemptions and waivers can apply.
 
-At $400,000, that price-based floor is $8,000. That doesn't tell you the full payment or final tax. Put simply: this can be money paid ahead, not an extra final bill of eight grand.
+So at $400,000, that price-based floor is $8,000. That number doesn't tell you the full payment or the final tax. It can be money you're paying ahead of time.
 
-Moving out of state alone doesn't settle it. Where you live at closing matters. So can whether the home meets the main-home exemption rules. I'd confirm with your attorney and tax professional. This isn't legal or tax advice. I want the right person checking what I owe.
+And moving out of state doesn't settle it by itself. Where you live at closing matters, and so can whether the home meets the main-home exemption rules. This isn't legal or tax advice, so run it by your attorney and your tax professional. I'd want the right person checking what I owe.
 
 **ON-SCREEN TEXT:** “Conditional estimated payment ≠ final tax.” “Greater of 10.75% of gain or 2% of consideration, unless exemption/waiver applies.” “$400,000 × 2% = $8,000 price-based floor.” [NJ13 / S8–S9]
 
@@ -128,11 +126,11 @@ Moving out of state alone doesn't settle it. Where you live at closing matters. 
 
 I'd check the map even if the basement's been dry. Mistake four is answering flood questions with “never happened while I lived here.”
 
-Since March 20, 2024, New Jersey sellers must disclose mapped flood risk and flood risks they know about. That includes FEMA's Special or Moderate Risk Flood Hazard Areas. The buyer needs that disclosure before the purchase contract binds them.
+Since March 20, 2024, New Jersey sellers have to disclose mapped flood risk and the flood risks they know about. That includes FEMA's Special or Moderate Risk Flood Hazard Areas. And the buyer needs that disclosure before the purchase contract binds them.
 
-In plain English: check the map and what you know. A dry basement doesn't answer both questions.
+So you're checking two things: the map, and what you actually know. A dry basement only covers one of them.
 
-Think of a hypothetical Riverside sale. Before checking boxes, I'd look up the address and gather the records.
+Say it's a hypothetical Riverside sale. Before I check a single box, I'd look up the address and pull the records.
 
 **ON-SCREEN TEXT:** “4. Check records, not memory alone.” “Effective March 20, 2024 · mapped Special OR Moderate risk + actual knowledge.” [NJ08 / S10]
 
@@ -142,13 +140,13 @@ Think of a hypothetical Riverside sale. Before checking boxes, I'd look up the a
 
 **SPOKEN**
 
-For that Riverside example, I'd use the state's address lookup, pull any flood, repair and insurance records, and work through the current disclosure with the attorney.
+For that Riverside example, I'd run the address through the state's lookup and pull the flood and repair records, plus anything from insurance. Then I'd go through the current disclosure with the attorney.
 
-If an answer is unknown, ask how to handle it. Guessing confidently is still guessing. And being outside a mapped zone isn't a guarantee that flooding can't happen.
+If you don't know an answer, ask how to handle it. A confident guess is still a guess. And being outside a mapped zone doesn't mean it can't flood.
 
-The flood questions aren't the whole condition disclosure, either. Use the current form and supporting records.
+The flood questions are just one part of the condition disclosure. Use the current form, with records to back it up. Way easier than explaining a bad answer later.
 
-Get the facts before you have to explain an answer later. Next, I'd check the file for work done on the house.
+Next, I'd check the file for work done on the house.
 
 **ON-SCREEN TEXT:** “State lookup + records + current form + attorney guidance.” “Outside mapped zone ≠ guaranteed safety.” [NJ08–09 / S10–S11]
 
@@ -158,13 +156,13 @@ Get the facts before you have to explain an answer later. Next, I'd check the fi
 
 **SPOKEN**
 
-I'd check whether “finished” also means the permit is closed. Mistake five is confusing a finished room with finished paperwork.
+I'd check whether “finished” also means the permit's closed. Mistake five is confusing a finished room with finished paperwork.
 
-Burlington City's resale packet says open permits must be closed, with required work inspected and passed, before final housing clearance for settlement. That's Burlington City, not Burlington Township.
+Burlington City's resale packet says open permits must be closed, with required work inspected and passed, before final housing clearance for settlement. That's Burlington City, by the way. Different town from Burlington Township.
 
-Hypothetical example: you're selling there and a room was finished years ago. I'd ask the construction office for the file. Which final checks or approvals are still missing? The room looking great doesn't answer that question.
+Hypothetical example: you're selling there and a room was finished years ago. I'd ask the construction office for the file and find out which final checks or approvals are still missing. The room looking great doesn't tell you that.
 
-And a missing piece of paper doesn't automatically prove a violation. I want the office's answer. Not a dramatic guess from either direction.
+And a missing piece of paper doesn't automatically mean there's a violation. So don't panic. Just get the office's answer.
 
 **ON-SCREEN TEXT:** “5. Finished work ≠ closed permit.” “Burlington City resale process · confirm property-specific next steps.” [NJ04 / S12]
 
@@ -174,13 +172,13 @@ And a missing piece of paper doesn't automatically prove a violation. I want the
 
 **SPOKEN**
 
-Fresh paint doesn't close a permit, either. For that Burlington City example, I'd get written next steps for open items. Who needs to inspect? What's missing? What has actually passed?
+Fresh paint doesn't close a permit, either. For that Burlington City example, I'd get the next steps for any open items in writing, including who still needs to inspect and what's actually passed.
 
-And if a stain keeps coming back, investigate why before covering it again. Paint has a job. Plumbing detective isn't it. Get the problem checked and the repair options priced.
+And if a stain keeps coming back, find out why before you paint over it again. Paint is not a plumber. Have someone check it and price the repair.
 
-An optional inspection doesn't replace town approvals. I'd rather know what I'm dealing with before choosing the work.
+An optional inspection doesn't replace town approvals. I'd rather know what I'm dealing with before I pick the work.
 
-The goal isn't to renovate everything. I want the house and its records ready together. That matters when the listing goes live.
+Nobody's asking you to renovate everything. I just want the house and its records ready at the same time, before the listing goes live.
 
 **ON-SCREEN TEXT:** “Ask for written next steps.” “Investigate recurring symptoms before cosmetic work.” [NJ04, F7 / S12, S5]
 
@@ -190,13 +188,13 @@ The goal isn't to renovate everything. I want the house and its records ready to
 
 **SPOKEN**
 
-I wouldn't count on a price cut giving me a second launch day. Mistake six is “we'll fix the listing later.”
+I wouldn't count on a price cut to get me a second launch day. Mistake six is “we'll fix the listing later.”
 
-Redfin studied over 1.2 million listings in 2019. On launch day, listings got 3.4 times the pageviews they got on the day of their first price cut. That's Redfin.com traffic.
+Redfin looked at over 1.2 million listings back in 2019. On launch day, listings got 3.4 times the pageviews they got on the day of their first price cut. That's Redfin.com traffic, just so we're clear.
 
-In plain English: a price cut didn't bring back launch-day views in that study. I wouldn't make “fix it later” my backup plan.
+So in that study, the price cut didn't bring the launch-day crowd back. “Fix it later” makes a pretty lousy backup plan.
 
-Say you're listing in Cherry Hill. I'd want the price discussion, photos, accurate details and showing access sorted together. Not a public dress rehearsal while we're still deciding what the listing should say.
+Say you're listing in Cherry Hill. I'd want the price and the photos sorted before anything goes live, and the details and showing access too. Nobody needs to watch us figure out the listing in public.
 
 **ON-SCREEN TEXT:** “6. Prepare the launch together.” “Redfin 2019 study · Redfin.com pageviews · launch day 3.4× first-price-drop day.” “Historical; not current NJ showing traffic or proof of dollar loss.” [F6 / S6]
 
@@ -206,13 +204,13 @@ Say you're listing in Cherry Hill. I'd want the price discussion, photos, accura
 
 **SPOKEN**
 
-I'd price the house in front of me. A county headline can't walk through your kitchen. Compare nearby closed sales, condition, property type and current competition. Agree on how you'll review the response after launch.
+I'd price the house in front of me. A county headline can't walk through your kitchen. Compare nearby closed sales of the same property type, then factor in condition and current competition.
 
-October 2026 Redfin county medians were thirty-nine days on market in Burlington, sixty-one in Mercer, and thirty-seven in Camden. Those aren't closing timelines or predictions for your house.
+In October 2026, Redfin's county medians were thirty-nine days on market in Burlington, sixty-one in Mercer, and thirty-seven in Camden. Those aren't closing timelines, and they aren't a prediction for your house.
 
-For that Cherry Hill example, I'd look closer than a county headline. What actually compares to this house?
+So for that Cherry Hill example, I'd skip the county number and look at what actually compares to that house.
 
-I want a starting price we can back up. And a plan to check the response. “Let's throw it online and see” is not enough of a plan for me.
+I want a starting price we can back up, and a plan we agree on for checking the response after launch. “Let's throw it online and see” is basically a shrug with photos.
 
 **ON-SCREEN TEXT:** “October 2026 county median DOM: Burlington 39 / Mercer 61 / Camden 37.” “County medians ≠ home forecast or time to closing; does not show overpricing caused delays.” [F1 / S13; F6 / S6]
 
@@ -222,7 +220,7 @@ I want a starting price we can back up. And a plan to check the response. “Let
 
 **SPOKEN**
 
-Before I spend, I'd make three lists: what the town needs, what the house needs, and what comes out at closing. Get the records. Compare the work. Build the budget. Then set the launch plan. That kitchen sample board can wait while I make a phone call.
+So before I spend a dime, I'd figure out what the town and the house need, and what's coming out of my pocket at closing. Once that's on paper, set the launch plan. The kitchen sample board can wait while I make a phone call.
 
 **ON-SCREEN TEXT:** “Town / house / closing budget.” Return to the six checks. [NJ01–02, NJ04, NJ08, NJ11, NJ13; F4, F6]
 
@@ -232,7 +230,7 @@ Before I spend, I'd make three lists: what the town needs, what the house needs,
 
 **SPOKEN**
 
-So you've got the checks. But which records should you gather first, and who do you ask for them? My first-time seller checklist on stevenfrato.com gives you a place to start. It's linked below. Comment SELL for my seller's checklist! Start there before the kitchen showroom starts recognizing your car.
+Now, which records do you gather first, and who do you even ask? My first-time seller checklist on stevenfrato.com is a good place to start, and it's linked below. Comment SELL for my seller's checklist! Grab it before the kitchen showroom starts recognizing your car.
 
 **ON-SCREEN TEXT:** “Which records come first?” “First-time seller checklist · link in description.” “Comment SELL.” Show brokerage-first end card with the full disclosure below.
 
@@ -243,11 +241,11 @@ So you've got the checks. But which records should you gather first, and who do 
 Real Broker, LLC — Licensed Real Estate Broker
 https://www.onereal.com/
 
-Selling a home in New Jersey? I'd check these six things before ordering a kitchen, spending the moving money in my head, or picking a listing date. Town requirements, project scope, seller charges, flood records, permits and the launch plan. Get the facts before the bills.
+Selling a home in New Jersey? Before you order a kitchen or pick a listing date, I'd check six things: town requirements, project scope, seller charges, flood records, permits and the launch plan. Do it before you spend the moving money in your head.
 
-I'm Steven Frato, a New Jersey real estate agent with Real Broker, LLC, serving Burlington, Mercer and Camden counties.
+I'm Steven Frato, a New Jersey real estate agent with Real Broker, LLC, and I work Burlington, Mercer and Camden counties.
 
-Which records should you gather first? Start with my first-time seller checklist:
+Not sure which records to gather first? Start with my first-time seller checklist:
 https://www.stevenfrato.com/first-time-seller-checklist/
 
 Comment SELL for my seller's checklist!

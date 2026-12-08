@@ -211,3 +211,7 @@ print(json.dumps(result,indent=2));pass
 ```
 
 Run from repository root in an environment with `textstat==0.7.13`. Expansion uses English conversational readings; actual number delivery can vary. At 155 words/minute, each expanded word takes 60/155 seconds; cumulative sums produce the target timestamps. No application build/tests were run because only documentation changed. Final desk read completed; a human audible recording is still a production item.
+
+## Addendum: AI-speak QA pass (2026-12-07)
+
+After acceptance, a subagent ran Steven's 7-rule "remove AI speak" prompt (tone: blunt, funny, conversational) over every SPOKEN block and the description's intro paragraphs. Fixes: contrast reframes ("Not just the extra five hundred bucks", "Not a dramatic guess…", "Not a public dress rehearsal…"), self-Q&A punchlines ("A major upscale kitchen? 34.9 percent.", "Annoying? Sure."), triplets (the recap's three lists, the three permit questions), "In plain English:" / "Put simply:", and section-ending moral lines. Lead check: every figure, date, place, hook label, "Mistake one–six" signpost, the single legal/tax disclaimer and "Comment SELL" are still present. Spoken words went from 1,422 to 1,496 (about 9:39 at 155 wpm). The beat timestamps above were not recomputed; retime them from the recorded read.
