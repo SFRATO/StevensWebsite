@@ -99,7 +99,7 @@ Source: r/newjersey, [Looking for Best Town for NYC/Philly Area Commutes](https:
   > Where in NYC is the office?
 
   [Source](https://www.reddit.com/r/newjersey/comments/10edlqh/) · accessed 2026-12-08.
-- **Q-K — transfer friction**
+- **Q-K — transfer friction** (independently matched in the [original Reddit JSON](https://www.reddit.com/r/newjersey/comments/10edlqh/.json), comment `j4va3ve`; missing from the rendered HTML excerpt)
   > Got it thanks! It's hypothetical right now, but in case I ever end up needing to commute downtown, is that change up at Newark a huge pita or pretty seemless?
 
   [Source](https://www.reddit.com/r/newjersey/comments/10edlqh/) · accessed 2026-12-08.
@@ -150,7 +150,7 @@ Source: r/tax, [Moving to one state and working in another](https://www.reddit.c
 | NJ property taxes erase a cheaper purchase | Hidden-cost and assessment questions above; county effective rates below are higher for target NJ counties than listed PA origins | Put actual annual bills beside each other. Include school, county and municipal taxes on the PA side. Do not compare NJ's full bill with only PA county tax. |
 | Zillow's payment estimate is wrong | Q-A through Q-D; thread replies disagree about reassessment | Confirm the parcel assessment, current bill, exemptions/abatements and pending changes with the assessor; do not repeat commenters' claims of automatic sale-price reassessment. |
 | Income tax and payroll withholding | Q-L through Q-N; official NJ reciprocity guidance covers wages, not all income or local tax | Explain residence-state wage tax and the Philadelphia exception; have payroll/tax preparer check the move-year withholding. |
-| Bridges cost money and can disrupt a short trip | Official DRJTBC schedule below; AP reports a recent Tacony-Palmyra disruption | Specify the bridge, direction, payment method and backup route. Do not claim all Delaware crossings charge the same toll. [AP](https://apnews.com/article/bd1e7e2c1fd9b8019f27de8a0a32f1cc) (2026-11-12; historical incident, not a current closure report). |
+| Bridges cost money and can disrupt a short trip | Official DRJTBC schedule below; AP reports a recent Tacony-Palmyra disruption | Specify the bridge, direction, payment method and backup route. Do not claim all Delaware crossings charge the same toll. [AP](https://apnews.com/article/bd1e7e2c1fd9b8019f27de8a0a32f1cc), [accessible AP syndication](https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/12/cargo-ship-strikes-bridge-between-new-jersey-and-pennsylvania-lawmaker-says-causing-major-backups) (2026-11-12; historical incident, not a current closure report). |
 | NYC rail commute sounds easier than it feels | Q-G through Q-K | Compare door-to-desk: access drive, parking, platform wait, train, connection, final walk. Test the intended train on a workday. |
 | Car insurance may rise | Plausible concern in the brief; no matched PA-to-target-NJ quote comparison established here | Obtain quotes at the actual garaging address with matching limits/deductibles. No savings or premium percentage claim is supported. |
 | Selling in PA while buying in NJ leaves a cash gap | PA transfer-tax liability/custom and NJ seller-fee rules below | Show separate PA sale and NJ purchase cash worksheets; contract allocation and tax proration matter. Avoid treating the PA sale levy as an NJ buyer fee. |
@@ -188,16 +188,16 @@ Upstream reference: [Redfin Data Center downloads](https://www.redfin.com/news/d
 
 ### Effective property tax rates
 
-These are SmartAsset's published county effective-rate figures, not statutory parcel rates or a forecast after purchase. The rendered tables do not identify the underlying observation year clearly enough to assign one: **period unknown; accessed 2026-12-08**. Keep that limitation attached to every use. PA figures cover the combined property-tax burden rather than just the county levy. Use parcel bills for a buying decision.
+These are SmartAsset's published county effective-rate figures, not statutory parcel rates or a forecast after purchase. The rendered tables do not identify the underlying observation year clearly enough to assign one: **[UNVERIFIED: underlying observation period not stated by source; accessed 2026-12-08]**. Keep that limitation attached to every use. PA figures cover the combined property-tax burden rather than just the county levy. Use parcel bills for a buying decision.
 
 | Figure | Value | Source URL | Date / period |
 |---|---:|---|---|
-| Bucks effective property tax rate | 1.17% | [SmartAsset PA county table](https://smartasset.com/taxes/pennsylvania-property-tax-calculator) | Period unspecified; accessed 2026-12-08 |
-| Montgomery effective property tax rate | 1.25% | [SmartAsset PA county table](https://smartasset.com/taxes/pennsylvania-property-tax-calculator) | Period unspecified; accessed 2026-12-08 |
-| Delaware County, PA effective property tax rate | 1.67% | [SmartAsset PA county table](https://smartasset.com/taxes/pennsylvania-property-tax-calculator) | Period unspecified; accessed 2026-12-08 |
-| Burlington average effective property tax rate | 1.96% | [SmartAsset NJ county table](https://smartasset.com/taxes/new-jersey-property-tax-calculator) | Period unspecified; accessed 2026-12-08 |
-| Mercer average effective property tax rate | 2.00% | [SmartAsset NJ county table](https://smartasset.com/taxes/new-jersey-property-tax-calculator) | Period unspecified; accessed 2026-12-08 |
-| Camden average effective property tax rate | 2.32% | [SmartAsset NJ county table](https://smartasset.com/taxes/new-jersey-property-tax-calculator) | Period unspecified; accessed 2026-12-08 |
+| Bucks effective property tax rate | 1.17% | [SmartAsset PA county table](https://smartasset.com/taxes/pennsylvania-property-tax-calculator) | [UNVERIFIED: observation period unspecified]; accessed 2026-12-08 |
+| Montgomery effective property tax rate | 1.25% | [SmartAsset PA county table](https://smartasset.com/taxes/pennsylvania-property-tax-calculator) | [UNVERIFIED: observation period unspecified]; accessed 2026-12-08 |
+| Delaware County, PA effective property tax rate | 1.67% | [SmartAsset PA county table](https://smartasset.com/taxes/pennsylvania-property-tax-calculator) | [UNVERIFIED: observation period unspecified]; accessed 2026-12-08 |
+| Burlington average effective property tax rate | 1.96% | [SmartAsset NJ county table](https://smartasset.com/taxes/new-jersey-property-tax-calculator) | [UNVERIFIED: observation period unspecified]; accessed 2026-12-08 |
+| Mercer average effective property tax rate | 2.00% | [SmartAsset NJ county table](https://smartasset.com/taxes/new-jersey-property-tax-calculator) | [UNVERIFIED: observation period unspecified]; accessed 2026-12-08 |
+| Camden average effective property tax rate | 2.32% | [SmartAsset NJ county table](https://smartasset.com/taxes/new-jersey-property-tax-calculator) | [UNVERIFIED: observation period unspecified]; accessed 2026-12-08 |
 
 A lower purchase price and a higher effective rate can coexist. Multiplying these historical county rates by current county sale medians would combine different populations and periods, so it is not presented as a homeowner's expected tax bill. Actual PA school taxes can materially change a particular comparison.
 
@@ -210,7 +210,7 @@ A lower purchase price and a higher effective rate can coexist. Multiplying thes
 | NJ regular Realty Transfer Fee | Seller statutorily responsible; amount depends on consideration and applicable exemptions/reductions | [NJ Taxation](https://nj.gov/www.nj.gov/treasury/taxation/realty.shtml) | Current guidance accessed 2026-12-08 |
 | NJ Graduated Percent Fee, ordinary covered residential transfer | Over $1 million through $2 million: 1%; over $2 million through $2.5 million: 2%; over $2.5 million through $3 million: 2.5%; over $3 million through $3.5 million: 3%; over $3.5 million: 3.5%. Percentage applies to total consideration, not just the excess; legally seller-paid | [NJ notice](https://www.nj.gov/treasury/taxation/pdf/lpt/GraduatedPercentFeeNotice.pdf), [clarification](https://www.nj.gov/treasury/taxation/pdf/other_forms/lpt/GraduatedPercentFeePolicies.pdf) | Notice 2025-07-02; clarification 2025-07-09; operative submission date on/after 2025-07-10; accessed 2026-12-08 |
 | Scudder Falls and Trenton–Morrisville toll bridges, ordinary passenger vehicle | $2 E-ZPass / $5 Toll By Plate per tolled crossing; vehicle classification matters | [DRJTBC current toll schedule](https://www.drjtbc.org/currenttolls) | Effective 2026-01-01; accessed 2026-12-08 |
-| Burlington–Bristol / Tacony–Palmyra passenger tolls — secondary-source only | $3 E-ZPass / $4 cash reported; primary verification still required before scripting | [AllTolls BCBC table](https://alltolls.com/agencies/bcbc/), [operator](https://www.bcbridges.org/) | Table labeled 2026; accessed 2026-12-08; operator site inaccessible in research tool |
+| Burlington–Bristol / Tacony–Palmyra passenger tolls — secondary-source only | $3 E-ZPass / $4 cash reported; [UNVERIFIED: operator primary rate schedule inaccessible; secondary table confirms amounts only] | [AllTolls BCBC table](https://alltolls.com/agencies/bcbc/), [operator](https://www.bcbridges.org/) | Table labeled 2026; accessed 2026-12-08; operator site inaccessible in research tool |
 
 **Who pays what:** A PA owner moving to NJ must budget the PA sale separately from the NJ purchase. PA's state liability is joint and several even when a contract divides the cost; the local levy varies, so the Bucks description must not be generalized statewide. In NJ, regular RTF and the additional Graduated Percent Fee are statutory seller obligations. The clarification memo says contractual shifting remains a private contract matter. Buyer loan charges, title/recording charges, inspections and tax/insurance escrows still need transaction-specific estimates; no universal total closing-cost percentage is supported here.
 

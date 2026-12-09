@@ -31,7 +31,7 @@ Buyers and would-be sellers fear paying more for the same house across a townshi
 
 | ID | Verbatim question or complaint | Year / source | Speaker and geographic context |
 |---|---|---|---|
-| Q01 | “I replied to the wrong comment by accident, but I wouldn't suggest Medford (or Medford Lakes). The property taxes are through the roof.” | [2026](https://www.reddit.com/r/SouthJersey/comments/1u4zt08/marlton_vs_cherry_hill/) | Resident; Medford/Burlington |
+| Q01 | “I replied to the wrong comment by accident, but I wouldn't suggest Medford (or Medford Lakes). The property taxes are through the roof.” | [2026](https://www.reddit.com/r/SouthJersey/comments/1u4zt08/marlton_vs_cherry_hill/) | Commenter discussing Medford/Burlington; residence not established |
 | Q02 | “If you are buying a house, I would say get out of Camden County. Taxes are crazy expensive right out of the gate.” | [2023](https://www.reddit.com/r/SouthJersey/comments/15hism2/) | Resident; Camden/Burlington comparison |
 | Q03 | “Currently in a high tax township in CC now and we’re miserable.” | [2026](https://www.reddit.com/r/SouthJersey/comments/1wmf628/moving_within_sj/) | Prospective mover; Camden to Burlington |
 | Q04 | “Most places in Camden County will have the tax issue. We live in Heights and are going to list our house to move to Gloucester or Burlington County.” | [2025](https://www.reddit.com/r/SouthJersey/comments/1p2dv2y/best_town_to_buy_a_home_with_character/) | Haddon Heights owner planning sale |
@@ -58,7 +58,7 @@ Credit, a down payment and offering the asking price do not remove the fear of r
 
 ### T3. Commute time on paper versus a livable day
 
-Mercer buyers weigh NYC access; Camden movers weigh Philadelphia or occasional NYC trips. Transfers, station access and reliability turn a train ride into a much longer day.
+Mercer commuters describe NYC access and one Hamilton-to-Jersey City trip; a Burlington prospect weighs Philadelphia access. Transfers, station access and reliability turn a train ride into a much longer day.
 
 **Frequency:** 5 excerpts / 4 distinct threads. **Intensity:** 5/5 (High). **Recurrence confidence:** High.
 
@@ -70,7 +70,7 @@ Mercer buyers weigh NYC access; Camden movers weigh Philadelphia or occasional N
 |---|---|---|---|
 | Q12 | “NJT is riddled with issues and the ride to/from NYP to Hamilton is almost never just an hour, often much much longer. I do this commute currently.” | [2026](https://www.reddit.com/r/newjersey/comments/1xxyc6r/looking_for_a_sanity_check_on_commutabletonyc/) | Current commuter; Hamilton/Mercer |
 | Q13 | “My door-to-door commute is 2 hours each way IF I catch an express train and there are no delays.” | [2023](https://www.reddit.com/r/newjersey/comments/17war9r/) | Current commuter; Princeton Junction/Mercer |
-| Q14 | “Total for me was around 90m door to door.” | [2023](https://www.reddit.com/r/newjersey/comments/17war9r/) | Former commuter; Hamilton/Mercer |
+| Q14 | “Total for me was around 90m door to door.” | [2023](https://www.reddit.com/r/newjersey/comments/17war9r/) | Former commuter; Hamilton/Mercer → Newark → PATH → Jersey City; 90m is not an NYC trip |
 | Q15 | “My daughter commuted from Hamilton to NYC & it was extremely stressful & exhausting.” | [2024](https://www.reddit.com/r/SouthJersey/comments/1gb9ke1/) | Parent of commuter; Hamilton/Mercer |
 | Q16 | “Marlton - also feels a bit far as I commute to and from Philly for work.” | [2026](https://www.reddit.com/r/SouthJersey/comments/1wmf628/moving_within_sj/) | Prospective mover; Marlton/Burlington |
 
