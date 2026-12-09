@@ -2,7 +2,7 @@
 
 Prepared for Steven Frato, New Jersey real estate agent · @steven_frato_realestate
 
-Internal draft · December 8, 2026 · revised after voice review, the AI-speak/compliance QA pass and the December 9 verification ([VERIFICATION-content.md](VERIFICATION-content.md)). Nothing published or scheduled.
+Internal draft · December 8, 2026 · revised after voice review, the AI-speak/compliance QA pass and the December 9 verification ([VERIFICATION-content.md](VERIFICATION-content.md)). Five more captions (20, 05, 21, 09, 10) and idea 21 added December 9. Nothing published or scheduled.
 
 ## Filming and copy notes
 
@@ -17,7 +17,7 @@ SELL means exactly: Comment "SELL" for my seller's checklist!
 
 No brokerage line or hashtags in this file's caption copy. Source notes stay outside the captions. Figures keep their named period in the caption; moving guidance is as checked December 8, 2026.
 
-## 20 ideas
+## 21 ideas
 
 ### 01 · Same county, very different tax bills
 
@@ -319,6 +319,21 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 - **Footage:** Your own front door and a shot of Mount Laurel municipal-building signage from a permitted public spot.
 - **CTA:** SELL
 
+### 21 · My fence was not in the mortgage payment
+
+- **Segment:** First-time buyers already in Burlington/Mercer/Camden (the Dec 17 Story slot in [PLAN-dec14-27.md](PLAN-dec14-27.md)).
+- **Research tie:** Pain point #2 (the cheaper house still costs more than its price), with R5 T10's "purchase price alone is treated as affordability". The story is Steven's own, from voice.md "Proof I can use"; the only personal story in this file.
+
+**Context:** First NJ house?
+
+**Lean:** You budgeted the mortgage.
+
+**Snapback:** A branch took out my fence. RIP $20k.
+
+- **Why it should work:** His best Reel's funniest line was this story, and the log says funny, personal list Reels win. It turns the story into one budgeting point.
+- **Footage:** Steven's own fence and backyard (where the branch came down). No other property.
+- **CTA:** BUY
+
 ## Eight full captions
 
 The strongest eight are 01, 02, 03, 04, 07, 08, 15 and 16: each has a specific local fact that earns the snapback. Selection is editorial, not a view forecast. Each source note maps all five points. Historical averages/medians describe their stated population and period; they are not a quote for an individual property.
@@ -467,6 +482,100 @@ Comment "BUY" for my first time home buyer checklist!
 
 **Source note:** Pain point #10; [R1 payroll discussion](R1-philly-city.md), [R2 Q-L–Q-N](R2-pa-suburbs.md). Point 1: [Philadelphia wage-tax table](https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/), effective 2026-07-01. Points 2–3: reciprocity covers employee wages (compensation) only; [NJ reciprocity guidance](https://www.nj.gov/treasury/taxation/njit25.shtml) and [PA REV-419 form/instructions](https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforbusinesses/employerwithholding/documents/rev-419.pdf). NJ's page calls it REV-419EX; PA's current PDF is headed REV-419. Point 4: [NJ credit guidance](https://www.nj.gov/treasury/taxation/njit14.shtml), same-income/same-year rules and eligibility apply. Point 5: the refund turns on whether the employer requires the work outside Philadelphia (the guidance was issued for the 2023 refund year; recheck before posting); [Philadelphia nonresident guidance, published 2024-01-17](https://www.phila.gov/2024-01-17-philly-taxes-revenue-releases-new-guidelines-for-non-resident-wage-refunds/). All reopened 2026-12-08. Ordinary wage-income explanation, not a household calculation; move-year, exemptions and nonwage income need individual tax review.
 
+## Five more captions, December 9, 2026
+
+Written for the slots in [PLAN-dec14-27.md](PLAN-dec14-27.md): 20 (Wed Dec 16), 21 (Thu Dec 17), 05 (Tue Dec 22), and the Proof fallbacks 09 (Sat Dec 19) and 10 (Sun Dec 27). Same rules as the eight above: five points, one to three short sentences each, at most one of Steven's stock phrases per caption, no brokerage line or hashtags, sources in the note only. The fence story uses only what Steven has told us: a branch, the fence destroyed, about 2 months after he moved in, about $20k.
+
+### Caption 20 · As-is does not cancel the town · SELL
+
+```text
+1️⃣ Selling your Mount Laurel condo as-is? The township still has a Certificate of Continued Occupancy inspection. "As-is" in the listing doesn't make the inspector skip anything.
+
+2️⃣ Open permits are on the list. Decks, water heaters, HVAC, finished basements. They have to be closed out before the inspection passes.
+
+3️⃣ The small stuff counts too. Your dryer vent has to be a 4-inch metal duct. Plastic or foil FAILS.
+
+4️⃣ No double-key deadbolts, and any stairs with 4 or more risers need a handrail. Then the Fire Department wants its own smoke certificate on top of all that.
+
+5️⃣ Some Mount Laurel condo listings put the CO on the buyer. One shopper saw that and asked online if it meant something was wrong with the place. Know what's on the list before you decide.
+
+Comment "SELL" for my seller's checklist!
+```
+
+**Source note:** Pain point #7; [REPORT rank 7](REPORT.md#the-strongest-pain-points-ranked-115), [R5 T6](R5-voice-of-customer.md#t6-as-is-and-occupancy-certificates-who-carries-the-risk). Points 1–4: Mount Laurel Township, [Certificate of Continued Occupancy (CCO) Inspection Checklist](https://cms7files.revize.com/mountlaurel/Mount_Laurel_Municipal_CCO_Checklist.pdf), linked from the township's [C.C.O. Application and Checklist page](https://www.mountlaurel.com/department/community_development___construction/new_page.php), both opened 2026-12-09. The checklist is written for "property owners, buyers, sellers, and real estate professionals". Point 2: "All required permits shall be obtained and closed prior to inspection approval" and "Permits required for decks, pools, sheds, water heaters, furnace/HVAC systems, finished basements, electrical, plumbing, and structural work." Point 3: "4-inch UL-listed rigid or semi-rigid metal duct. Plastic and foil ducts are prohibited." Point 4: "Double-key deadbolts and slide bolts are prohibited"; "Stairways with four (4) or more risers shall have a handrail"; "IMPORTANT: Smoke Certificate required from the Fire Department." Point 5: R5 Q26 (Mount Laurel condo listings putting the CO and township/lender repairs on the buyer, 2023) and the same poster's worry in R5 T6 about whether that signals a bad property. **Not verified:** the township code section (ecode360 refused the fetch) and NJ DCA's smoke-certificate page (old URL 404s); the checklist does not say how condo association-controlled items (roof, exterior) are handled, give fees or timing, or say when the CCO is triggered. "As-is" and who pays is a contract question, separate from the township inspection; no claim about who must legally do the work. Recheck the checklist before filming.
+
+### Caption 05 · Your county median cannot price your house · SELL
+
+```text
+1️⃣ Camden County's median sale price was $338,860 in October 2026 (Redfin). Half the sales were above it and half below. It's not a price for YOUR house.
+
+2️⃣ ZIP 08033's median was $783,473 for August–October 2026. ZIP 08021's was $306,093. Same county.
+
+3️⃣ A median mixes every kind of house that sold. Yours is one house. Sorry.
+
+4️⃣ One South Jersey seller got two price opinions $100k+ apart and posted about it, totally confused. Ask where each number came from.
+
+5️⃣ Price off recent sales of homes like yours, then adjust for condition. A list price or an online estimate isn't a sale.
+
+Comment "SELL" for my seller's checklist!
+```
+
+**Source note:** Pain point #9; [R5 T9](R5-voice-of-customer.md#t9-selling-uncertain-value-and-fear-of-carrying-two-homes), [REPORT local section](REPORT.md). Point 1: [repository county snapshot](https://github.com/SFRATO/StevensWebsite/blob/20f092185dc11c964deaa0460d00c703c181710f/data/processed/counties.json), Camden `median_sale_price` 338860, `period_end` 2026-10-31, `last_updated` 2026-11-03 (Redfin Data Center upstream), as in REPORT and R4. Point 2: [repository ZIP snapshot](https://github.com/SFRATO/StevensWebsite/blob/20f092185dc11c964deaa0460d00c703c181710f/data/processed/zipcodes.json), same commit, rolling 3 months (`period_months` 3, August–October 2026): 08033 $783,473 on 37 sales, 08021 $306,093 on 117 sales, both stored as Camden County; read 2026-12-09 with `git show`. Both have 10+ sales. ZIPs are named, not towns, because a ZIP is not a municipal boundary (R4). Different periods (one month vs three) are labelled in the caption. Point 3: R4's housing-mix caveat. Point 4: R5 Q39 (2026), South Jersey, county unspecified; the caption says South Jersey, not Camden. Point 5: REPORT "list prices and automated estimates are not interchangeable with closed comparable sales", and its trust section (comparable sales and condition adjustments). **Recheck after the Dec 18 Redfin refresh** (the Dec 22 slot): if the site now shows November figures, update points 1–2 and their periods, or keep the October labels exactly.
+
+### Caption 21 · My fence was not in the mortgage payment · BUY
+
+```text
+1️⃣ Your mortgage payment isn't your real budget. I don't care what the lender approved you for.
+
+2️⃣ 2 months after I moved in, a tree branch landed on my fence and destroyed it. RIP 20k.
+
+3️⃣ Nobody's mortgage estimate has a line for "tree branch."
+
+4️⃣ New Jersey property taxes change town to town. Look at the actual house's tax bill before you fall in love with the payment.
+
+5️⃣ Keep cash AFTER closing. The house doesn't care that you just moved in.
+
+Comment "BUY" for my first time home buyer checklist!
+```
+
+**Source note:** Pain point #2; [R5 T10](R5-voice-of-customer.md#t10-affordability-all-in-cost-and-compromises). Point 1: Steven's own position 2 in voice.md ("A pre-approval is not a budget"). Point 2: Steven's story, voice.md "Proof I can use" and his best caption ("2 months after moving in a tree branch landed on my fence and destroyed it ( RIP 20k)"); nothing added (no insurance, cause, or who paid). Point 3: opinion. Point 4: Steven's position 5 (property taxes change town to town), backed by the [NJ Treasury 2025 averages](https://www.nj.gov/www.nj.gov/treasury/taxation/pdf/lpt/class4/2025AvgResStat.pdf) in R3 (Medford $12,400, Florence $6,232, same county); no figure repeated here because captions 01, 02 and 07 already use them. Point 5: opinion; no reserve amount advised.
+
+### Caption 09 · Near which part of the joint base? · BUY
+
+```text
+1️⃣ JB MDL is one base on paper. It covers more than 42,000 acres.
+
+2️⃣ The housing guide puts the drive from Lakehurst to McGuire/Dix at about 30 minutes. So "near the base" doesn't mean much yet.
+
+3️⃣ Military OneSource says to confirm your exact duty location, McGuire/Dix or Lakehurst, before you apply for housing. Do that BEFORE you look at houses too.
+
+4️⃣ On-base family housing is run by two different companies, depending on where you're assigned to work.
+
+5️⃣ The McGuire/Dix housing page says to check current housing status with the housing office before you make plans to live off base. Call them first. Then call me.
+
+Comment "BUY" for my first time home buyer checklist!
+```
+
+**Source note:** Pain point #15; [REPORT military section](REPORT.md#military-joint-base-mcguire-dix-lakehurst), [R3](R3-in-state.md). Points 1, 3 and 4: [Military OneSource JB MDL in-depth overview](https://installations.militaryonesource.mil/in-depth-overview/joint-base-mcguire-dix-lakehurst), opened 2026-12-09: "encompasses more than 42,000 acres"; "confirming your exact duty location (McGuire/Dix vs. Lakehurst) is critical before applying" (said about housing applications; "before you look at houses too" is Steven's advice); "on-base family housing is fully privatized and split between two different property management companies depending on where you are assigned to work." Points 2 and 5: [Military OneSource JB MDL government housing page](https://installations.militaryonesource.mil/military-installation/joint-base-mcguire-dix-lakehurst/housing/government-housing), opened 2026-12-09: drive times from Lakehurst list "McGuire/Dix - 30 min"; "Please call the McGuire or Dix UPH office to determine current housing status, policies and availability … prior to making any arrangements to live off-base" (that sentence is the unaccompanied-housing section; the family-housing and Lakehurst sections say to contact their offices about current status). No claim that buying beats on-base or rental housing, no BAH or affordability claim, no installation footage. Military customer sample is thin (REPORT rank 15). The pages disagree on some phone numbers and dorm rules; neither is used here.
+
+### Caption 10 · A strong offer can still lose · BUY
+
+```text
+1️⃣ A South Jersey buyer posted in 2025 about making 10 offers with 20% down and 800+ credit scores. Still couldn't catch a break.
+
+2️⃣ They tried escalation clauses and a loan built to make their offers look like cash. 0 for 5 with that.
+
+3️⃣ Your credit is one piece. The seller looks at the whole offer, price and terms both.
+
+4️⃣ Even a yes isn't final in New Jersey. During attorney review, either side's attorney has 3 business days to cancel the contract.
+
+5️⃣ Their one accepted offer was on a house that was sinking. They got out of that contract. Get the inspection. Trust me.
+
+Comment "BUY" for my first time home buyer checklist!
+```
+
+**Source note:** Pain point #4, secondary #5; [REPORT ranks 4–5](REPORT.md#the-strongest-pain-points-ranked-115), [R5 T2](R5-voice-of-customer.md#t2-strong-buyers-still-lose-offers). Point 1: R5 Q07 (2025, [thread](https://www.reddit.com/r/SouthJersey/comments/1jecor8/), towns in Camden/Burlington): "We've extended 10 offers, have 20% to put as down-payments, have 800+ credit scores … can't catch a break." Point 2: R5 Q09, same poster: escalation clauses and a "cash 4 keys" loan "supposed to make our offers look like cash offers but we're 0/5 with this now." Point 3: REPORT's "explain offer terms and limits"; opinion, no tactic recommended. Point 4: N.J.A.C. 11:5-6.2(g) required attorney-review clause, via [Cornell LII](https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-11-5-6-2), opened 2026-12-09 (unofficial copy; the official text is LexisNexis): "WILL BECOME FINAL WITHIN THREE BUSINESS DAYS", an attorney "WHO CAN REVIEW AND CANCEL THE CONTRACT", Saturdays, Sundays and legal holidays not counted. It applies to contracts prepared by a licensee. Point 5: R5 Q22, same thread: "Only offer that was accepted, the house was sinking! So we got out of that contract." This is one 2025 thread (low recurrence); no current offer-success rate, no promise an offer will win, no claim about how they got out of the contract.
+
 ## Suggested two-week order
 
 Relative days after the edits and footage are ready; nothing is scheduled. One Reel per day maximum. The eight full-caption posts are interleaved with seller and military ideas; idea-only posts need a sourced caption before production. Ideas 06, 10, 11, 12, 13 and 14 stay in reserve.
@@ -477,13 +586,13 @@ Relative days after the edits and footage are ready; nothing is scheduled. One R
 | 2 | 04 · The seller fees coming out of your equity | Local sellers / next-home cash | SELL | Full above |
 | 3 | 02 · The cheaper house still has a tax bill | Bucks/Montgomery / price versus cost | BUY | Full above |
 | 4 | 03 · The Mercer move changes more than the price | North/Central NJ / commute tradeoff | BUY | Full above |
-| 5 | 05 · Your county median cannot price your house | Camden sellers / valuation | SELL | Idea only |
+| 5 | 05 · Your county median cannot price your house | Camden sellers / valuation | SELL | Full above (Dec 9) |
 | 6 | 07 · Leaving Ocean does not automatically lower taxes | Shore / tax counterexample | BUY | Full above |
 | 7 | 15 · Your PATCO station changes the fare | PA/Philly / commuting costs | BUY | Full above |
 | 8 | 18 · Your buyer can move your moving day | Mercer sellers / timing | SELL | Idea only |
-| 9 | 09 · Near which part of the joint base? | JB MDL / duty-location geography | BUY | Idea only |
+| 9 | 09 · Near which part of the joint base? | JB MDL / duty-location geography | BUY | Full above (Dec 9) |
 | 10 | 01 · Same county, very different tax bills | Local / Burlington taxes | BUY | Full above |
-| 11 | 20 · As-is does not cancel the town | Mount Laurel sellers / approvals | SELL | Idea only |
+| 11 | 20 · As-is does not cancel the town | Mount Laurel sellers / approvals | SELL | Full above (Dec 9) |
 | 12 | 16 · The city tax does not stop at the river | Philadelphia / payroll | BUY | Full above |
 | 13 | 17 · One move, two work destinations | Bucks to Mercer / split commute | BUY | Idea only |
 | 14 | 19 · The smaller inland house still has a tax bill | Shore / Mercer comparison | BUY | Idea only |
@@ -526,6 +635,7 @@ Word counts are the scorer's own (a comma-formatted dollar amount counts as one 
 | 18 | 16 | 43.3 | WEAK | STAKES (20) |
 | 19 | 15 | 44.6 | WEAK | STAKES (20) |
 | 20 | 16 | 58.5 | OK | FRONTLOAD (40) |
+| 21 | 15 | 76.6 | STRONG | LENGTH (55) |
 
 Save this exact block as `/tmp/V3-hooks.txt` to reproduce the command; re-score after any wording change.
 
@@ -571,3 +681,15 @@ Steven's viral captions use one to three short sentences per point. Every number
 - **Kept in caption text:** "Bright MLS" (02 p1) and "Redfin" (08 p1). Followers who see both posts would otherwise read the two sets of October medians as contradicting each other.
 - **Checks:** a script compared every dollar figure, percentage and date before and after. Nothing changed except that two repeats were dropped: the second "$8,197" in 01 p4 and the "$6" in 15 p2, which restated p1. CTA lines are unchanged. A fresh subagent ran the seven-rule AI-speak prompt (tone: blunt, funny, conversational) over the result and found no rule breaks. Its one wording note was applied: 07 p2 now reads "So much for the inland tax cut.", because the plan in 07 p1 was a Burlington move and 07 p2 is about Mercer.
 - **Watch in comments:** Caption 07 p1's "HIGHER" covers an $83 gap ($8,197 vs $8,114). Fixed in the December 9 verification: the caption and hook now name the $83.
+
+## Five more captions: QA, December 9, 2026
+
+Captions 20, 05, 21, 09 and 10 were written for the Dec 14–27 plan and checked the same way as the eight above.
+
+- **Sources opened today:** Mount Laurel's CCO inspection checklist (PDF, read in full) and its C.C.O. page; both Military OneSource JB MDL pages; N.J.A.C. 11:5-6.2(g) on Cornell LII. Camden county and ZIP medians were read from the repository snapshot at commit 20f0921 with `git show`. Could not open: Mount Laurel's code on ecode360 (403), the JB MDL site's About page (403), NJ DCA's old smoke-certificate page (404). Nothing in the captions depends on them.
+- **AI-speak QA:** a fresh subagent ran Steven's seven-rule prompt verbatim (tone: blunt, funny, conversational) with an instruction to keep every fact exact. 05, 21 and 09 passed unchanged. 20 p4: three short rule sentences merged into one (rule 2). 10 p1: the "10 offers. 20% down. 800+ credit scores." fragment triplet became one sentence (rule 2); 10 p3: "not just your credit score" reframe removed (rule 1). The parent changed its 10 p3 wording to "Your credit is one piece" so it doesn't say a credit score is part of an offer. No figure, date, ZIP, quote or CTA line changed.
+- **Voice checks:** one stock phrase at most per caption (05 "Sorry.", 21 "I don't care…", 10 "Trust me."; 20 and 09 none). At most one CAPS word per point. Exact BUY/SELL lines. No brokerage line or hashtags.
+- **Compliance:** no analyst wording, no school/safety/type-of-people language, no market-type labels, no invented story or client. The fence story has only Steven's own details. Caption 10 promises nothing about offers. Caption 09 makes no claim that buying beats on-base housing and gives no BAH figure.
+- **Idea 21 hook:** "First NJ house? You budgeted the mortgage. A branch took out my fence. RIP $20k." `python3 -I ~/.claude/skills/ig-reel/hookscore.py` exit 0, 76.6 STRONG, 15 words. An earlier 21-word version scored 44.4 WEAK and was cut.
+- **Before posting:** recheck Caption 05's figures after the Dec 18 Redfin refresh; recheck Mount Laurel's checklist before filming Caption 20. Captions 05 and 08 both cite Camden's $338,860; that's the same series, so they agree.
+
