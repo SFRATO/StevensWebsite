@@ -2,7 +2,7 @@
 
 Prepared for Steven Frato, New Jersey real estate agent · @steven_frato_realestate
 
-Internal draft · December 8, 2026 · revision after voice review. Nothing published or scheduled.
+Internal draft · December 8, 2026 · revised after voice review and the AI-speak/compliance QA pass (see the end of this file). Nothing published or scheduled.
 
 ## Filming and copy notes
 
@@ -313,7 +313,7 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You want a fast closing.
 
-**Snapback:** As-is doesn't cancel municipal requirements.
+**Snapback:** As-is doesn't skip the town's requirements.
 
 - **Why it should work:** Shows why contract wording alone cannot settle required approvals.
 - **Footage:** Your own front door and a shot of Mount Laurel municipal-building signage from a permitted public spot.
@@ -334,7 +334,7 @@ The strongest eight are 01, 02, 03, 04, 07, 08, 15 and 16: each has a specific l
 
 4️⃣ Burlington County's own residential average was $8,197. That doesn't turn either town's bill into $8,197. Averages are very bad at paying your mortgage.
 
-5️⃣ And the county-government tax is only PART of the full property bill. A low county-only headline isn't the total. Sorry. You still need the actual house's bill.
+5️⃣ And the county-government tax is only PART of the full property bill. You still need the actual house's bill.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -352,7 +352,7 @@ Comment "BUY" for my first time home buyer checklist!
 
 4️⃣ Medford's average residential tax bill was $12,400 for 2025. That's a Burlington County town. The lower county sale price doesn't magically pay the taxes.
 
-5️⃣ Buying on the Jersey side won't erase Philly wage tax if you still work in the city. NJ–PA state wage reciprocity doesn't cover that city tax. Surprise. The bridge isn't a payroll loophole.
+5️⃣ Buying on the Jersey side won't erase Philly wage tax if you still work in the city. NJ–PA state wage reciprocity doesn't cover that city tax.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -368,9 +368,9 @@ Comment "BUY" for my first time home buyer checklist!
 
 3️⃣ Burlington's single-family median was $425,000 in that same month's reports. A cheaper county number still says nothing about how long YOUR trip to the office takes.
 
-4️⃣ Hamilton and Princeton Junction are both on NJ Transit's Northeast Corridor. That gets you a rail option. Your drive to the lot still counts as commuting (unfortunately).
+4️⃣ Hamilton and Princeton Junction are both on NJ Transit's Northeast Corridor. That gets you a rail option. You still have to drive to the lot.
 
-5️⃣ Princeton Junction is NOT Princeton University's campus station. Princeton Station connects through the Dinky. Read the station name before you plan your whole morning around it. Trust me.
+5️⃣ Princeton Junction is NOT Princeton University's campus station. Princeton Station connects through the Dinky. Read the station name before you plan your whole morning around it.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -382,11 +382,11 @@ Comment "BUY" for my first time home buyer checklist!
 ```text
 1️⃣ Selling your New Jersey house? The state's regular Realty Transfer Fee is imposed on the SELLER. That sale price isn't all coming home with you.
 
-2️⃣ A covered residential sale over $1 million also has the separate Graduated Percent Fee. It sits on top of the regular transfer fee. Very generous of the state to give it its own name.
+2️⃣ A covered residential sale over $1 million also has the separate Graduated Percent Fee. It sits on top of the regular transfer fee.
 
 3️⃣ Since July 10, 2025, that Graduated Percent Fee is legally on the seller too. Old advice saying the buyer pays it can wreck the cash you think you have for the next house.
 
-4️⃣ Over $1 million through $2 million, the Graduated Percent Fee is 1% of the ENTIRE sale price. Not just the amount over $1 million. Read that again before you celebrate.
+4️⃣ Over $1 million through $2 million, the Graduated Percent Fee is 1% of the ENTIRE sale price, first million included.
 
 5️⃣ On a $1.3 million covered sale, that one fee is $13,000. Plus the regular Realty Transfer Fee. Don't promise all your equity to the next house before accounting for it.
 
@@ -398,15 +398,15 @@ Comment "SELL" for my seller's checklist!
 ### Caption 07 · Leaving Ocean does not automatically lower taxes · BUY
 
 ```text
-1️⃣ Moving from Ocean County to Burlington to cut taxes? Ocean's average residential bill was $8,114 in 2025. Burlington's was $8,197. That's HIGHER. Sorry.
+1️⃣ Moving from Ocean County to Burlington to cut taxes? Ocean's average residential bill was $8,114 in 2025. Burlington's was $8,197. That's HIGHER.
 
 2️⃣ Mercer's average was $9,887. That's $1,773 above Ocean's average, before anybody starts calling an inland move a tax-saving plan.
 
-3️⃣ Camden's average was $7,766. So the three counties aren't interchangeable either. “South Jersey taxes” needs a much more specific address.
+3️⃣ Camden's average was $7,766. So the three counties aren't interchangeable either. You have to look at the town.
 
-4️⃣ Even inside Burlington County, Medford averaged $12,400 and Florence averaged $6,232. Same county. Almost double the bill. I don't care how far you drove from the beach.
+4️⃣ Even inside Burlington County, Medford averaged $12,400 and Florence averaged $6,232. Same county. Almost double the bill.
 
-5️⃣ Moving inland doesn't promise zero flood exposure either. FEMA's Map Service Center lets you search by street address. “It's not near the ocean” is a terrible substitute for checking the house.
+5️⃣ Moving inland doesn't promise zero flood exposure either. FEMA's Map Service Center lets you search by street address. Look up the actual house before you assume it stays dry.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -416,15 +416,15 @@ Comment "BUY" for my first time home buyer checklist!
 ### Caption 08 · Philly is the cheaper county in this comparison · BUY
 
 ```text
-1️⃣ Philly's October 2026 median sale price was $286,000. That's LOWER than Burlington's $393,676, Mercer's $433,542 and Camden's $338,860 in the Redfin comparison. You might want a driveway. I get it. But these county prices don't support an automatic bargain.
+1️⃣ Philly's October 2026 median sale price was $286,000. That's LOWER than Burlington's $393,676, Mercer's $433,542 and Camden's $338,860 in the Redfin comparison. You might want a driveway. I get it. But Jersey isn't automatically the cheaper move.
 
 2️⃣ You can't pump your own gasoline in New Jersey. An attendant does it. One less thing to do.
 
-3️⃣ Your out-of-state driver's license and vehicle title/registration need transferring within 60 days of moving, or before they expire if that's sooner. Unpacking doesn't pause the clock. Annoying, I know.
+3️⃣ Your out-of-state driver's license and vehicle title/registration need transferring within 60 days of moving, or before they expire if that's sooner. Unpacking doesn't pause the clock.
 
 4️⃣ The River LINE runs between Camden and Trenton. It doesn't take you straight into Philly. You need a connection for that part, so don't buy a house assuming one train does the whole trip.
 
-5️⃣ And most recorded inflow into EACH of these three NJ counties came from other NJ counties in the IRS 2023–24 data. Not every moving truck came over from Philly. Plenty of this is a local move.
+5️⃣ And most recorded inflow into EACH of these three NJ counties came from other NJ counties in the IRS 2023–24 data. So most of those moving trucks didn't come from Philly.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -440,9 +440,9 @@ Comment "BUY" for my first time home buyer checklist!
 
 3️⃣ PATCO from Collingswood, Westmont or Haddonfield to Philly is $2.60 one way. Your station changes what you pay. The house photo won't mention that.
 
-4️⃣ From Woodcrest, Ashland or Lindenwold, it's $3 one way. That's the train fare, so add whatever it takes to reach the station and your actual office. The ticket doesn't cover the rest of your trip (unfortunately).
+4️⃣ From Woodcrest, Ashland or Lindenwold, it's $3 one way. That's the train fare, so add whatever it takes to reach the station and your actual office.
 
-5️⃣ A Burlington River LINE stop isn't a direct Philly train. River LINE connects Camden and Trenton; getting into Philly takes a connection. I don't care how close the house is to the platform if you haven't checked where the train goes.
+5️⃣ A Burlington River LINE stop isn't a direct Philly train. River LINE connects Camden and Trenton; getting into Philly takes a connection. Check where the train actually goes before you fall for the platform.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -452,11 +452,11 @@ Comment "BUY" for my first time home buyer checklist!
 ### Caption 16 · The city tax does not stop at the river · BUY
 
 ```text
-1️⃣ Moving to Jersey but still working in Philly? The standard Philly nonresident wage-tax rate is 3.425%, effective July 1, 2026. Your new driveway doesn't make that disappear. Sorry.
+1️⃣ Moving to Jersey but still working in Philly? The standard Philly nonresident wage-tax rate is 3.425%, effective July 1, 2026. Your new driveway doesn't make that disappear.
 
-2️⃣ NJ–PA reciprocity covers employee wages at the STATE level. As an NJ resident working in PA, those wages aren't subject to PA state income tax. Philly's city tax is separate. Very convenient naming system.
+2️⃣ NJ–PA reciprocity covers employee wages at the STATE level. As an NJ resident working in PA, those wages aren't subject to PA state income tax. Philly's city tax is separate.
 
-3️⃣ REV-419 is PA's nonwithholding form with a reciprocal-state election for NJ residents. NJ-165 goes the OTHER way: PA residents working in NJ. Getting the wrong form from a comment section is not a payroll strategy.
+3️⃣ REV-419 is PA's nonwithholding form with a reciprocal-state election for NJ residents. NJ-165 goes the OTHER way: PA residents working in NJ. Easy to mix up, so check which one you've got.
 
 4️⃣ The NJ credit for Philly tax reduces your NJ tax liability. It isn't a refund of the money you paid Philly, and it's capped at the NJ tax on that income. Don't budget for a full city-tax refund from Jersey.
 
@@ -496,7 +496,7 @@ The legal/moving pages, transit fares/routes, FEMA instructions and military ove
 
 ## Hook scores and exact input
 
-Scored December 8, 2026, after the required AI-speak subagent pass and parent review. Each line combines Context, Lean and Snapback with spaces, without labels. The final command exited **0**; idea 02 scored **82.3**. Scores range from **43.3 to 82.3**. Weak ratings are retained below. These are text heuristics, not predicted views or leads; the copy was not shortened into fragments to raise them.
+Scored December 8, 2026, after the required AI-speak subagent pass and parent review; idea 20 re-scored after the QA pass. Each line combines Context, Lean and Snapback with spaces, without labels. The final command exited **0**; idea 02 scored **82.3**. Scores range from **43.3 to 82.3**. Weak ratings are retained below. These are text heuristics, not predicted views or leads; the copy was not shortened into fragments to raise them.
 
 ```sh
 python3 -I ~/.claude/skills/ig-reel/hookscore.py /tmp/C2-hooks.txt
@@ -525,7 +525,7 @@ Word counts use the scorer's token rule (a comma-formatted dollar amount counts 
 | 17 | 15 | 44.6 | WEAK | STAKES (20) |
 | 18 | 16 | 43.3 | WEAK | STAKES (20) |
 | 19 | 15 | 44.6 | WEAK | STAKES (20) |
-| 20 | 15 | 59.8 | OK | FRONTLOAD (40) |
+| 20 | 16 | 58.5 | OK | FRONTLOAD (40) |
 
 Save this exact block as `/tmp/C2-hooks.txt` to reproduce the command; re-score after any wording change.
 
@@ -549,5 +549,16 @@ Moving from Philly to Jersey? You want the city tax gone. Philly wages still get
 Buying a Mercer County house? You want both commutes shorter. One route can get worse.
 Selling your Mercer County house? You want one moving day. Your buyer's delay can delay you.
 Leaving the Shore for Mercer? You want smaller bills. Mercer's average tax bill tops Ocean's.
-Selling your Mount Laurel condo? You want a fast closing. As-is doesn't cancel municipal requirements.
+Selling your Mount Laurel condo? You want a fast closing. As-is doesn't skip the town's requirements.
 ```
+
+## QA pass, December 8, 2026
+
+A fresh subagent ran Steven's seven-rule AI-speak prompt (tone: blunt, funny, conversational) over the 20 hooks and eight captions. The parent then checked each change against the sources.
+
+- **Removed:** joke templates that repeated from caption to caption ("Sorry.", "Surprise.", "(unfortunately)", "Trust me.", "Read that again…", "Very generous/convenient…", a second and third "I don't care…", "…is not a payroll strategy"), "Annoying, I know." (close to the rejected "Annoying? Sure."), and two "not X" reframes (04 p4, 08 p5).
+- **Changed hook:** idea 20's snapback now reads "As-is doesn't skip the town's requirements." Re-scored with `hookscore.py`, exit 0: 58.5 OK. The other 19 scores are unchanged.
+- **Proposed but not applied:** idea 10 "won't get it accepted" (it changed the meaning); a "local move" wording for 08 p5 (within-county moves are outside the IRS inflow figures); a "not just" reframe for 07 p5.
+- **Left for Steven:** ideas 01 and 07 share the Lean "You want lower taxes", and 03 and 08 share "You want cheaper housing". Keep those pairs apart in the posting order. Medford/Florence comes up in 01, 02 and 07, and the River LINE connection in 08 and 15. Most points still use one ALL-CAPS word.
+- **Figures:** every caption figure was re-traced to R1–R3. No figure, date, period, CTA line or source note changed.
+- **Compliance:** there is no analyst wording, REALTOR® use, school/safety/resident-type judgment, market-type label or invented anecdote in REPORT.md or this file. Captions carry no brokerage line, per Steven's standing instruction. N.J.A.C. 11:5-6.1(b) covers Internet advertising, so the Instagram profile must show Real Broker, LLC, Licensed Real Estate Broker. Confirm that before posting.
