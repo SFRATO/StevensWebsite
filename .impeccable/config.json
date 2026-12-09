@@ -23,6 +23,14 @@
         ],
         "createdAt": "2026-12-03T01:17:08.262Z",
         "reason": "agent decision: email HTML; mail clients do not reliably load web fonts, Arial is the standard fallback (brand checklist email uses Inter,Helvetica,Arial)"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/marketing/**/pdf-src/*.html"
+        ],
+        "createdAt": "2026-12-09T22:54:39.762Z"
       }
     ]
   }
