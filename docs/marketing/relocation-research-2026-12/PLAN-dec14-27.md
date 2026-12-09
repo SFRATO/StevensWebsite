@@ -73,7 +73,7 @@ TUE 12/15  7:00pm  REEL  OPINION  #22 Contrarian Flip     BUY
 WED 12/16  7:00pm  REEL  TEACH    #10 If This, Then Watch SELL
            idea 20 · selling a Mount Laurel condo as-is doesn't skip the town's requirements
            segment: Mount Laurel condo sellers · pain point #7
-           idea only: caption needs writing and sourcing before filming
+           full caption in CONTENT-IDEAS (Caption 20)
 
 THU 12/17  7:00pm  REEL  STORY    #1  Cost Confession     BUY
            NEW ANGLE · Steven's own fence: a branch landed on it 2 months after he
@@ -96,7 +96,7 @@ SAT 12/19  10:00am REEL  PROOF    #6  The Receipt         BUY or SELL (to match)
            to. No client names, addresses or listings without the client's OK.
            fallback: idea 09 · McGuire and Lakehurst are different drives
              segment: JB MDL military buyers · pain point #15 · TEACH · #14 The Callout · BUY
-             idea only: caption needs writing; no installation footage; no claim
+             full caption in CONTENT-IDEAS (Caption 09); no installation footage; no claim
              that buying beats on-base housing
 
 SUN 12/20  stories only: OFFER day (see Stories) + engage
@@ -135,7 +135,7 @@ SUN 12/27  6:00pm  REEL  PROOF    #6  The Receipt         BUY or SELL (to match)
            fallback: idea 10 · a strong offer can still lose
              segment: Burlington/Camden buyers, incl. incoming · pain point #4
              TEACH · #7 Wrong Way, Right Way · BUY
-             idea only: caption needs writing; no offer-success promise
+             full caption in CONTENT-IDEAS (Caption 10); no offer-success promise
 ```
 
 ## Type and mix check

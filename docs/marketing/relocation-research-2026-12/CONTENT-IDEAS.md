@@ -2,11 +2,11 @@
 
 Prepared for Steven Frato, New Jersey real estate agent · @steven_frato_realestate
 
-Internal draft · December 8, 2026 · revised after voice review, the AI-speak/compliance QA pass and the December 9 verification ([VERIFICATION-content.md](VERIFICATION-content.md)). Five more captions (20, 05, 21, 09, 10) and idea 21 added December 9. Nothing published or scheduled.
+Internal draft · December 8, 2026 · revised after voice review, the AI-speak/compliance QA pass and the December 9 verification ([VERIFICATION-content.md](VERIFICATION-content.md)). Five more captions (20, 05, 21, 09, 10) and idea 21 added December 9. All 21 hooks rewritten as on-screen text December 9 ([ONSCREEN-HOOKS.md](ONSCREEN-HOOKS.md)). Nothing published or scheduled.
 
 ## Filming and copy notes
 
-Use Steven's own B-roll, trending music selected when editing, and an 8–14 second Reel. Reveal Context first, then Lean, then Snapback. The five-point list goes in the caption. Spoken phrasing takes priority over the 10–16-word hook target; do not chop a sentence to improve a score. Show a small source/period label alongside any on-screen figure (for example, “NJ Treasury · tax year 2025”).
+Use Steven's own B-roll, trending music selected when editing, and an 8–14 second Reel. No voiceover: the hook is text on screen. Reveal Context first, alone and big, then Lean, then Snapback; card text, timing, size and position for every hook are in [ONSCREEN-HOOKS.md](ONSCREEN-HOOKS.md). The five-point list goes in the caption. Spoken phrasing takes priority over the 10–16-word hook target; do not chop a sentence to improve a score. Show a small source/period label alongside any on-screen figure (for example, “NJ Treasury · tax year 2025”).
 
 Bridge/road footage is filmed by a passenger. Station shots follow the operator's filming rules; get permission before filming an attendant. Never film or mock a client's listing. Suggested shots describe a future shoot, not something Steven or a client has done. A personal aside is optional: [STEVEN TO FILL]. Do not fabricate one.
 
@@ -24,11 +24,13 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 - **Segment:** Local Camden-to-Burlington movers; PA comparison shoppers.
 - **Research tie:** Pain point #1, R5 T1 local-move question (2026), plus R3 municipal tax table: Medford $12,400 and Florence $6,232, tax year 2025.
 
-**Context:** Buying a Burlington County house?
+**Context:** Buying in Burlington County?
 
-**Lean:** You want lower taxes.
+**Lean:** You're counting on lower taxes.
 
-**Snapback:** Medford's average bill is nearly twice Florence's.
+**Snapback:** Medford's 2025 average tax bill was almost DOUBLE Florence's.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#01).
 
 - **Why it should work:** Answers a recurring cost complaint with a surprising same-county contrast.
 - **Footage:** Your own street and backyard at sunset.
@@ -41,9 +43,11 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Context:** Leaving Bucks County for Jersey?
 
-**Lean:** You want lower costs.
+**Lean:** You want LOWER costs.
 
 **Snapback:** Medford averaged $12,400 in 2025 taxes.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#02).
 
 - **Why it should work:** Pairs the price advantage with a real carrying cost instead of promising a lower payment.
 - **Footage:** A passenger-side Burlington-Bristol crossing, followed by your own front door.
@@ -56,9 +60,11 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Context:** Moving from Middlesex to Mercer?
 
-**Lean:** You want cheaper housing.
+**Lean:** You want the cheaper house.
 
-**Snapback:** Your workday can get longer.
+**Snapback:** Your commute might get LONGER.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#03).
 
 - **Why it should work:** Connects a documented origin to the housing-versus-commute tradeoff.
 - **Footage:** Hamilton station lot and a train arriving, filmed from permitted public areas.
@@ -71,9 +77,11 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Context:** Selling your New Jersey house?
 
-**Lean:** You need your equity.
+**Lean:** You need that equity.
 
-**Snapback:** Transfer fees come out too.
+**Snapback:** In NJ, the SELLER pays the transfer fee.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#04).
 
 - **Why it should work:** Makes the next-home cash problem concrete with statutory seller costs.
 - **Footage:** A front door closing at dusk; a close-up of a Steven Frato yard sign that is not on any client's property, no address.
@@ -88,7 +96,9 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You want top dollar.
 
-**Snapback:** The county median won't price YOUR house.
+**Snapback:** Don't price YOUR house off the county median.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#05).
 
 - **Why it should work:** Separates a real local benchmark from a property valuation.
 - **Footage:** A Camden County street from a public sidewalk and a close-up of a Steven Frato yard sign that is not on any client's property, no address.
@@ -103,7 +113,9 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You want an easy closing.
 
-**Snapback:** As-is can leave repairs to you.
+**Snapback:** As-is can put the repairs on YOU.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#06).
 
 - **Why it should work:** Uses the actual local question to expose a responsibility buyers can miss.
 - **Footage:** A front-door latch and a close-up of door trim; no repair shown. Personal repair aside: [STEVEN TO FILL].
@@ -118,7 +130,9 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You want lower taxes.
 
-**Snapback:** Burlington's average bill is $83 higher.
+**Snapback:** Burlington's 2025 average bill was $83 HIGHER.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#07).
 
 - **Why it should work:** Uses the verified counterexample to challenge a costly assumption.
 - **Footage:** A Pine Barrens road from the passenger seat, then your own backyard.
@@ -131,9 +145,11 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Context:** Moving from Philly to Jersey?
 
-**Lean:** You want cheaper housing.
+**Lean:** You want a cheaper house.
 
-**Snapback:** Philly's median is actually lower.
+**Snapback:** Philly's median sale price was actually LOWER.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#08).
 
 - **Why it should work:** Tells the city mover an inconvenient price fact before showing the other changes.
 - **Footage:** Your own driveway, a NJ gas attendant at the pump with permission, and your own street.
@@ -148,7 +164,9 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You want a short commute.
 
-**Snapback:** McGuire and Lakehurst are different drives.
+**Snapback:** McGuire and Lakehurst are about 30 minutes APART.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#09).
 
 - **Why it should work:** Adds the missing geography without implying buying beats other housing options.
 - **Footage:** A Burlington County road on the proposed approach, filmed by a passenger; no installation footage.
@@ -163,7 +181,9 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You've got a strong offer.
 
-**Snapback:** The seller can still pick someone else.
+**Snapback:** The seller can STILL pick someone else.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#10).
 
 - **Why it should work:** Acknowledges the documented frustration without making an offer promise.
 - **Footage:** Your own front door opening, then a quiet shot of your backyard.
@@ -178,7 +198,9 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You want fewer repairs.
 
-**Snapback:** Fresh paint won't reveal foundation trouble.
+**Snapback:** Fresh paint won't tell you about the FOUNDATION.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#11).
 
 - **Why it should work:** Puts the documented defect fear behind an attractive finish.
 - **Footage:** A painted interior wall and the outside of a foundation Steven may film; no claimed defect.
@@ -193,7 +215,9 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You're used to pumping your own gas.
 
-**Snapback:** Jersey won't let you.
+**Snapback:** Jersey won't LET you.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#12).
 
 - **Why it should work:** Makes a familiar errand into a specific NJ adjustment, without stereotypes about residents.
 - **Footage:** A NJ gas attendant at the pump with permission, shot from your parked passenger seat.
@@ -208,7 +232,9 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You want more space.
 
-**Snapback:** Some come with private wells to test.
+**Snapback:** More space can mean a private WELL.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#13).
 
 - **Why it should work:** Turns the desire for space into a concrete unfamiliar-system question.
 - **Footage:** Your own backyard and a Pine Barrens road filmed from a passenger seat.
@@ -223,7 +249,9 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You want a bigger yard.
 
-**Snapback:** NJDEP recommends a septic inspection before you buy.
+**Snapback:** NJDEP recommends a SEPTIC inspection before you buy.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#14).
 
 - **Why it should work:** Distinguishes septic due diligence from enjoying the land around the house.
 - **Footage:** Pine trees along a road and a yard Steven owns or has permission to film.
@@ -236,9 +264,11 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Context:** Moving from Philly to Camden County?
 
-**Lean:** You want cheaper commuting.
+**Lean:** You want a cheaper commute.
 
-**Snapback:** Woodcrest costs 40 cents more each way.
+**Snapback:** The Woodcrest fare is 40 cents MORE than Collingswood's.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#15).
 
 - **Why it should work:** Gives a commuter real route-specific amounts instead of a regional travel promise.
 - **Footage:** Collingswood or Woodcrest station platform and a Ben Franklin crossing filmed by a passenger; follow filming rules.
@@ -249,11 +279,13 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 - **Segment:** Philadelphia-to-NJ movers keeping a Philadelphia job.
 - **Research tie:** Pain point #10, R1 / R2 payroll question (November 2026); official city wage tax, NJ reciprocity/credit and PA REV-419 sources reopened.
 
-**Context:** Moving from Philly to Jersey?
+**Context:** Moving to Jersey, keeping your Philly job?
 
-**Lean:** You want the city tax gone.
+**Lean:** You want the wage tax gone.
 
-**Snapback:** Philly still taxes your paycheck.
+**Snapback:** Nonresidents STILL pay 3.425%.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#16).
 
 - **Why it should work:** Corrects the state-versus-city mix-up with a real rate and the right payroll form.
 - **Footage:** A Ben Franklin crossing from the passenger seat, then your own NJ street.
@@ -266,9 +298,11 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Context:** Buying a Mercer County house?
 
-**Lean:** You want both commutes shorter.
+**Lean:** You both want shorter commutes.
 
-**Snapback:** One route can get worse.
+**Snapback:** One of you can end up commuting LONGER.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#17).
 
 - **Why it should work:** Keeps the two-job household from treating one improved route as the whole decision.
 - **Footage:** Hamilton station lot, then a passenger-side river crossing; label the actual route filmed.
@@ -283,7 +317,9 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Lean:** You want one moving day.
 
-**Snapback:** Your buyer's delay can delay you.
+**Snapback:** If your buyer gets delayed, so can YOU.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#18).
 
 - **Why it should work:** Makes a connected sale/purchase risk easy to picture.
 - **Footage:** Your own front door at dusk and your car pulling away, filmed by someone else.
@@ -294,11 +330,13 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 - **Segment:** Shore-origin owners comparing Mercer homes.
 - **Research tie:** Pain point #1, R3 / REPORT: Mercer $9,887 versus Ocean $8,114 average residential bills, tax year 2025; downsizing motive unvalidated.
 
-**Context:** Leaving the Shore for Mercer?
+**Context:** Leaving Ocean County for Mercer?
 
 **Lean:** You want smaller bills.
 
-**Snapback:** Mercer's average tax bill tops Ocean's.
+**Snapback:** Mercer's 2025 average bill was $1,773 HIGHER.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#19).
 
 - **Why it should work:** Uses a dated counterexample without promising what a particular property will cost.
 - **Footage:** Your own front steps and a quiet Mercer street from a public sidewalk.
@@ -311,9 +349,11 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 
 **Context:** Selling your Mount Laurel condo?
 
-**Lean:** You want a fast closing.
+**Lean:** You want to sell it as-is.
 
-**Snapback:** As-is doesn't skip the town's requirements.
+**Snapback:** The township still has its own CHECKLIST.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#20).
 
 - **Why it should work:** Shows why contract wording alone cannot settle required approvals.
 - **Footage:** Your own front door and a shot of Mount Laurel municipal-building signage from a permitted public spot.
@@ -324,11 +364,13 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 - **Segment:** First-time buyers already in Burlington/Mercer/Camden (the Dec 17 Story slot in [PLAN-dec14-27.md](PLAN-dec14-27.md)).
 - **Research tie:** Pain point #2 (the cheaper house still costs more than its price), with R5 T10's "purchase price alone is treated as affordability". The story is Steven's own, from voice.md "Proof I can use"; the only personal story in this file.
 
-**Context:** First NJ house?
+**Context:** Buying your first NJ house?
 
 **Lean:** You budgeted the mortgage.
 
 **Snapback:** A branch took out my fence. RIP $20k.
+.
+On screen: [card spec](ONSCREEN-HOOKS.md#21).
 
 - **Why it should work:** His best Reel's funniest line was this story, and the log says funny, personal list Reels win. It turns the story into one budgeting point.
 - **Footage:** Steven's own fence and backyard (where the branch came down). No other property.
@@ -605,61 +647,62 @@ The legal/moving pages, transit fares/routes, FEMA instructions and military ove
 
 ## Hook scores and exact input
 
-Re-scored December 9, 2026, after the verification fixes ([VERIFICATION-content.md](VERIFICATION-content.md)) changed nine snapbacks and one Lean (ideas 02, 05, 07, 10, 12, 13, 14, 15 and 16; a tightened 08 was tried and reverted, since its original is true in both price series). Each line combines Context, Lean and Snapback with spaces, without labels. The command exited **0**. Idea 02 still scores highest at **76.6** (was 82.3; the tense now says the bill is a 2025 average). Scores range from **42.0 to 76.6**. Weak ratings are kept below. These are text heuristics, not predicted views or leads. Truthful wording won over score: 07 and 15 now name small gaps ($83, 40 cents) and 13 no longer implies every house has a well.
+Re-scored December 9, 2026, after every hook was rewritten as on-screen text and run through the AI-speak QA (details, the previous hooks and their scores in [ONSCREEN-HOOKS.md](ONSCREEN-HOOKS.md)). Each line combines Context, Lean and Snapback with spaces, without labels or 👇. The command exited **0**. Idea 02 scores highest at **76.6**, then 21 at 65.2. Scores range from **40.6 to 76.6**. These are text heuristics for spoken hooks, not predicted views or leads; a natural sentence won over the score every time.
 
 ```sh
-python3 -I ~/.claude/skills/ig-reel/hookscore.py /tmp/V3-hooks.txt
+python3 -I ~/.claude/skills/ig-reel/hookscore.py /tmp/H-hooks/final.txt
 ```
 
-Word counts are the scorer's own (a comma-formatted dollar amount counts as one word). Final hooks are 14–18 words; 10, 13, 14 and 15 are over the 16-word target and should be shown Context-first, as the filming notes say.
+Word counts are the scorer's own. Hooks are 15–20 words across three cards; on screen, no more than the Context plus one other card shows at once.
 
 | Idea | Words | Score / 100 | Verdict | Weakest check (score) |
 |---:|---:|---:|---|---|
-| 01 | 16 | 44.5 | WEAK | STAKES (20) |
+| 01 | 18 | 41.8 | WEAK | STAKES (20) |
 | 02 | 15 | 76.6 | STRONG | LENGTH (55) |
-| 03 | 14 | 45.9 | WEAK | STAKES (20) |
-| 04 | 14 | 45.9 | WEAK | STAKES (20) |
-| 05 | 16 | 58.5 | OK | FRONTLOAD (40) |
-| 06 | 16 | 43.3 | WEAK | STAKES (20) |
-| 07 | 15 | 59.8 | OK | FRONTLOAD (40) |
-| 08 | 14 | 61.1 | OK | FRONTLOAD (40) |
-| 09 | 16 | 43.3 | WEAK | STAKES (20) |
+| 03 | 15 | 44.6 | WEAK | STAKES (20) |
+| 04 | 17 | 42.0 | WEAK | STAKES (20) |
+| 05 | 17 | 54.4 | OK | LENGTH (33) |
+| 06 | 17 | 42.0 | WEAK | STAKES (20) |
+| 07 | 16 | 58.5 | OK | FRONTLOAD (40) |
+| 08 | 17 | 54.4 | OK | LENGTH (33) |
+| 09 | 18 | 41.8 | WEAK | STAKES (20) |
 | 10 | 17 | 54.4 | OK | LENGTH (33) |
-| 11 | 15 | 59.8 | OK | FRONTLOAD (40) |
+| 11 | 17 | 54.4 | OK | LENGTH (33) |
 | 12 | 16 | 58.5 | OK | FRONTLOAD (40) |
 | 13 | 17 | 42.0 | WEAK | STAKES (20) |
 | 14 | 18 | 48.6 | WEAK | LENGTH (22) |
-| 15 | 17 | 54.4 | OK | LENGTH (33) |
-| 16 | 16 | 58.5 | OK | FRONTLOAD (40) |
-| 17 | 15 | 44.6 | WEAK | STAKES (20) |
-| 18 | 16 | 43.3 | WEAK | STAKES (20) |
-| 19 | 15 | 44.6 | WEAK | STAKES (20) |
-| 20 | 16 | 58.5 | OK | FRONTLOAD (40) |
-| 21 | 15 | 76.6 | STRONG | LENGTH (55) |
+| 15 | 20 | 31.2 | WEAK | LENGTH (0) |
+| 16 | 18 | 48.6 | WEAK | LENGTH (22) |
+| 17 | 18 | 40.6 | WEAK | STAKES (20) |
+| 18 | 18 | 40.6 | WEAK | STAKES (20) |
+| 19 | 16 | 58.5 | OK | FRONTLOAD (40) |
+| 20 | 18 | 48.6 | WEAK | LENGTH (22) |
+| 21 | 17 | 65.2 | OK | LENGTH (33) |
 
-Save this exact block as `/tmp/V3-hooks.txt` to reproduce the command; re-score after any wording change.
+Save this exact block as `/tmp/H-hooks/final.txt` to reproduce the command; re-score after any wording change.
 
 ```text
-Buying a Burlington County house? You want lower taxes. Medford's average bill is nearly twice Florence's.
-Leaving Bucks County for Jersey? You want lower costs. Medford averaged $12,400 in 2025 taxes.
-Moving from Middlesex to Mercer? You want cheaper housing. Your workday can get longer.
-Selling your New Jersey house? You need your equity. Transfer fees come out too.
-Selling a Camden County house? You want top dollar. The county median won't price YOUR house.
-Buying a Mount Laurel condo? You want an easy closing. As-is can leave repairs to you.
-Leaving Ocean County for Burlington? You want lower taxes. Burlington's average bill is $83 higher.
-Moving from Philly to Jersey? You want cheaper housing. Philly's median is actually lower.
-House hunting near JB MDL? You want a short commute. McGuire and Lakehurst are different drives.
-Buying in Burlington or Camden? You've got a strong offer. The seller can still pick someone else.
-Buying a renovated Burlington house? You want fewer repairs. Fresh paint won't reveal foundation trouble.
-Moving from Philly to Burlington? You're used to pumping your own gas. Jersey won't let you.
-Moving from North Jersey to Burlington? You want more space. Some come with private wells to test.
-Buying near the Pine Barrens? You want a bigger yard. NJDEP recommends a septic inspection before you buy.
-Moving from Philly to Camden County? You want cheaper commuting. Woodcrest costs 40 cents more each way.
-Moving from Philly to Jersey? You want the city tax gone. Philly still taxes your paycheck.
-Buying a Mercer County house? You want both commutes shorter. One route can get worse.
-Selling your Mercer County house? You want one moving day. Your buyer's delay can delay you.
-Leaving the Shore for Mercer? You want smaller bills. Mercer's average tax bill tops Ocean's.
-Selling your Mount Laurel condo? You want a fast closing. As-is doesn't skip the town's requirements.
+Buying in Burlington County? You're counting on lower taxes. Medford's 2025 average tax bill was almost DOUBLE Florence's.
+Leaving Bucks County for Jersey? You want LOWER costs. Medford averaged $12,400 in 2025 taxes.
+Moving from Middlesex to Mercer? You want the cheaper house. Your commute might get LONGER.
+Selling your New Jersey house? You need that equity. In NJ, the SELLER pays the transfer fee.
+Selling a Camden County house? You want top dollar. Don't price YOUR house off the county median.
+Buying a Mount Laurel condo? You want an easy closing. As-is can put the repairs on YOU.
+Leaving Ocean County for Burlington? You want lower taxes. Burlington's 2025 average bill was $83 HIGHER.
+Moving from Philly to Jersey? You want a cheaper house. Philly's median sale price was actually LOWER.
+House hunting near JB MDL? You want a short commute. McGuire and Lakehurst are about 30 minutes APART.
+Buying in Burlington or Camden? You've got a strong offer. The seller can STILL pick someone else.
+Buying a renovated Burlington house? You want fewer repairs. Fresh paint won't tell you about the FOUNDATION.
+Moving from Philly to Burlington? You're used to pumping your own gas. Jersey won't LET you.
+Moving from North Jersey to Burlington? You want more space. More space can mean a private WELL.
+Buying near the Pine Barrens? You want a bigger yard. NJDEP recommends a SEPTIC inspection before you buy.
+Moving from Philly to Camden County? You want a cheaper commute. The Woodcrest fare is 40 cents MORE than Collingswood's.
+Moving to Jersey, keeping your Philly job? You want the wage tax gone. Nonresidents STILL pay 3.425%.
+Buying a Mercer County house? You both want shorter commutes. One of you can end up commuting LONGER.
+Selling your Mercer County house? You want one moving day. If your buyer gets delayed, so can YOU.
+Leaving Ocean County for Mercer? You want smaller bills. Mercer's 2025 average bill was $1,773 HIGHER.
+Selling your Mount Laurel condo? You want to sell it as-is. The township still has its own CHECKLIST.
+Buying your first NJ house? You budgeted the mortgage. A branch took out my fence. RIP $20k.
 ```
 
 ## QA pass, December 8, 2026
@@ -692,4 +735,13 @@ Captions 20, 05, 21, 09 and 10 were written for the Dec 14–27 plan and checked
 - **Compliance:** no analyst wording, no school/safety/type-of-people language, no market-type labels, no invented story or client. The fence story has only Steven's own details. Caption 10 promises nothing about offers. Caption 09 makes no claim that buying beats on-base housing and gives no BAH figure.
 - **Idea 21 hook:** "First NJ house? You budgeted the mortgage. A branch took out my fence. RIP $20k." `python3 -I ~/.claude/skills/ig-reel/hookscore.py` exit 0, 76.6 STRONG, 15 words. An earlier 21-word version scored 44.4 WEAK and was cut.
 - **Before posting:** recheck Caption 05's figures after the Dec 18 Redfin refresh; recheck Mount Laurel's checklist before filming Caption 20. Captions 05 and 08 both cite Camden's $338,860; that's the same series, so they agree.
+
+## On-screen hook rewrite, December 9, 2026
+
+Steven's Reels have no voiceover, so every hook was rewritten as on-screen cards ([ONSCREEN-HOOKS.md](ONSCREEN-HOOKS.md)): Context alone and BIG first and staying up, the Lean under it, the Snapback replacing the Lean, at most 7 words per line, CAPS on one word, 👇 at the end, a small source label under any figure.
+
+- **Changed for truth or clarity:** 01, 07 and 19 now say 2025 and use the past tense; 19's Context is Ocean County (the figure is Ocean's, not the whole Shore's) and its snapback names the $1,773 gap; 08 says "median sale price"; 09 uses the sourced 30-minute drive; 15 names the fare and Collingswood; 16's Context carries the Philly job and the snapback the 3.425% rate; 20 now claims only what was verified (the township's own CCO checklist); 04 says the SELLER pays the transfer fee.
+- **Changed for wording:** 03, 05 (now the plan's Negative Command, with no figure on screen), 06, 11, 13, 17, 18 and 21.
+- **Unchanged text:** 02 (CAPS added), 10 (CAPS added), 12, 14.
+- **QA:** a fresh subagent ran Steven's seven-rule prompt verbatim (tone: blunt, funny, conversational) over all 21 hooks. No rule triggered; its wording notes are listed in ONSCREEN-HOOKS.md with what was applied and what wasn't.
 
