@@ -29,7 +29,7 @@ No brokerage line or hashtags in this file's caption copy. Source notes stay out
 **Lean:** You're counting on lower taxes.
 
 **Snapback:** Medford's 2025 average tax bill was almost DOUBLE Florence's.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#01).
 
 - **Why it should work:** Answers a recurring cost complaint with a surprising same-county contrast.
@@ -46,7 +46,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#01).
 **Lean:** You want LOWER costs.
 
 **Snapback:** Medford averaged $12,400 in 2025 taxes.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#02).
 
 - **Why it should work:** Pairs the price advantage with a real carrying cost instead of promising a lower payment.
@@ -60,10 +60,10 @@ On screen: [card spec](ONSCREEN-HOOKS.md#02).
 
 **Context:** Moving from Middlesex to Mercer?
 
-**Lean:** You want the cheaper house.
+**Lean:** You want more house for less.
 
 **Snapback:** Your commute might get LONGER.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#03).
 
 - **Why it should work:** Connects a documented origin to the housing-versus-commute tradeoff.
@@ -80,7 +80,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#03).
 **Lean:** You need that equity.
 
 **Snapback:** In NJ, the SELLER pays the transfer fee.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#04).
 
 - **Why it should work:** Makes the next-home cash problem concrete with statutory seller costs.
@@ -97,7 +97,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#04).
 **Lean:** You want top dollar.
 
 **Snapback:** Don't price YOUR house off the county median.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#05).
 
 - **Why it should work:** Separates a real local benchmark from a property valuation.
@@ -114,7 +114,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#05).
 **Lean:** You want an easy closing.
 
 **Snapback:** As-is can put the repairs on YOU.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#06).
 
 - **Why it should work:** Uses the actual local question to expose a responsibility buyers can miss.
@@ -130,8 +130,8 @@ On screen: [card spec](ONSCREEN-HOOKS.md#06).
 
 **Lean:** You want lower taxes.
 
-**Snapback:** Burlington's 2025 average bill was $83 HIGHER.
-.
+**Snapback:** Burlington's 2025 average tax bill was $83 HIGHER.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#07).
 
 - **Why it should work:** Uses the verified counterexample to challenge a costly assumption.
@@ -147,8 +147,8 @@ On screen: [card spec](ONSCREEN-HOOKS.md#07).
 
 **Lean:** You want a cheaper house.
 
-**Snapback:** Philly's median sale price was actually LOWER.
-.
+**Snapback:** Philly's median was LOWER than all 3 counties.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#08).
 
 - **Why it should work:** Tells the city mover an inconvenient price fact before showing the other changes.
@@ -165,7 +165,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#08).
 **Lean:** You want a short commute.
 
 **Snapback:** McGuire and Lakehurst are about 30 minutes APART.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#09).
 
 - **Why it should work:** Adds the missing geography without implying buying beats other housing options.
@@ -182,7 +182,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#09).
 **Lean:** You've got a strong offer.
 
 **Snapback:** The seller can STILL pick someone else.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#10).
 
 - **Why it should work:** Acknowledges the documented frustration without making an offer promise.
@@ -199,7 +199,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#10).
 **Lean:** You want fewer repairs.
 
 **Snapback:** Fresh paint won't tell you about the FOUNDATION.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#11).
 
 - **Why it should work:** Puts the documented defect fear behind an attractive finish.
@@ -216,7 +216,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#11).
 **Lean:** You're used to pumping your own gas.
 
 **Snapback:** Jersey won't LET you.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#12).
 
 - **Why it should work:** Makes a familiar errand into a specific NJ adjustment, without stereotypes about residents.
@@ -233,7 +233,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#12).
 **Lean:** You want more space.
 
 **Snapback:** More space can mean a private WELL.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#13).
 
 - **Why it should work:** Turns the desire for space into a concrete unfamiliar-system question.
@@ -249,8 +249,8 @@ On screen: [card spec](ONSCREEN-HOOKS.md#13).
 
 **Lean:** You want a bigger yard.
 
-**Snapback:** NJDEP recommends a SEPTIC inspection before you buy.
-.
+**Snapback:** On SEPTIC? NJDEP recommends an inspection before you buy.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#14).
 
 - **Why it should work:** Distinguishes septic due diligence from enjoying the land around the house.
@@ -266,8 +266,8 @@ On screen: [card spec](ONSCREEN-HOOKS.md#14).
 
 **Lean:** You want a cheaper commute.
 
-**Snapback:** The Woodcrest fare is 40 cents MORE than Collingswood's.
-.
+**Snapback:** Woodcrest's fare is 40 cents MORE than Collingswood's.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#15).
 
 - **Why it should work:** Gives a commuter real route-specific amounts instead of a regional travel promise.
@@ -284,7 +284,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#15).
 **Lean:** You want the wage tax gone.
 
 **Snapback:** Nonresidents STILL pay 3.425%.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#16).
 
 - **Why it should work:** Corrects the state-versus-city mix-up with a real rate and the right payroll form.
@@ -301,7 +301,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#16).
 **Lean:** You both want shorter commutes.
 
 **Snapback:** One of you can end up commuting LONGER.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#17).
 
 - **Why it should work:** Keeps the two-job household from treating one improved route as the whole decision.
@@ -318,7 +318,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#17).
 **Lean:** You want one moving day.
 
 **Snapback:** If your buyer gets delayed, so can YOU.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#18).
 
 - **Why it should work:** Makes a connected sale/purchase risk easy to picture.
@@ -334,8 +334,8 @@ On screen: [card spec](ONSCREEN-HOOKS.md#18).
 
 **Lean:** You want smaller bills.
 
-**Snapback:** Mercer's 2025 average bill was $1,773 HIGHER.
-.
+**Snapback:** Mercer's 2025 average tax bill was $1,773 HIGHER.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#19).
 
 - **Why it should work:** Uses a dated counterexample without promising what a particular property will cost.
@@ -349,10 +349,10 @@ On screen: [card spec](ONSCREEN-HOOKS.md#19).
 
 **Context:** Selling your Mount Laurel condo?
 
-**Lean:** You want to sell it as-is.
+**Lean:** You're selling it as-is.
 
 **Snapback:** The township still has its own CHECKLIST.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#20).
 
 - **Why it should work:** Shows why contract wording alone cannot settle required approvals.
@@ -369,7 +369,7 @@ On screen: [card spec](ONSCREEN-HOOKS.md#20).
 **Lean:** You budgeted the mortgage.
 
 **Snapback:** A branch took out my fence. RIP $20k.
-.
+
 On screen: [card spec](ONSCREEN-HOOKS.md#21).
 
 - **Why it should work:** His best Reel's funniest line was this story, and the log says funny, personal list Reels win. It turns the story into one budgeting point.
@@ -620,7 +620,7 @@ Comment "BUY" for my first time home buyer checklist!
 
 ## Suggested two-week order
 
-Relative days after the edits and footage are ready; nothing is scheduled. One Reel per day maximum. The eight full-caption posts are interleaved with seller and military ideas; idea-only posts need a sourced caption before production. Ideas 06, 10, 11, 12, 13 and 14 stay in reserve.
+Relative days after the edits and footage are ready; nothing is scheduled. One Reel per day maximum. The eight full-caption posts are interleaved with seller and military ideas; idea-only posts need a sourced caption before production. Ideas 06, 11, 12, 13 and 14 stay in reserve; 10 is the Dec 27 fallback in PLAN-dec14-27.md.
 
 | Day | Idea | Segment / purpose | CTA | Caption status |
 |---:|---|---|---|---|
@@ -647,61 +647,61 @@ The legal/moving pages, transit fares/routes, FEMA instructions and military ove
 
 ## Hook scores and exact input
 
-Re-scored December 9, 2026, after every hook was rewritten as on-screen text and run through the AI-speak QA (details, the previous hooks and their scores in [ONSCREEN-HOOKS.md](ONSCREEN-HOOKS.md)). Each line combines Context, Lean and Snapback with spaces, without labels or 👇. The command exited **0**. Idea 02 scores highest at **76.6**, then 21 at 65.2. Scores range from **40.6 to 76.6**. These are text heuristics for spoken hooks, not predicted views or leads; a natural sentence won over the score every time.
+Re-scored December 9, 2026, after every hook was rewritten as on-screen text and run through the AI-speak QA (details, the previous hooks and their scores in [ONSCREEN-HOOKS.md](ONSCREEN-HOOKS.md)). Each line combines Context, Lean and Snapback with spaces, without labels or 👇. The command exited **0**. Idea 02 scores highest at **76.6**, then 21 at 65.2. Scores range from **36.9 to 76.6** (after the December 9 V check changed 03, 07, 08, 14, 15, 19 and 20; see [VERIFICATION-hooks.md](VERIFICATION-hooks.md)). These are text heuristics for spoken hooks, not predicted views or leads; a natural sentence won over the score every time.
 
 ```sh
-python3 -I ~/.claude/skills/ig-reel/hookscore.py /tmp/H-hooks/final.txt
+python3 -I ~/.claude/skills/ig-reel/hookscore.py /tmp/V-fix/final.txt
 ```
 
-Word counts are the scorer's own. Hooks are 15–20 words across three cards; on screen, no more than the Context plus one other card shows at once.
+Word counts are the scorer's own. Hooks are 15–19 words across three cards; on screen, no more than the Context plus one other card shows at once.
 
 | Idea | Words | Score / 100 | Verdict | Weakest check (score) |
 |---:|---:|---:|---|---|
 | 01 | 18 | 41.8 | WEAK | STAKES (20) |
 | 02 | 15 | 76.6 | STRONG | LENGTH (55) |
-| 03 | 15 | 44.6 | WEAK | STAKES (20) |
+| 03 | 16 | 43.3 | WEAK | STAKES (20) |
 | 04 | 17 | 42.0 | WEAK | STAKES (20) |
 | 05 | 17 | 54.4 | OK | LENGTH (33) |
 | 06 | 17 | 42.0 | WEAK | STAKES (20) |
-| 07 | 16 | 58.5 | OK | FRONTLOAD (40) |
-| 08 | 17 | 54.4 | OK | LENGTH (33) |
+| 07 | 17 | 54.4 | OK | LENGTH (33) |
+| 08 | 18 | 41.8 | WEAK | STAKES (20) |
 | 09 | 18 | 41.8 | WEAK | STAKES (20) |
 | 10 | 17 | 54.4 | OK | LENGTH (33) |
 | 11 | 17 | 54.4 | OK | LENGTH (33) |
 | 12 | 16 | 58.5 | OK | FRONTLOAD (40) |
 | 13 | 17 | 42.0 | WEAK | STAKES (20) |
-| 14 | 18 | 48.6 | WEAK | LENGTH (22) |
-| 15 | 20 | 31.2 | WEAK | LENGTH (0) |
+| 14 | 19 | 42.9 | WEAK | LENGTH (11) |
+| 15 | 19 | 36.9 | WEAK | LENGTH (11) |
 | 16 | 18 | 48.6 | WEAK | LENGTH (22) |
 | 17 | 18 | 40.6 | WEAK | STAKES (20) |
 | 18 | 18 | 40.6 | WEAK | STAKES (20) |
-| 19 | 16 | 58.5 | OK | FRONTLOAD (40) |
-| 20 | 18 | 48.6 | WEAK | LENGTH (22) |
+| 19 | 17 | 54.4 | OK | LENGTH (33) |
+| 20 | 16 | 58.5 | OK | FRONTLOAD (40) |
 | 21 | 17 | 65.2 | OK | LENGTH (33) |
 
-Save this exact block as `/tmp/H-hooks/final.txt` to reproduce the command; re-score after any wording change.
+Save this exact block as `/tmp/V-fix/final.txt` to reproduce the command; re-score after any wording change.
 
 ```text
 Buying in Burlington County? You're counting on lower taxes. Medford's 2025 average tax bill was almost DOUBLE Florence's.
 Leaving Bucks County for Jersey? You want LOWER costs. Medford averaged $12,400 in 2025 taxes.
-Moving from Middlesex to Mercer? You want the cheaper house. Your commute might get LONGER.
+Moving from Middlesex to Mercer? You want more house for less. Your commute might get LONGER.
 Selling your New Jersey house? You need that equity. In NJ, the SELLER pays the transfer fee.
 Selling a Camden County house? You want top dollar. Don't price YOUR house off the county median.
 Buying a Mount Laurel condo? You want an easy closing. As-is can put the repairs on YOU.
-Leaving Ocean County for Burlington? You want lower taxes. Burlington's 2025 average bill was $83 HIGHER.
-Moving from Philly to Jersey? You want a cheaper house. Philly's median sale price was actually LOWER.
+Leaving Ocean County for Burlington? You want lower taxes. Burlington's 2025 average tax bill was $83 HIGHER.
+Moving from Philly to Jersey? You want a cheaper house. Philly's median was LOWER than all 3 counties.
 House hunting near JB MDL? You want a short commute. McGuire and Lakehurst are about 30 minutes APART.
 Buying in Burlington or Camden? You've got a strong offer. The seller can STILL pick someone else.
 Buying a renovated Burlington house? You want fewer repairs. Fresh paint won't tell you about the FOUNDATION.
 Moving from Philly to Burlington? You're used to pumping your own gas. Jersey won't LET you.
 Moving from North Jersey to Burlington? You want more space. More space can mean a private WELL.
-Buying near the Pine Barrens? You want a bigger yard. NJDEP recommends a SEPTIC inspection before you buy.
-Moving from Philly to Camden County? You want a cheaper commute. The Woodcrest fare is 40 cents MORE than Collingswood's.
+Buying near the Pine Barrens? You want a bigger yard. On SEPTIC? NJDEP recommends an inspection before you buy.
+Moving from Philly to Camden County? You want a cheaper commute. Woodcrest's fare is 40 cents MORE than Collingswood's.
 Moving to Jersey, keeping your Philly job? You want the wage tax gone. Nonresidents STILL pay 3.425%.
 Buying a Mercer County house? You both want shorter commutes. One of you can end up commuting LONGER.
 Selling your Mercer County house? You want one moving day. If your buyer gets delayed, so can YOU.
-Leaving Ocean County for Mercer? You want smaller bills. Mercer's 2025 average bill was $1,773 HIGHER.
-Selling your Mount Laurel condo? You want to sell it as-is. The township still has its own CHECKLIST.
+Leaving Ocean County for Mercer? You want smaller bills. Mercer's 2025 average tax bill was $1,773 HIGHER.
+Selling your Mount Laurel condo? You're selling it as-is. The township still has its own CHECKLIST.
 Buying your first NJ house? You budgeted the mortgage. A branch took out my fence. RIP $20k.
 ```
 
@@ -745,3 +745,6 @@ Steven's Reels have no voiceover, so every hook was rewritten as on-screen cards
 - **Unchanged text:** 02 (CAPS added), 10 (CAPS added), 12, 14.
 - **QA:** a fresh subagent ran Steven's seven-rule prompt verbatim (tone: blunt, funny, conversational) over all 21 hooks. No rule triggered; its wording notes are listed in ONSCREEN-HOOKS.md with what was applied and what wasn't.
 
+## V check, December 9, 2026
+
+An independent check ([VERIFICATION-hooks.md](VERIFICATION-hooks.md)) changed seven hooks: 07 and 19 say "average tax bill"; 08 says "than all 3 counties" (the data covers Burlington, Mercer and Camden only); 14 opens "On SEPTIC?"; 15 and 20 are shorter; 03's Lean is now "You want more house for less", so it no longer repeats 08's. The timing in ONSCREEN-HOOKS.md moved to Lean 1.2–2.7s, Snapback from 2.7s, label from 4.0s, so each card can be read before the next. Scores re-run, exit 0.
