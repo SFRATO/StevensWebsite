@@ -359,7 +359,7 @@ CARD 3 · Snapback · medium · 2.8s → end · stays
 - **One line (scored):** Moving from Philly to Burlington? You're used to pumping your own gas. Jersey won't LET you.
 - **Score:** 58.5 OK, 16 words, weakest FRONTLOAD (40). Was 58.5.
 - **Previous hook:** Moving from Philly to Burlington? / You're used to pumping your own gas. / Jersey won't let you.
-- **Why it changed:** Text unchanged (QA: the best one). Lean is two lines here, so the Lean holds to 2.1s and the Snapback starts at 2.1s.
+- **Why it changed:** Text unchanged (QA: the best one). Lean is two lines here, so the Lean holds to 2.8s and the Snapback starts at 2.8s.
 
 <a id="13"></a>
 ### 13 · More space can bring private systems
