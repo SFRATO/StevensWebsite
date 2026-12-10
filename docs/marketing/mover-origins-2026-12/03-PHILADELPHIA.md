@@ -38,8 +38,8 @@ About 4,500 people a year, after a pandemic bump. Two thirds go to Camden County
 
 ## What they get wrong
 
-- **"I'm leaving the wage tax behind."** Only if the job leaves too. The 2026 mover thought the Jersey-Pennsylvania deal covered it. It covers state tax, not the city's.
-- **"Jersey's cheaper."** Not anymore. The typical Camden County home cost $9,000 more than Philly's in 2019. Now it's $124,000 more ([Zillow](https://files.zillowstatic.com/research/public_csvs/zhvi/County_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv)).
+- **They think moving ends the wage tax.** Only if the job moves too. The 2026 mover: "I thought NJ and PA had an agreement so people like me didn't pay taxes for both states?"† That deal covers state tax, not the city's.
+- **They think Jersey is cheaper.** Forum reply to the NE Philly parent: "Real estate might be cheaper in NJ." It isn't. The typical Camden County home cost $9,000 more than Philly's in 2019. Now it's $124,000 more ([Zillow](https://files.zillowstatic.com/research/public_csvs/zhvi/County_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv)).
 - **The mailing address is the town.** The NE Philly parent asked about "Sicklerville" schools. Sicklerville is a mailing address that covers several towns and districts. Check the house.
 
 ## What would stop them from moving here
