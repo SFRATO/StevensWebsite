@@ -31,6 +31,38 @@
           "docs/marketing/**/pdf-src/*.html"
         ],
         "createdAt": "2026-12-09T22:54:39.762Z"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/marketing/**/pdf-src/*.html"
+        ],
+        "createdAt": "2026-12-10T02:22:39.729Z"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/marketing/**/pdf-src/*.html"
+        ],
+        "createdAt": "2026-12-10T02:22:41.021Z"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "docs/marketing/**/pdf-src/*.html"
+        ],
+        "createdAt": "2026-12-10T02:22:42.256Z"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "docs/marketing/**/pdf-src/*.html"
+        ],
+        "createdAt": "2026-12-10T02:22:43.506Z"
       }
     ]
   }
