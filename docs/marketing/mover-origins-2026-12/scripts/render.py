@@ -1,6 +1,6 @@
 import sys, json, math
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from compute_groups import G, gid, GNAME
+from compute_groups import G, gid, GNAME, NORTH_JERSEY, NYC_BOROUGHS, NY_SUBURBS
 r = json.load(open(sys.argv[1]))
 YRS = ['2021-22','2022-23','2023-24']; DS = ['Burlington','Mercer','Camden']
 def f(n): return f"{n:,.0f}"
@@ -9,7 +9,7 @@ def money(x): return f"${x:,.0f}"
 out = []
 P = out.append
 irs = r['irs']
-GK = [g[0] for g in G] + ['G8']
+GK = ['G1'] + [g[0] for g in G]
 # ---- group pooled
 pool = {g:{d:[0,0,0] for d in DS} for g in GK+['NJ_small']}
 tot = {d:[0,0,0] for d in DS}
@@ -45,6 +45,44 @@ for p,g,n1,agi in rows:
         cells.append(money(a[2]*1000/a[0]) if a[0] >= 60 else "too few")
     P(f"| {GNAME[g]} | " + " | ".join(cells) + " |")
 P("| All movers in | " + " | ".join(money(tot[d][2]*1000/tot[d][0]) for d in DS) + " |")
+# ---- splits inside group 1 (catch-all) and group 3 (North Jersey and NYC area)
+def split_table(title, parts, g):
+    P(f"\n## {title}\n")
+    P("| Part | Into Burlington | Into Mercer | Into Camden | All three | Share of group | AGI per return | People per return |")
+    P("|---|---:|---:|---:|---:|---:|---:|---:|")
+    whole = sum(pool[g][d][1] for d in DS)
+    for lab, fn in parts:
+        c = {d: [0,0,0] for d in DS}
+        for y in YRS:
+            for d in DS:
+                for v in fn(irs[f'{y}|{d}']):
+                    for i in range(3): c[d][i] += max(0, v[i])
+        s = [sum(c[d][i] for d in DS) for i in range(3)]
+        P(f"| {lab} | " + " | ".join(f(c[d][1]/3) for d in DS) + f" | {f(s[1]/3)} | {pct(s[1], whole)} | {money(s[2]*1000/s[0])} | {s[1]/s[0]:.2f} |")
+named = lambda keep: lambda e: [x[4:7] for x in e['named'] if keep((x[2], x[3]))]
+split_table('GROUP 1 SPLIT', [
+    ('Origin not named by IRS (other flows, different state)', lambda e: [x[2:5] for x in e['ds_other'] if x[0]==0]),
+    ('Named counties', named(lambda k: gid(*k) is None)),
+    ('Military mail addresses (APO/FPO)', lambda e: [x[1:4] for x in e['foreign_parts'] if 'APO' in x[0]]),
+    ('Other overseas and Puerto Rico', lambda e: [x[1:4] for x in e['foreign_parts'] if 'APO' not in x[0]]),
+], 'G1')
+split_table('UNNAMED ORIGINS BY REGION', [(nm, (lambda cf: lambda e: [x[2:5] for x in e['ds_other'] if x[0]==cf])(cf))
+    for cf,nm in ((5,'South'),(1,'Northeast'),(7,'West'),(3,'Midwest'))], 'G1')
+split_table('GROUP 3 SPLIT', [
+    ('North Jersey', named(lambda k: k in NORTH_JERSEY)),
+    ('New York City (five boroughs)', named(lambda k: k in NYC_BOROUGHS)),
+    ('NY suburbs', named(lambda k: k in NY_SUBURBS)),
+    ('New York, both', named(lambda k: k in NYC_BOROUGHS | NY_SUBURBS)),
+], 'G3')
+# ---- group 2 by direction
+P("\n## GROUP 2 BY DIRECTION\n")
+P("| Move | People a year | 2021-22 | 2022-23 | 2023-24 | AGI per return |"); P("|---|---:|---:|---:|---:|---:|")
+rows2 = []
+for d in DS:
+    for o,cf in (('Burlington',5),('Mercer',21),('Camden',7)):
+        x = [next((v for v in irs[f'{y}|{d}']['named'] if (v[2],v[3])==(34,cf)), None) for y in YRS]
+        if o != d: rows2.append((sum(v[5] for v in x), f"{o} to {d}", [v[5] for v in x], sum(v[6] for v in x)*1000/sum(v[4] for v in x)))
+for t,lab,v,a in sorted(rows2, reverse=True): P(f"| {lab} | {f(t/3)} | {f(v[0])} | {f(v[1])} | {f(v[2])} | {money(a)} |")
 # ---- trend
 P("\n## TREND (people, IRS)\n")
 for d in DS:
@@ -63,14 +101,14 @@ for d in DS:
     prev = {y: {(x[2],x[3]): x[5] for x in irs[f'{y}|{d}']['named']} for y in YRS}
     for i,x in enumerate(irs[f'2023-24|{d}']['named'][:15],1):
         st,name,sf,cf,n1,n2,agi = x
-        g = gid(sf,cf) or 'G8'
+        g = gid(sf,cf) or 'G1'
         nm = name.replace(' County','') + f", {st}"
         if (sf,cf)==(42,101): nm = 'Philadelphia, PA'
         P(f"| {i} | {nm} | {GNAME[g]} | {f(n1)} | {f(n2)} | {agi/1000:,.1f} | {money(agi*1000/n1)} | {f(prev['2021-22'].get((sf,cf),0)) if prev['2021-22'].get((sf,cf)) else 'not named'} | {f(prev['2022-23'].get((sf,cf),0)) if prev['2022-23'].get((sf,cf)) else 'not named'} |")
     e = irs[f'2023-24|{d}']
     P(f"\nAll movers in: {f(e['total'][0])} returns, {f(e['total'][1])} people, AGI ${e['total'][2]/1000:,.1f}M ({money(e['total'][2]*1000/e['total'][0])} per return). Same-state {f(e['same_state'][1])} people; different state {f(e['diff_state'][1])}; abroad {f(e['foreign'][1]) if e['foreign'][1] else 'suppressed'}.")
 # ---- G8 detail
-P("\n## G8 DETAIL (named out-of-region counties, pooled 3 yrs, people)\n")
+P("\n## GROUP 1 DETAIL (named out-of-region counties, pooled 3 yrs, people)\n")
 for d in DS:
     agg = {}
     for y in YRS:
@@ -97,8 +135,8 @@ for d in DS:
         if isinstance(sb,int):
             g = gid(sb,cb)
             if g: gg[g][0]+=est; gg[g][1]+=moe**2
-    s = sum(v[0] for k,v in gg.items() if k!='G8')
-    gg['G8'] = [inflow - s, None]
+    s = sum(v[0] for k,v in gg.items() if k!='G1')
+    gg['G1'] = [inflow - s, None]
     gg['ALL'] = [inflow, None]
     acsg[d] = gg
 for p,g,n1,agi in rows:

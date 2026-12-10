@@ -2,52 +2,66 @@
 
 Research for Steven Frato, New Jersey real estate agent with Real Broker, LLC, Licensed Real
 Estate Broker. Internal research for planning content, not ad copy. Prepared 2026-12-09 from IRS
-and Census files downloaded that day.
+and Census files downloaded that day. Checked against fresh downloads and corrected 2026-12-10; see
+`01-ORIGINS-REVIEW.md`.
 
 ## The short version
 
-About **57,900 people a year** moved into Burlington, Mercer and Camden counties (IRS, average of
-2021-22, 2022-23 and 2023-24). About 46,700 of them came from outside the three counties.
+About **57,900 people a year** moved into Burlington, Mercer and Camden counties (people on IRS tax
+returns, average of 2021-22, 2022-23 and 2023-24). About 46,700 of them came from outside the three
+counties.
 
-| # | Group | People a year | Share | Goes mostly to | Income (AGI per return) |
-|---:|---|---:|---:|---|---:|
-| 1 | Rest of the US and abroad | 15,216 | 26% | Burlington | $86,125 |
-| 2 | Between the three counties | 11,211 | 19% | Burlington | $75,064 |
-| 3 | North Jersey and NYC area | 8,237 | 14% | Mercer | $92,627 |
-| 4 | Rest of South Jersey | 6,039 | 10% | Camden | $64,666 |
-| 5 | Central Jersey | 5,551 | 10% | Mercer | $111,207 |
-| 6 | Philadelphia | 5,312 | 9% | Camden | $89,300 |
-| 7 | PA suburbs | 3,158 | 5% | spread evenly | $81,357 |
-| 8 | Jersey Shore | 3,022 | 5% | Burlington | $77,373 |
+| # | Group | People a year | Share | Goes mostly to | Average AGI per return | Live in an owned home after moving |
+|---:|---|---:|---:|---|---:|---:|
+| 1 | Rest of the US and abroad | 15,216 | 26% | Burlington | $86,125 | US 42%, abroad 31% |
+| 2 | Between the three counties | 11,211 | 19% | Burlington | $75,064 | 54% |
+| 3 | North Jersey and NYC area | 8,237 | 14% | all three, Mercer slightly | $92,627 | 64% |
+| 4 | Rest of South Jersey | 6,039 | 10% | Camden | $64,666 | 52% |
+| 5 | Central Jersey | 5,551 | 10% | Mercer | $111,207 | 55% |
+| 6 | Philadelphia | 5,312 | 9% | Camden | $89,300 | 71% |
+| 7 | PA suburbs | 3,158 | 5% | all three, Burlington slightly | $81,357 | 61% |
+| 8 | Jersey Shore | 3,022 | 5% | Burlington | $77,373 | 45% |
+
+People and AGI are IRS. The owned-home column is Census, 2020-2024, with margins of 6 to 13 points
+(see [Owners or renters](#owners-or-renters-group-by-group)). Groups 5 and 6 are nearly tied, and so
+are 7 and 8; the order can flip from year to year.
 
 What stands out:
 
+- **Group 1 is not one audience.** Two thirds of it (10,080 of 15,216 people a year) comes from
+  places IRS does not name, because each sends too few people. About half of those came from the
+  South. Only 4,532 a year come from named counties.
+- **Philadelphia movers are the most likely to live in an owned home** (71%). Among households, 58% of
+  those arriving from Philadelphia own, about the same as the PA suburbs (56%) and North Jersey and NYC
+  (55%). Households from the rest of the US (27%) and from the rest of South Jersey into Camden (28%)
+  mostly rent.
 - **Each county has its own feeder.** Burlington draws from Camden, Mercer, Philadelphia and
   Ocean. Mercer draws from Middlesex, North Jersey and New York City. Camden draws from Burlington,
   Gloucester and Philadelphia.
 - **The single biggest flows are short hops.** Camden to Burlington (3,697 people in 2023-24),
   Burlington to Camden (3,504), Gloucester to Camden (3,060), Middlesex to Mercer (2,810).
-- **Philadelphia is the biggest out-of-state source, but it is shrinking.** Philadelphia movers
-  fell 24% into Burlington and 27% into Camden from 2021-22 to 2023-24. Those still coming to
-  Burlington earn more than the average mover ($116,609 per return in 2023-24).
-- **Mercer gets the highest-income movers.** Central Jersey movers into Mercer average $126,105
-  per return; North Jersey and NYC movers into Mercer average $124,319. Hudson County ($164,294)
-  and Manhattan ($199,422) movers top the list.
-- **Rest of South Jersey into Camden is the lowest-income group** ($60,299 per return).
-- **Burlington has a military pipeline.** It gets about 317 people a year from overseas military
-  addresses (APO/FPO), plus people from Honolulu, San Diego, San Antonio (Bexar) and Colorado
-  Springs (El Paso, CO).
-- **Movers from another state are more likely to land in an owned home than movers from abroad.**
-  62% of out-of-state movers into Burlington live in an owned home. For movers from abroad it is
-  33% to 40%.
-- **The Jersey Shore is the only group growing into Burlington** (+3%). Total inflow fell 7% in
-  Burlington and 8% in Camden, and held flat in Mercer.
+- **North Jersey and New York are about equal.** Group 3 is 4,403 people a year from North Jersey
+  and 3,834 from the New York side (3,294 of them from the five boroughs).
+- **Philadelphia is the biggest out-of-state county, and its pandemic surge is over.** 4,548 people
+  came in 2018-19, 6,048 in 2020-21 and 4,545 in 2023-24.
+- **Mercer gets the highest-income movers.** In 2023-24 they averaged about $100,000 per return,
+  against $83,000 in Burlington and $73,000 in Camden. Hudson County movers into Mercer averaged
+  $155,000 to $165,000 in all three years.
+- **Rest of South Jersey into Camden has the lowest average income** ($60,299 per return).
+- **Burlington has a military audience.** About 317 people a year file from overseas military
+  addresses (APO/FPO). Separately, Census finds that 18% (± 5) of
+  adults moving into Burlington from the rest of the US are on active duty, against 1% of adults from
+  groups 2 to 8.
+- **Total inflow is back to its pre-pandemic level.** Burlington: 21,845 people in 2018-19 and 21,783
+  in 2023-24. Mercer: 15,079 and 14,836. Camden: 20,293 and 19,808.
+- **More people come to Burlington from the Shore, North Jersey, New York and Central Jersey than
+  before the pandemic.** Fewer come from Camden and Mercer counties.
 
 ## Mover groups ranked by size
 
 People a year, IRS, average of 2021-22 to 2023-24. "Share" is the share of all people moving into
-the three counties. "People per return" is a household-size hint: higher means more children or
-larger households.
+the three counties. "People per return" counts everyone on the tax return: higher can mean children, a
+spouse or another dependent.
 
 | Rank | Group | Into Burlington | Into Mercer | Into Camden | All three | Share of all inflow | Favours | AGI per return | People per return |
 |---:|---|---:|---:|---:|---:|---:|---|---:|---:|
@@ -62,10 +76,56 @@ larger households.
 | – | Other NJ counties, too small to name | | | | 182 | 0% | | | |
 | | **All movers in** | **22,541** | **14,694** | **20,693** | **57,928** | 100% | | $84,144 | 1.68 |
 
+### What is inside group 1 (Rest of the US and abroad)
+
+People a year. The military line is separate so it can be used on its own.
+
+| Part | Into Burlington | Into Mercer | Into Camden | All three | Share of group 1 | AGI per return |
+|---|---:|---:|---:|---:|---:|---:|
+| Origin not named by IRS ("other flows") | 4,341 | 2,776 | 2,963 | 10,080 | 66% | $74,949 |
+| Named counties | 1,752 | 1,507 | 1,273 | 4,532 | 30% | $94,448 |
+| Military mail addresses (APO/FPO) | 317 | 0 | 17 | 334 | 2% | $67,789 |
+| Other overseas and Puerto Rico | 58 | 137 | 81 | 276 | 2% | $117,963 |
+
+IRS gives only a region for the unnamed 10,080: South 5,089, Northeast 2,078, West 1,480, Midwest
+1,433. IRS counts Delaware, Maryland, Virginia and Florida as South. The four parts differ from
+15,216 by about 6 because IRS rounds its data.
+
+The biggest named states are Florida (964 a year), California (731) and Delaware (422). DC, Maryland
+and Virginia together send 621. These are floors: more people from the same states sit in the
+unnamed line. None is as big as the smallest named group.
+
+### North Jersey and New York inside group 3
+
+People a year.
+
+| Part | Into Burlington | Into Mercer | Into Camden | All three | Share of group 3 | AGI per return |
+|---|---:|---:|---:|---:|---:|---:|
+| North Jersey | 1,628 | 1,628 | 1,147 | 4,403 | 53% | $89,806 |
+| New York, total | 1,179 | 1,445 | 1,210 | 3,834 | 47% | $95,832 |
+| – New York City (five boroughs) | 1,023 | 1,251 | 1,020 | 3,294 | 40% | $98,118 |
+| – Long Island and Westchester | 156 | 194 | 190 | 540 | 7% | $82,802 |
+
+### Group 2 by direction
+
+People a year, three-year average, then each year.
+
+| Move | People a year | 2021-22 | 2022-23 | 2023-24 | AGI per return |
+|---|---:|---:|---:|---:|---:|
+| Camden to Burlington | 3,749 | 3,829 | 3,721 | 3,697 | $83,758 |
+| Burlington to Camden | 3,603 | 3,828 | 3,477 | 3,504 | $71,507 |
+| Mercer to Burlington | 2,233 | 2,401 | 2,213 | 2,085 | $72,053 |
+| Burlington to Mercer | 1,066 | 1,108 | 1,049 | 1,042 | $67,513 |
+| Mercer to Camden | 354 | 362 | 330 | 371 | $69,432 |
+| Camden to Mercer | 205 | 169 | 235 | 212 | $66,170 |
+
 ### Income by group and destination
 
 AGI per return, all three IRS years pooled. The same group can look very different depending on
-where it lands.
+where it lands. These are averages, so a few very high earners can move them. Mercer's 2021-22 figure
+was unusually high ($120,760 for all movers, then about $100,000 in each later year). Without that
+year, Central Jersey into Mercer is about $109,600, North Jersey and NYC into Mercer about $121,800, and
+Central Jersey overall about $101,000.
 
 | Group | Burlington | Mercer | Camden |
 |---|---:|---:|---:|
@@ -81,20 +141,23 @@ where it lands.
 
 ### Each group in one line
 
-| # | Group | Who and where | Age and home signal | Buyers or renters? |
+| # | Group | Who and where | Age signal (Census) | Owners or renters? (Census, households) |
 |---:|---|---|---|---|
-| 1 | Rest of the US and abroad | Scattered. No single county sends more than about 170 people a year. The exception is APO/FPO military addresses into Burlington (about 317 a year), which along with military-base areas mark a military pipeline. Mercer's share comes from job centres (Los Angeles, Boston area, Chicago, Bay Area, DC) and earns $106,613 per return. Camden's leans to Delaware and Florida. | Out-of-state movers: 25-34 is the largest age band in Burlington and Camden (28% to 29%); in Mercer it is 18-24. Movers from abroad earn the least. | Out-of-state: about half to 62% in owned homes (lower in Mercer). Abroad: mostly renters. |
-| 2 | Between the three counties | Camden to Burlington is the biggest single flow in the study. Burlington to Camden is close behind. | In-state movers peak at age 25-34 (27% to 31% in Burlington and Camden). | Mixed. 57% in owned homes in Burlington, 52% in Camden, 47% in Mercer. |
-| 3 | North Jersey and NYC area | Brooklyn, Essex, Hudson, Union, Queens and Manhattan. Into Mercer they earn far more ($124,319) than into Camden ($68,010). Larger households (1.80 people per return). | Into Mercer, many are 18-24 (students and first jobs). | Into Mercer, lean renters. Into Burlington, closer to half owners. |
-| 4 | Rest of South Jersey | Gloucester to Camden dominates (3,060 people in 2023-24). Atlantic and Cumberland add more. | Same in-state pattern: peak at 25-34. | Mixed, lean renters given the lowest income of any group ($60,299 into Camden). |
-| 5 | Central Jersey | Middlesex to Mercer is the biggest flow into Mercer (2,810). Somerset and Hunterdon add high earners. | Larger households (1.80 people per return). | Highest income of all groups ($126,105 into Mercer). Best-placed group to buy. |
-| 6 | Philadelphia | Two thirds go to Camden. Fewer go to Burlington, but they earn more there ($96,620; $116,609 in 2023-24). | Out-of-state movers: about 3 in 10 are 25-34; in Camden, 20% are 35-44. | Lean buyers: 62% of out-of-state movers into Burlington and 54% into Camden live in owned homes. |
-| 7 | PA suburbs | Bucks is the main source, and the third-biggest source for Mercer (741). Montgomery movers earn the most ($106,399 to $116,223 per return in 2023-24). | Small households (1.58 people per return). | Lean buyers (same out-of-state signal as Philadelphia). |
-| 8 | Jersey Shore | Ocean to Burlington (1,203) is the core. Monmouth splits between Burlington and Mercer. | Small households (1.61 people per return). | Mixed. In-state movers into Burlington: 57% in owned homes. |
+| 1 | Rest of the US and abroad | Two thirds have no named origin. No named county sends more than about 170 people a year to any one of the three. Mercer's named places are mostly Los Angeles, the Boston area, Chicago and the Bay Area. Camden's lean to Delaware and Florida. Military: see the split above. | Into Mercer, 38% of those from the rest of the US are 18-24. | Mostly renters. 27% of households from the US own, 20% from abroad. |
+| 2 | Between the three counties | Camden to Burlington is the biggest single flow in the study. Burlington to Camden is close behind. | 30% are 25-34. | Half and half. 50% of households own. |
+| 3 | North Jersey and NYC area | Essex, Brooklyn, Hudson, Union and Queens send the most. Hudson and Manhattan lean to Mercer and earn the most; the others spread across all three counties. Into Mercer they average far more ($124,319) than into Camden ($68,010). | Spread across ages. Into Mercer, 28% are 18-24. | A bit over half own: 55% of households, 54% into Mercer. |
+| 4 | Rest of South Jersey | Gloucester to Camden dominates (3,060 people in 2023-24). Atlantic and Cumberland add more. | 30% are 25-34. | Mostly renters into Camden (28% own). Into Burlington 56% own, but the sample is small. |
+| 5 | Central Jersey | Middlesex to Mercer is the biggest flow into Mercer (2,810). Somerset has the highest income. | Spread across ages. Into Mercer, 23% are 18-24. | About half own (48% of households), despite the highest AGI. |
+| 6 | Philadelphia | Two thirds go to Camden, a third to Burlington. | 34% are 25-34 and 28% are 35-44. Few are 18-24. | Lean owners. 58% of households own. |
+| 7 | PA suburbs | Bucks is the main source, and the third-biggest source for Mercer (741). | About a quarter are 25-34. | Lean owners into Burlington (73% of households). Too few records elsewhere. |
+| 8 | Jersey Shore | Ocean to Burlington (1,203) is the core. Monmouth splits between Burlington and Mercer. | 41% are 18-24, mostly college moves into Mercer. | Unclear. 27% own, but only 41 households were sampled. |
 
 ## Top 15 origin counties per destination (IRS 2023-24)
 
-AGI is in millions of dollars. "Not named" means IRS did not publish that pair that year.
+AGI is in millions of dollars. One year's AGI per return can jump on a few high earners when there
+are only a few hundred returns. Two examples: Philadelphia to Burlington went $93,200, $82,700,
+$116,609 over the three years, and Manhattan to Mercer went $358,400, $293,500, $199,422. Don't quote
+a single year's figure.
 
 ### Into Burlington County
 
@@ -168,6 +231,9 @@ return). From elsewhere in NJ 10,650 people; from another state 9,058; from abro
 
 ## Trend across the three IRS years (people)
 
+2021-22 came just after the pandemic peak (2020-21), so most drops below are a return to normal. All
+three counties are within 3% of their 2018-19 totals.
+
 ### Burlington
 
 | Group | 2021-22 | 2022-23 | 2023-24 | Change, first to last year |
@@ -195,6 +261,9 @@ return). From elsewhere in NJ 10,650 people; from another state 9,058; from abro
 | PA suburbs | 910 | 901 | 945 | +4% |
 | Jersey Shore | 985 | 844 | 866 | -12% |
 | **All movers in** | **14,847** | **14,399** | **14,836** | **0%** |
+
+IRS left Mercer's movers from abroad out of 2021-22 but counted them later (198, then 213). Leaving
+them out of every year, "Rest of the US and abroad" is up 2%, not 7%, and the total is down 2%.
 
 ### Camden
 
@@ -229,11 +298,10 @@ average from above.
 | Jersey Shore | 1,821 ± 448 | 1,709 | 1,436 ± 336 | 898 | 635 ± 240 | 415 |
 | **All from another county, state or abroad** | **28,701** | **22,541** | **26,101** | **14,694** | **26,265** | **20,693** |
 
-The two sources agree on the main story. Each county's top two named groups are the same in both
-(Mercer's two swap places). Philadelphia matches within the margin of error in all three counties,
-and the PA suburbs come close. Census counts run higher overall, most
-of all in Mercer, where many movers are students. Census also puts more people in "Rest of South
-Jersey" into Burlington (mostly Gloucester: 1,808 a year).
+Both sources give each county the same top two named groups (Mercer's two swap places), and
+Philadelphia matches within the margin of error in all three counties. The sizes often differ: in 11
+of the 21 named cells the IRS figure is inside the Census margin, in 10 it is not. The gap is widest
+in Mercer, where Census counts college students and IRS mostly doesn't. The years differ too.
 
 ### Origin states and abroad (ACS 2018-2022)
 
@@ -307,7 +375,10 @@ Abroad by region: Asia 874 ± 492; Caribbean 610 ± 321; Canada and other Northe
 People who moved into each county in the past year, by where they lived a year before. "Same
 house" is everyone who did not move, for comparison. Age shares are of all people in the row.
 Median income is per person with income (age 15+). "Income $75k+" is the share of people 15+ who
-earned $75,000 or more. "Live in an owned home" is the share living in an owner-occupied home.
+earned $75,000 or more. "Live in an owned home" is the
+share of people in households who live in an owner-occupied home, whether or not they own it. It
+leaves out people in dorms, prisons, nursing homes and barracks (about 29% of Mercer's in-state movers,
+25% of its out-of-state movers and 14% of Burlington's in-state movers).
 
 ### Burlington
 
@@ -336,55 +407,94 @@ earned $75,000 or more. "Live in an owned home" is the share living in an owner-
 | Another state | 10,546 | 1,497 | 18% | 15% | 28% | 20% | 6% | 5% | 7% | $50,444 | 29% | 54% |
 | Abroad | 3,059 | 736 | 21% | 15% | 31% | 10% | 11% | 7% | 5% | $15,750 | 4% | 35% |
 
+Margins for the "live in an owned home" column (90%, ± points):
+
+| County | Another NJ county | Another state | Abroad |
+|---|---:|---:|---:|
+| Burlington | 57% ± 5 | 62% ± 9 | 40% ± 11 |
+| Mercer | 47% ± 7 | 40% ± 5 | 33% ± 4 |
+| Camden | 52% ± 5 | 54% ± 11 | 35% ± 11 |
+
+(Camden "abroad" uses the microdata margin, because the standard formula gives an unrealistic ± 1.)
+
 What this says:
 
-- **Movers are young.** In Burlington and Camden, 25-34 is the biggest age band among movers. People
-  65+ are rare (5% to 9% of movers, against 17% to 20% of people who stayed put).
-- **Mercer movers skew 18-24** (31% to 34%). That is the college pull of Princeton, TCNJ and
-  Rider. It also explains Mercer's lower owner share and lower median income for movers.
-- **Burlington movers are the most likely to own.** 62% of its out-of-state movers and 57% of its
-  in-state movers live in an owned home. Burlington's out-of-state movers also have the highest
-  income of any mover row ($53,890 median; 33% earn $75,000+).
-- **Camden's out-of-state movers include more people aged 35-44** (20%) than any other mover row.
-- **Movers from abroad mostly rent** (33% to 40% in owned homes) and have the lowest incomes.
+- **Movers are young.** Among movers into Burlington and Camden from NJ and other states, 25-34 is the
+  biggest age band. Only 5% to 9% of movers are 65+, against 17% to 20% of people who stayed put.
+- **Mercer movers skew 18-24** (31% to 34% of those from NJ and other states). About two thirds of
+  those live in college housing. That pulls down Mercer's median income for movers. It does not
+  explain the owner share, which leaves dorms out.
+- **Burlington and Camden movers look alike on owning and income.** The gaps between them are inside
+  the margins. Mercer's out-of-state movers are lower than Burlington's on both.
+- **In Burlington and Camden, movers from another state are more likely to live in an owned home than
+  movers from abroad.** In Mercer the gap is small.
+- **About 1 in 8 in-state movers into Burlington live in institutions** (12% ± 2), such as prisons
+  and nursing homes. They are not a housing audience.
 
-### Buyers or renters, group by group
+### Owners or renters, group by group
 
-| Group | Best signal | Call |
-|---|---|---|
-| Central Jersey | Highest AGI ($111,207; $126,105 into Mercer), larger households | Most likely buyers |
-| Philadelphia | Out-of-state movers 54% to 62% in owned homes; AGI above average into Burlington | Lean buyers, strongest in Burlington |
-| PA suburbs | Same out-of-state signal; average AGI | Lean buyers |
-| Jersey Shore | In-state movers into Burlington 57% in owned homes; small households | Mixed, lean buyers |
-| Between the three counties | In-state owner share 47% to 57% | Mixed |
-| North Jersey and NYC area | High AGI into Mercer, but Mercer movers 40% to 47% in owned homes and many 18-24 | Mixed: buyers into Burlington, more renters into Mercer |
-| Rest of South Jersey | Lowest AGI ($64,666); Camden in-state owner share 52% | Mixed, lean renters |
-| Rest of the US and abroad | Abroad 33% to 40% in owned homes | Lean renters, except Mercer's high-income job movers |
+From Census individual records (ACS microdata, 2020-2024), which do show where each person came from.
+"Households that own" counts only the person who heads the household, so it leaves out people who moved
+in with a parent or partner. It is the closest thing to "buyers" here, but it still counts people who
+inherited a home or moved back into one. These years include 2020-21, when mortgage rates were near
+3%, so owning may be lower today. Margins are 90%.
+
+| # | Group | Live in an owned home | Households that own | Households sampled | Call |
+|---:|---|---:|---:|---:|---|
+| 1 | Rest of the US | 42% ± 6 | 27% ± 6 | 233 | Mostly renters |
+| 1 | Abroad and Puerto Rico | 31% ± 7 | 20% ± 9 | 94 | Mostly renters |
+| 2 | Between the three counties | 54% ± 7 | 50% ± 8 | 192 | Half and half |
+| 3 | North Jersey and NYC area | 64% ± 6 | 55% ± 9 | 126 | A bit over half own |
+| 3 | – North Jersey | 62% ± 8 | 58% ± 12 | 71 | |
+| 3 | – NYC area | 65% ± 9 | 51% ± 14 | 55 | |
+| 4 | Rest of South Jersey | 52% ± 9 | 36% ± 9 | 113 | Renters into Camden |
+| 5 | Central Jersey | 55% ± 9 | 48% ± 10 | 89 | Half and half |
+| 6 | Philadelphia | 71% ± 7 | 58% ± 9 | 107 | Lean owners |
+| 7 | PA suburbs | 61% ± 12 | 56% ± 13 | 61 | Lean owners into Burlington |
+| 8 | Jersey Shore | 45% ± 13 | 27% ± 11 | 41 | Unclear, too few records |
+
+Households that own, where the sample is big enough to show (30 or more households):
+
+| Group | Burlington | Mercer | Camden |
+|---|---:|---:|---:|
+| Rest of the US | 32% ± 11 | 15% ± 7 | 31% ± 10 |
+| Between the three counties | 43% ± 12 | – | 57% ± 10 |
+| North Jersey and NYC area | 61% ± 14 | 54% ± 15 | 47% ± 18 |
+| Rest of South Jersey | 56% ± 22 | – | 28% ± 10 |
+| Central Jersey | – | 48% ± 12 | – |
+| Philadelphia | 57% ± 21 | – | 60% ± 13 |
+| PA suburbs | 73% ± 15 | – | – |
+
+The top five groups' household shares (48% to 58%) are too close to rank. What is clear: they are well
+above the rest of the US, abroad, and South Jersey into Camden. High AGI does not mean more owners:
+Central Jersey has the highest average AGI and sits in the middle.
 
 ## Group definitions
 
-Counties by FIPS code. Every county not listed in groups 1-7 falls into group 8.
+Counties by FIPS code. Every county not listed in groups 2-8 falls into group 1.
 
 | # | Group | Exact counties |
 |---:|---|---|
-| 1 | Between the three counties | Burlington, Camden and Mercer, NJ. For each county this means the other two. |
-| 2 | Rest of South Jersey | Gloucester, Atlantic, Cumberland, Salem and Cape May, NJ |
-| 3 | Philadelphia | Philadelphia County, PA |
-| 4 | PA suburbs | Bucks, Montgomery, Delaware and Chester, PA |
+| 1 | Rest of the US and abroad | Everything not listed in groups 2-8: every other US county (including the rest of PA and NY, Delaware and Florida), IRS "other flows, different state" (county pairs too small to publish), Puerto Rico, overseas addresses and APO/FPO military addresses |
+| 2 | Between the three counties | Burlington, Camden and Mercer, NJ. For each county this means the other two. |
+| 3 | North Jersey and NYC area | NJ: Essex, Hudson, Union, Bergen, Passaic, Morris, Sussex and Warren. NY: Kings (Brooklyn), Queens, Bronx, New York (Manhattan), Richmond (Staten Island), Nassau, Suffolk, Westchester and Rockland |
+| 4 | Rest of South Jersey | Gloucester, Atlantic, Cumberland, Salem and Cape May, NJ |
 | 5 | Central Jersey | Middlesex, Somerset and Hunterdon, NJ |
-| 6 | Jersey Shore | Ocean and Monmouth, NJ |
-| 7 | North Jersey and NYC area | NJ: Essex, Hudson, Union, Bergen, Passaic, Morris, Sussex and Warren. NY: Kings (Brooklyn), Queens, Bronx, New York (Manhattan), Richmond (Staten Island), Nassau, Suffolk, Westchester and Rockland |
-| 8 | Rest of the US and abroad | Everything else: every other US county (including the rest of PA and NY, Delaware and Florida), IRS "other flows" (county pairs too small to publish), Puerto Rico, overseas addresses and APO/FPO military addresses |
+| 6 | Philadelphia | Philadelphia County, PA |
+| 7 | PA suburbs | Bucks, Montgomery, Delaware and Chester, PA |
+| 8 | Jersey Shore | Ocean and Monmouth, NJ |
 | – | Other NJ counties, too small to name | IRS "other flows, same state": NJ county pairs too small to publish. Not ranked. |
 
-Why these groups. They follow the data. Short hops between Steven's three counties are the biggest
-named flows, so they get their own group. Atlantic and Cape May go with South Jersey because their
-movers go to Camden like Gloucester's do. Ocean and Monmouth movers lean to Burlington, with lower incomes
-and smaller households than Middlesex and Somerset, so the Shore is kept apart from Central Jersey.
-North Jersey and New York City share household size (1.8 people per return) and both lean toward
-Mercer, so they form one group.
+Why these groups. Short hops between Steven's three counties are the biggest named flows, so they get
+their own group. Atlantic goes with South Jersey because most of its movers go to Camden, like
+Gloucester's. Cape May is there for location; it sends too few people to tell (303 a year, split between
+Camden and Burlington). The Shore is kept apart from Central Jersey because its movers average lower AGI
+and fewer go to Mercer. Ocean leans clearly to Burlington (65%); Monmouth splits evenly between
+Burlington (527) and Mercer (509). North Jersey and New York City share one group because both spread
+across all three counties, with Hudson and Manhattan leaning to Mercer. New Castle County, DE (328 a
+year) sends more people than Chester, PA and could be moved to group 7 without changing any ranking.
 
-Largest named places inside group 8 (people, three IRS years added together):
+Largest named places inside group 1 (people, three IRS years added together):
 
 - **Burlington:** New Castle, DE 332; Los Angeles, CA 269; San Diego, CA 239; Honolulu, HI 232;
   Fairfax, VA 220; Bexar (San Antonio), TX 213; Hillsborough, FL 201; Maricopa, AZ 196; Clark, NV
@@ -401,7 +511,7 @@ Largest named places inside group 8 (people, three IRS years added together):
 
 ## Sources
 
-All files downloaded 2026-12-09 and kept outside the repo (in `/tmp`).
+All files downloaded 2026-12-09 and 2026-12-10 and kept outside the repo (in `/tmp`).
 
 | Source | Years | Used for | Link |
 |---|---|---|---|
@@ -409,10 +519,13 @@ All files downloaded 2026-12-09 and kept outside the repo (in `/tmp`).
 | Census ACS county-to-county migration flows | 2016-2020 (the latest county-to-county release on census.gov) | Cross-check by group | [CtyxCty_US.txt](https://www2.census.gov/programs-surveys/demo/tables/geographic-mobility/2020/county-to-county-migration-2016-2020/county-to-county-migration-flows/CtyxCty_US.txt) |
 | Census ACS state-to-county migration flows | 2018-2022 | Origin states and abroad | [StxCty_US_ACS_2018-2022.txt](https://www2.census.gov/programs-surveys/demo/tables/geographic-mobility/2022/state-to-county-migration-2018-2022/state-to-county-migration-flows/StxCty_US_ACS_2018-2022.txt) |
 | Census ACS 5-year detailed tables B07001 (age), B07010 (income bands), B07011 (median income), B07013 (tenure) | 2020-2024 | Mover profiles | [Table-based summary file](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/), e.g. `acsdt5y2024-b07001.dat` |
+| Census ACS microdata (PUMS), New Jersey people and households | 2020-2024 | Owners or renters and age by group | [csv_pnj.zip and csv_hnj.zip](https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/) |
 
 How the numbers were made: the scripts in `scripts/` read the downloaded files and print every
 table above. Run `python3 -I scripts/compute.py <irs_dir> <acs_dir> out.json` then
-`python3 -I scripts/render.py out.json tables.md`. The ACS summary files hold the same figures as
+`python3 -I scripts/render.py out.json tables.md`. The owner and age figures by group come from
+`scripts/pums_groups.py` (usage is at the top of the file). Pre-pandemic counts are from the IRS 2018-19
+to 2020-21 inflow files at the same link. The ACS summary files hold the same figures as
 data.census.gov; the Census API now requires a key, so the files were used instead.
 
 ## Limits
@@ -424,17 +537,19 @@ data.census.gov; the Census API now requires a key, so the files were used inste
   that year's dollars. AGI is per return (a household proxy), while ACS income is per person. Do
   not compare the two directly.
 - **Small flows are hidden.** IRS does not name a county pair with fewer than 20 returns. Those
-  people sit in "other flows" and land in group 8 (or the small NJ line). IRS also adds small
+  people sit in "other flows" and land in group 1 (or the small NJ line). IRS also adds small
   noise, so sums can differ from published totals by a few people. The abroad figure for Mercer in
-  2021-22 was not published.
+  2021-22 was not published, so it is missing from that year's total.
 - **The Census flows are older.** County-to-county flows end in 2020 and the state-to-county
   flows end in 2022. Both are estimates with the margins shown; small rows (most "abroad" regions,
   Puerto Rico, Georgia into Camden) are too uncertain to lean on.
-- **Age, income and tenure are by distance, not by origin.** ACS gives them for "another NJ
-  county", "another state" and "abroad", not for Philadelphia or Ocean County alone. The buyer or
-  renter call for each group is an inference from those rows plus IRS income. "Live in an owned
-  home" also counts people living in a home someone else in the household owns.
-- **The military link is inferred.** IRS only shows APO/FPO addresses and origin counties with
-  large bases. It does not say who serves.
-- **Use the profiles for content topics, not ad targeting.** Housing ads on Meta and Google cannot
-  target by age, income or ZIP, and fair housing rules apply to every ad.
+- **Owner and age figures by group are small samples.** Most county-level cells rest on 30 to 90
+  households, so margins are wide. The records name origins only down to Census migration areas, which
+  match these groups except for Rockland, NY (it falls into "Rest of the US").
+- **Nothing here counts home purchases.** IRS counts people on tax returns. Census counts who lives in
+  an owned home after moving.
+- **The military figures are two different counts.** APO/FPO (317 a year into Burlington) is people whose
+  last tax return had a military mail address. The active-duty share (18%) is a Census sample. Don't add
+  them.
+- **Use the profiles for content topics, not ad targeting.** Meta and Google restrict targeting on
+  housing ads. Never pick, skip or word a topic because of age, family or country of origin.

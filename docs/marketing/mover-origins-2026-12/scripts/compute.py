@@ -16,6 +16,7 @@ for (y, d), rows in data.items():
         elif r['sf'] <= 56 and not (r['sf']==NJ and r['cf']==FIPS[d]):
             named.append(r)
         elif r['sf'] == 58: tot['ss_other'] = r
+        elif r['sf'] == 59: tot.setdefault('ds_other', []).append(r)
         elif r['sf'] == 57: tot.setdefault('foreign_parts', []).append(r)
     total = tot[(96,0)]
     groups = {k:[0,0,0] for k,_,_ in G}
@@ -29,13 +30,14 @@ for (y, d), rows in data.items():
     ss_sum = sum(r['n2'] for r in ss_named) + sso['n2']
     if ss_sum != tot[(97,1)]['n2']: print('same-state recon diff', y, d, ss_sum - tot[(97,1)]['n2'])
     gsum = [sum(v[i] for v in groups.values()) + [sso['n1'],sso['n2'],sso['agi']][i] for i in range(3)]
-    groups['G8'] = [total['n1']-gsum[0], total['n2']-gsum[1], total['agi']-gsum[2]]
+    groups['G1'] = [total['n1']-gsum[0], total['n2']-gsum[1], total['agi']-gsum[2]]
     groups['NJ_small'] = [sso['n1'], sso['n2'], sso['agi']]
     fr = tot.get((98,0), {'n1':None,'n2':None,'agi':None})
     res['irs'][f'{y}|{d}'] = dict(
         total=[total['n1'],total['n2'],total['agi']], same_state=[tot[(97,1)][k] for k in ('n1','n2','agi')],
         diff_state=[tot[(97,3)][k] for k in ('n1','n2','agi')], foreign=[fr['n1'],fr['n2'],fr['agi']],
         foreign_parts=[(r['name'], r['n1'], r['n2'], r['agi']) for r in tot.get('foreign_parts', [])],
+        ds_other=[(r['cf'], r['name'], r['n1'], r['n2'], r['agi']) for r in tot.get('ds_other', [])],
         groups=groups,
         named=sorted([(r['st'], r['name'], r['sf'], r['cf'], r['n1'], r['n2'], r['agi']) for r in named], key=lambda x:-x[5]))
 # ---------- ACS county-to-county 2016-2020 ----------
