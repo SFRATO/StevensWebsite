@@ -119,7 +119,7 @@ Idea: You can't keep your 3% rate when you sell, but an FHA or VA buyer can take
 
 ### On screen
 - 0.0s | Context | Got a 3% FHA or VA loan?
-- 1.5s | Lean | You can't take it with you.
+- 1.5s | Lean | Your next house won't get it.
 - 3.2s | Snapback | Don't give it away free 👇
 
 ### B-roll
@@ -149,7 +149,7 @@ Comment "SELL" for my seller's checklist!
 4. 1% of $100,000 is $1,000 a year in interest; the $200,000 and $400,000 are an example, worded as "if" | our math | Dec 11, 2026
 
 ### Hook notes
-Formula #14 The Callout, score 59. Naming FHA and VA in card 1 keeps owners with regular loans from feeling tricked; it also shrinks the audience. Replaces "Your BUYER might get it" (67). Also tried: "Got a 3% FHA or VA mortgage? You'd hate to give that up. You'd be selling two things." (56); "Won't sell because of your 3% mortgage? Go find your statement. Look for FHA or VA." (67, but it reads like homework).
+Formula #14 The Callout, score 59.4. Card 2 was "You can't take it with you." (59.4); changed in D because three leans in the set opened "You can't" (L4, N4, O4). Naming FHA and VA in card 1 keeps owners with regular loans from feeling tricked; it also shrinks the audience. Replaces "Your BUYER might get it" (67). Also tried: "Got a 3% FHA or VA mortgage? You'd hate to give that up. You'd be selling two things." (56); "Won't sell because of your 3% mortgage? Go find your statement. Look for FHA or VA." (67, but it reads like homework).
 
 ## P1 | Philadelphia | Pain point | BUY
 Answers: "I didn't really want to be in a rowhouse with no backyard for my dog."

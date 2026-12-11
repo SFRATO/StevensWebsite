@@ -116,7 +116,7 @@ Answers: Is it really that different down there?
 Idea: Everybody jokes about Taylor ham. The real difference is who doesn't show up when you buy a house.
 
 ### On screen
-- 0.0s | Context | Leaving North Jersey for South Jersey?
+- 0.0s | Context | North Jersey to South Jersey?
 - 1.5s | Lean | You can't say Taylor ham.
 - 3.2s | Snapback | Buyers here often skip someone expensive 👇
 
@@ -149,7 +149,7 @@ Comment "BUY" for my first time home buyer checklist!
 6. Point 5 is a joke, no source needed | n/a | n/a
 
 ### Hook notes
-Formula #14 The Callout, score 54.4. Also tried: "Leaving North Jersey for South Jersey? / You'll survive calling it pork roll. / Then somebody's missing at your closing" (#14 The Callout, 40.6; a first-time buyer doesn't know who's supposed to be there); "Leaving North Jersey for South Jersey? / You'll never stop saying Taylor ham. / The feds settled that in 1906" (the first version, 52.2; funny, but nobody calls an agent about ham).
+Formula #14 The Callout, score 63.7. Card 1 was "Leaving North Jersey for South Jersey?" (54.4); changed in D because five hooks in the set opened "Leaving". Also tried: "Leaving North Jersey for South Jersey? / You'll survive calling it pork roll. / Then somebody's missing at your closing" (#14 The Callout, 40.6; a first-time buyer doesn't know who's supposed to be there); "Leaving North Jersey for South Jersey? / You'll never stop saying Taylor ham. / The feds settled that in 1906" (the first version, 52.2; funny, but nobody calls an agent about ham).
 
 ## Y1 | New York | Pain point | BUY
 Answers: "The only thing I am concerned about is the commute to NYC."
@@ -275,8 +275,8 @@ Answers: Do I need a car?
 Idea: Almost everywhere, yes. If you can walk to one of these trains, maybe not.
 
 ### On screen
-- 0.0s | Context | Leaving New York for Jersey, no car?
-- 1.5s | Lean | Everyone says you'll need one.
+- 0.0s | Context | No car, and moving to Jersey?
+- 1.5s | Lean | Now you'll have to buy one.
 - 3.2s | Snapback | Not near these train stops 👇
 
 ### B-roll
@@ -308,4 +308,4 @@ Comment "BUY" for my first time home buyer checklist!
 6. Only a station attendant can pump gas in New Jersey | https://nj.gov/labor/safetyandhealth/resources-support/laws-regulations/gasact.shtml | Opened Dec 11, 2026
 
 ### Hook notes
-Formula #12 The Objection, score 61.6. Also tried: "Leaving New York for Jersey, no car? / Everyone says you'll need one. / Everyone forgot these train towns" (#20 Permission, 58.0; never says you can skip the car); "Leaving New York for Jersey, no car? / Everyone says you'll need one. / In these three towns, everyone's wrong" (the first version, 55.8; it isn't only three towns).
+Formula #12 The Objection, score 65.2. Cards 1 and 2 were "Leaving New York for Jersey, no car? / Everyone says you'll need one." (61.6); changed in D because O3 has the same shape ("Everybody says you're too late. / Ten towns disagree") and five hooks opened "Leaving". Also tried: "Leaving New York for Jersey, no car? / Everyone says you'll need one. / Everyone forgot these train towns" (#20 Permission, 58.0; never says you can skip the car); "Leaving New York for Jersey, no car? / Everyone says you'll need one. / In these three towns, everyone's wrong" (the first version, 55.8; it isn't only three towns).

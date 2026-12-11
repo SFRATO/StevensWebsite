@@ -1,0 +1,46 @@
+@font-face { font-family: 'Inter'; src: url('file:///Users/stevie/Documents/GitHub/Steven-Website/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Montserrat'; src: url('file:///Users/stevie/Documents/GitHub/Steven-Website/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@page { size: Letter; margin: 0; }
+:root { --navy:#0B1F3A; --blue:#1F5FD6; --cloud:#F4F6FA; --text:#22303f; --muted:#5B6676; --line:#dbe1ea; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 11pt/1.45 'Inter', 'Apple Color Emoji', sans-serif; color: var(--text); text-wrap: pretty; }
+b { color: var(--navy); font-weight: 600; }
+.page { position: relative; width: 8.5in; height: 11in; padding: .55in .75in .7in; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.pg { position: absolute; left: .75in; right: .75in; bottom: .35in; display: flex; justify-content: space-between; font-size: 9pt; color: var(--muted); }
+
+/* page 1 */
+h1 { font: 800 26pt/1.1 'Montserrat'; color: var(--navy); text-transform: uppercase; padding-bottom: 12px; position: relative; }
+h1::after { content: ''; position: absolute; left: 0; bottom: 0; width: 54px; height: 4px; background: var(--blue); }
+.sub { margin-top: 10px; color: var(--muted); }
+.bio { margin-top: 6px; font-size: 10.5pt; color: var(--muted); }
+.p1 h2 { font: 800 13pt/1.2 'Montserrat'; color: var(--navy); margin: 18px 0 0; padding-bottom: 6px; border-bottom: 2px solid var(--navy); }
+.ff { list-style: none; }
+.ff li { display: grid; grid-template-columns: .62in 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.ffid { font: 800 15pt/1.2 'Montserrat'; color: var(--blue); }
+.ffid span { display: block; font: 400 9.5pt 'Inter'; color: var(--muted); margin-top: 2px; }
+.ffhook { font-weight: 600; font-size: 12pt; line-height: 1.35; color: var(--navy); }
+.ffhook i { font-style: normal; color: var(--blue); padding: 0 2px; }
+.why { margin-top: 3px; color: var(--text); font-size: 10.5pt; }
+.rest { list-style: none; }
+.rest li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.rest b { margin-right: 8px; }
+.rest span { color: var(--muted); font-size: 10.5pt; }
+.note { margin-top: 10px; color: var(--muted); font-size: 10.5pt; }
+
+/* Reel pages */
+.grp { font: 700 10.5pt 'Montserrat'; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.idrow { display: flex; align-items: baseline; gap: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--navy); }
+h3 { font: 800 26pt/1 'Montserrat'; color: var(--navy); }
+.ans { color: var(--muted); }
+.lab { font: 700 10.5pt 'Montserrat'; color: var(--navy); text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 5px; }
+.cards { list-style: none; }
+.cards li { display: grid; grid-template-columns: .55in 1fr; gap: 10px; align-items: baseline; padding: 3px 0; }
+.cards .t { font-size: 10.5pt; color: var(--blue); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cards .x { font: 700 19pt/1.25 'Montserrat', 'Apple Color Emoji'; color: var(--navy); }
+.chk { margin-top: 10px; background: var(--cloud); border-left: 4px solid var(--blue); padding: 8px 12px; }
+.cols { display: grid; grid-template-columns: 1fr 2.05in; gap: 26px; }
+.cap { white-space: pre-wrap; font-size: 11pt; line-height: 1.45; }
+.shots { padding-left: 1.2em; font-size: 10.5pt; }
+.shots li { margin-bottom: 8px; }

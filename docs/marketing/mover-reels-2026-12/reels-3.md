@@ -138,7 +138,7 @@ Answers: "How bad are we talking?" (property taxes)
 Idea: The gap from Bucks to Burlington County is about $180 a month. It's real, and it's smaller than the legend.
 
 ### On screen
-- 0.0s | Context | Leaving Bucks for Jersey?
+- 0.0s | Context | Bucks County, eyeing Jersey?
 - 1.5s | Lean | Uncle swears it's $1,000 a month more.
 - 3.2s | Snapback | Make him guess again 👇
 
@@ -174,7 +174,7 @@ Comment "BUY" for my first time home buyer checklist!
 4. Taxes due February 1, May 1, August 1, November 1 | https://nj.gov/dca/divisions/dlgs/programs/tax_collector_docs/guidetocalcesttaxes.pdf | read Dec 2026
 
 ### Hook notes
-X3 rewrite: Formula #12 The Objection, score 57.2, scroller 7 (was 6). The $1,000 is the uncle's guess, not a figure; the real gap is $180, so the dare is safe. Also tried in X3: "Moving from Bucks to Jersey? Your uncle keeps yelling about taxes. He's right. Ask him how much, though" (49, scroller 6); "Uncle found out you're leaving Bucks? Jersey taxes will ruin you! He's only right by this much" (58, scroller 5). Original: score 62. Also tried: "How bad are Jersey property taxes? You live in Bucks and you're scared. Here's the damage per month" (42); "Bucks to Burlington County. You're bracing for a $1,000 a month tax hike. Divide that by this" (62). The uncle tied for the top score, and people will send it to an actual uncle.
+X3 rewrite: Formula #12 The Objection, score 57.2, scroller 7 (was 6). Card 1 was "Leaving Bucks for Jersey?" (also 57.2); changed in D because five hooks in the set opened "Leaving". The $1,000 is the uncle's guess, not a figure; the real gap is $180, so the dare is safe. Also tried in X3: "Moving from Bucks to Jersey? Your uncle keeps yelling about taxes. He's right. Ask him how much, though" (49, scroller 6); "Uncle found out you're leaving Bucks? Jersey taxes will ruin you! He's only right by this much" (58, scroller 5). Original: score 62. Also tried: "How bad are Jersey property taxes? You live in Bucks and you're scared. Here's the damage per month" (42); "Bucks to Burlington County. You're bracing for a $1,000 a month tax hike. Divide that by this" (62). The uncle tied for the top score, and people will send it to an actual uncle.
 
 ## B2 | PA suburbs | Question | BUY
 Answers: "The prices seem too good to be true." What's the catch?
