@@ -63,6 +63,14 @@
           "docs/marketing/**/pdf-src/*.html"
         ],
         "createdAt": "2026-12-10T02:22:43.506Z"
+      },
+      {
+        "rule": "aphoristic-cadence",
+        "value": "*",
+        "files": [
+          "docs/marketing/mover-reels-2026-12/pdf-src/*.html"
+        ],
+        "createdAt": "2026-12-11T19:08:12.168Z"
       }
     ]
   }
