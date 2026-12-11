@@ -7,7 +7,7 @@ Answers: How much more house do I get?
 Idea: The typical Middlesex townhouse costs more than the typical Burlington County house.
 
 ### On screen
-- 0.0s | Context | A Middlesex townhouse costs $462,000 now.
+- 0.0s | Context | The typical Middlesex townhouse is $462,500.
 - 1.5s | Lean | You'll still hear your neighbor sneeze.
 - 3.2s | Snapback | Take that money to Exit 7 👇
 
@@ -22,11 +22,11 @@ Idea: The typical Middlesex townhouse costs more than the typical Burlington Cou
 
 2️⃣ Exit 7A is too early. That's Robbinsville, where homes average $666,000. Stay on seven more miles and you're in Burlington County.
 
-3️⃣ Your tax bill probably shrinks too. The 2025 average was $9,959 in Middlesex and $8,197 in Burlington. Put the difference toward a lawn mower, because you own a lawn now.
+3️⃣ The average 2025 tax bill's smaller too, $9,959 in Middlesex and $8,197 in Burlington. Yours might not be, so check the house you want. You're also buying a lawn mower now.
 
-4️⃣ The bad news is there's no New York train in Burlington County. You're driving to Hamilton, or taking the River LINE to Trenton and rethinking your life. Sorry.
+4️⃣ The bad news is there's no New York train in Burlington County. You're driving to Hamilton, or riding the River LINE to Trenton and switching trains. Download something long.
 
-5️⃣ Send this to whoever shares your wall. Townhouse or condo in Middlesex: $462,500. In Somerset: $460,000. An actual house in Burlington: $448,000. In Camden County: $400,000.
+5️⃣ Send this to whoever shares your wall. (They already heard you reading it.) Townhouse or condo in Middlesex: $462,500. In Somerset: $460,000. An actual house in Burlington: $448,000. In Camden County: $400,000.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -39,7 +39,7 @@ Comment "BUY" for my first time home buyer checklist!
 5. No direct New York train from Burlington; River LINE to Trenton | ../mover-origins-2026-12/05-CENTRAL-JERSEY.md | reviewed Dec 10, 2026
 
 ### Hook notes
-Formula #4 The Replacement, score 59. Also tried: "Middlesex townhouse versus Burlington house? The house has to cost more. Check the price" (62); "House hunting in Middlesex County? $575,000 and it's still too small. Stay on the Turnpike until this exit" (48). Picked over the 62 because it's funny and says what it feels like.
+Formula #4 The Replacement, score 56. Also tried: "Middlesex townhouse versus Burlington house? The house has to cost more. Check the price" (62); "House hunting in Middlesex County? $575,000 and it's still too small. Stay on the Turnpike until this exit" (48). Picked over the 62 because it's funnier and says what it feels like.
 
 ## C2 | Central Jersey | Question | BUY
 Answers: "Is it a good idea to move from Edison to Robbinsville?"
@@ -63,9 +63,9 @@ Idea: Robbinsville averages more than Edison. The cheap one is next door.
 
 3️⃣ Don't trust the zip code. 08691 covers parts of Robbinsville AND Hamilton. Check which town sends the tax bill, because the mailbox won't tell you.
 
-4️⃣ If you take the train to New York, rush hour from Hamilton is 20 to 30 minutes longer than Metropark. That's each way, so you'll finish the whole podcast.
+4️⃣ If you take the train to New York, rush hour from Hamilton is 20 to 30 minutes longer than Metropark. That's each way, so you're going to need a longer podcast.
 
-5️⃣ Screenshot this. Average sale in every Mercer town: Trenton $241K, Ewing $389K, Hamilton $414K, East Windsor $494K, Hightstown $502K, Lawrence $575K, Hopewell Borough $604K, Robbinsville $666K, Pennington $750K, Hopewell Township $765K, West Windsor $901K, Princeton $1.54 million.
+5️⃣ Every Mercer town by average sale, so you can quit scrolling: Trenton $241K, Ewing $389K, Hamilton $414K, East Windsor $494K, Hightstown $502K, Lawrence $575K, Hopewell Borough $604K, Robbinsville $666K, Pennington $750K, Hopewell Township $765K, West Windsor $901K, Princeton $1.54 million.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -77,16 +77,16 @@ Comment "BUY" for my first time home buyer checklist!
 4. Hamilton 20 to 30 minutes longer than Metropark at rush hour | https://content.njtransit.com/sites/default/files/NEC-WKDY-120626.pdf | December 2026, reviewed in REVIEW-A3
 
 ### Hook notes
-Formula #7 Wrong Way, Right Way, score SCORE_C2. Also tried: "Is it smart to leave Edison for Robbinsville? You want more house. Compare these two numbers first" (54); "Before you leave Edison for Robbinsville: you're expecting a discount. The state published the prices" (73). Passed on the 73 because "the state published the prices" puts people to sleep.
+Formula #7 Wrong Way, Right Way, score 64. Also tried: "Is it smart to leave Edison for Robbinsville? You want more house. Compare these two numbers first" (54); "Before you leave Edison for Robbinsville: you're expecting a discount. The state published the prices" (73). Passed on the 73 because "the state published the prices" puts people to sleep.
 
 ## C3 | Central Jersey | Question | BUY
 Answers: Will my property taxes go down?
 Idea: Moving from Middlesex to Mercer cuts the average tax bill by six dollars a month.
 
 ### On screen
-- 0.0s | Context | Middlesex property taxes drove you out.
+- 0.0s | Context | Middlesex property taxes driving you out?
 - 1.5s | Lean | Mercer's right there. Problem solved.
-- 3.2s | Snapback | Guess what you'd save a month 👇
+- 3.2s | Snapback | Guess what that saves a month 👇
 
 ### B-roll
 1. Slam the trunk on a car packed with boxes.
@@ -95,22 +95,22 @@ Idea: Moving from Middlesex to Mercer cuts the average tax bill by six dollars a
 
 ### Caption
 ```text
-1️⃣ Six dollars. The average tax bill was $9,959 in Middlesex and $9,887 in Mercer. That's one pork roll, egg and cheese a month. (Fine, Taylor ham. I'm not fighting you.)
+1️⃣ Six dollars. The average 2025 tax bill was $9,959 in Middlesex and $9,887 in Mercer. That's one pork roll, egg and cheese a month. (Fine, Taylor ham. I'm not fighting you.)
 
 2️⃣ Keep driving. Burlington County's average is about $147 a month less than Middlesex, and Camden County's is about $183 less. Now you're buying everybody's sandwich.
 
-3️⃣ A cheap house can come with a HIGHER tax rate. Franklin Township in Somerset is 1.75%. Hamilton's is 2.43%. Look up the rate before you fall in love with the kitchen.
+3️⃣ A cheaper town can have a HIGHER tax rate. Franklin Township in Somerset is 1.75%. Hamilton's is 2.43%. Look up the rate before you start measuring for a couch.
 
 4️⃣ They can't raise your assessment just because you bought the place. They can when you build an addition, or when the whole town gets revalued. Ask the assessor when the last one was.
 
-5️⃣ Screenshot the average yearly bill. Somerset $12,004. Hunterdon $11,717. Middlesex $9,959. Mercer $9,887. Burlington $8,197. Camden $7,766. Then go read the real one on your house.
+5️⃣ Screenshot the average 2025 bill. Somerset $12,004. Hunterdon $11,717. Middlesex $9,959. Mercer $9,887. Burlington $8,197. Camden $7,766. Then go look up the real one on the house you want.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
 
 ### Sources
 1. Average tax bills, all six counties | https://www.nj.gov/treasury/taxation/pdf/lpt/class4/2025AvgResStat.pdf | 2025. Gaps: ($9,959 - $9,887) / 12 = $6; Burlington $147; Camden $183
-2. Effective tax rates: Franklin (Somerset) 1.748, Hamilton (Mercer) 2.434 | https://nj.gov/treasury/taxation/pdf/lpt/gtr/2025taxrates.pdf | 2025
+2. Effective tax rates: Franklin (Somerset) 1.748, Hamilton (Mercer) 2.434. Average sales: Franklin $569,153, Hamilton $413,512 (the 2026 table in C2) | https://nj.gov/treasury/taxation/pdf/lpt/gtr/2025taxrates.pdf | 2025
 3. Buying doesn't raise the assessment; a revaluation or an addition can | https://www.east-windsor.nj.us/media/Tax%20Assesor/How%20Property%20is%20Valued%20for%20Tax%20Purposes.pdf | reviewed in 05-CENTRAL-JERSEY, Dec 2026
 
 ### Hook notes
@@ -138,9 +138,9 @@ Idea: The gap from Bucks to Burlington County is about $180 a month. It's real, 
 
 3️⃣ Two towns that touch can have different tax rates. Mount Laurel's is 2.02%. Evesham's, next door, is 2.29%. Pick the town BEFORE you pick the kitchen.
 
-4️⃣ The bill comes four times a year: February, May, August and November. Most lenders roll it into your payment, so you only cry once a month.
+4️⃣ The bill comes four times a year: February, May, August and November. If it's rolled into your mortgage payment, you get to cry monthly instead.
 
-5️⃣ Send this to your uncle. Typical yearly bill: Bucks $5,826. Montgomery $5,875. Burlington $7,983. Camden $8,134. Mercer $8,909.
+5️⃣ Send this to your uncle. Typical yearly bill, per the Census: Bucks $5,826. Montgomery $5,875. Burlington $7,983. Camden $8,134. Mercer $8,909.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -149,7 +149,7 @@ Comment "BUY" for my first time home buyer checklist!
 1. Median real estate taxes paid by owners: Bucks $5,826, Montgomery $5,875, Burlington $7,983, Camden $8,134, Mercer $8,909 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25103.dat | Census, 2020 to 2024. Gaps per month: $180, $192, $257
 2. ANCHOR: $1,500 up to $150,000 of income, $1,000 up to $250,000 | https://www.nj.gov/treasury/taxation/anchor/calculated.shtml | 2025 benefit
 3. Effective tax rates: Mount Laurel 2.017, Evesham 2.288 | https://nj.gov/treasury/taxation/pdf/lpt/gtr/2025taxrates.pdf | 2025
-4. Taxes due February 1, May 1, August 1, November 1 | https://law.justia.com/codes/new-jersey/title-54/section-54-4-66/ | search result, December 2026
+4. Taxes due February 1, May 1, August 1, November 1 | https://nj.gov/dca/divisions/dlgs/programs/tax_collector_docs/guidetocalcesttaxes.pdf | read Dec 2026
 
 ### Hook notes
 Formula #12 The Objection, score 62. Also tried: "How bad are Jersey property taxes? You live in Bucks and you're scared. Here's the damage per month" (42); "Bucks to Burlington County. You're bracing for a $1,000 a month tax hike. Divide that by this" (62). The uncle tied for the top score, and people will send it to an actual uncle.
@@ -172,11 +172,11 @@ Idea: The catch is two bills, and it would take 43 years of them to eat the pric
 ```text
 1️⃣ Your property tax and your car insurance. Taxes run about $180 a month more than in Bucks. Full coverage on the car averages about $50 more, and yes, I've seen how we merge.
 
-2️⃣ In October the typical sale was $520,000 in Bucks and $400,000 in Burlington County, condos included. At $230 a month extra, it'd take you 43 YEARS to burn through that. No joke.
+2️⃣ In October the typical sale was $520,000 in Bucks and $400,000 in Burlington County, condos included. At $230 a month extra, it'd take you 43 YEARS to burn through that.
 
-3️⃣ Closing's cheaper on this side. Pennsylvania buyers usually pay half of a 2% transfer tax. In New Jersey, the seller pays ours. On a $400,000 house, you'd keep $4,000.
+3️⃣ Pennsylvania buyers usually pay half of a 2% transfer tax. In New Jersey we stick the seller with ours, so on a $400,000 house you'd keep $4,000.
 
-4️⃣ If you're about to retire, know that Pennsylvania won't tax your pension or 401(k). New Jersey can, if you're under 62 or your income's over $150,000. Call your tax person before you call me.
+4️⃣ If you're about to retire, Pennsylvania won't tax your pension or 401(k). New Jersey can, if you're under 62 or your income's over $150,000. Call your tax person before you call me.
 
 5️⃣ Send this to whoever says Jersey's a scam. Crossing the bridge into New Jersey is FREE. Going back to Pennsylvania on the Burlington-Bristol is $3 with E-ZPass. We charge you to leave.
 
@@ -202,7 +202,7 @@ Idea: One tax line on their pay stub disappears when they move to New Jersey.
 
 ### On screen
 - 0.0s | Context | Bucks people with Philly jobs.
-- 1.5s | Lean | You'd never pay Jersey taxes.
+- 1.5s | Lean | Jersey? With those taxes? No chance.
 - 3.2s | Snapback | Find this line on your pay stub 👇
 
 ### B-roll
@@ -218,9 +218,9 @@ Idea: One tax line on their pay stub disappears when they move to New Jersey.
 
 3️⃣ Hand payroll Form REV-419 the week you move. Skip it and they'll keep mailing your money to Harrisburg, and you'll spend the spring asking for it back.
 
-4️⃣ Here's how Jersey gets even. The big Philly bridges are $6, and they charge you going INTO the city. You're paying a cover charge to go to work. PATCO from Collingswood or Haddonfield is $2.60.
+4️⃣ Jersey gets even at the bridge. The big Philly ones are $6, and they charge you going INTO the city, so you're paying a cover charge to go to work. PATCO from Collingswood or Haddonfield is $2.60.
 
-5️⃣ Send this to whoever's splitting the mortgage. Income tax: down about $3,000 a year. Property tax, Bucks to Burlington: up about $2,200. You're ahead $800, or 133 trips over the bridge.
+5️⃣ Send this to whoever's splitting the mortgage. Income tax: down about $3,000 a year. Property tax, Bucks to Burlington: up about $2,200. You're ahead $800, until car insurance and 133 trips over the bridge eat it.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -233,7 +233,7 @@ Comment "BUY" for my first time home buyer checklist!
 5. 133 trips: $800 / $6 | our math
 
 ### Hook notes
-Formula #14 The Callout, score 62. Also tried: "Live in Bucks, work in Philly? Jersey costs more, so you stayed. You're paying $3,000 for that" (65); "If you live in Bucks and work in Philly, you think Jersey costs more. Your paycheck disagrees" (58). Passed on the 65 because $3,000 is only true for one income.
+Formula #14 The Callout, score 56. Also tried: "Live in Bucks, work in Philly? Jersey costs more, so you stayed. You're paying $3,000 for that" (65); "If you live in Bucks and work in Philly, you think Jersey costs more. Your paycheck disagrees" (58). Passed on the 65 because $3,000 is only true for one income.
 
 ## O1 | Out of state and military | Pain point | BUY
 Answers: Military families priced out of rentals near the base.
@@ -253,11 +253,11 @@ Idea: They're searching rental houses. The base's own guide says apartments, tow
 ```text
 1️⃣ Apartments, townhouses and condos. The base's own housing guide says those rent close to BAH, and houses are hard to find at a decent price. That's the military talking.
 
-2️⃣ Bring cash. Renting off base can take a month and a half of deposit PLUS the first month. On a $2,823 rent (what an E-5 with a family gets), that's about $7,000.
+2️⃣ Bring cash. Renting off base can take a month and a half of deposit PLUS the first month. On a $2,823 rent (what an E-5 with dependents gets), that's about $7,000.
 
 3️⃣ Apply for base housing the minute you get orders. There's no security deposit and they cut your grass, unless you've got a fence. Trust me, skip the fence. (RIP 20k.)
 
-4️⃣ A VA loan can be zero down, and it works on up to FOUR units if you live in one. Only do it if you'd keep the place as a rental when they move you again.
+4️⃣ A VA loan can be zero down, and it works on up to FOUR units if you live in one. I'd only do it if you'd keep the place as a rental when they move you again.
 
 5️⃣ Screenshot the base's drive times to McGuire-Dix, in minutes. Browns Mills, Mansfield, Wrightstown 10. Pemberton, Plumstead 15. Bordentown, Eastampton, Florence, Hamilton, Mount Holly, Southampton 20. Hainesport 25. Burlington, Mount Laurel, Willingboro 30. Medford 35. Moorestown 40.
 
@@ -291,13 +291,13 @@ Idea: The typical Burlington County house went from $240,000 in 2019 to $448,000
 ```text
 1️⃣ $448,000. That's the typical house in Burlington County this year. It was $240,000 in 2019, and half of them still have the same carpet.
 
-2️⃣ Crossing a county line won't save you. Camden County went from $190,000 to $400,000. Mercer went from $280,000 to $514,000.
+2️⃣ The counties next door got the memo too. Camden County went from $190,000 to $400,000. Mercer went from $280,000 to $514,000.
 
 3️⃣ If you haven't owned your home in three years, New Jersey calls you a first-time buyer AGAIN. That can get you $10,000 toward a house in Burlington County, and they forgive it if you stay five years.
 
-4️⃣ Sellers have to tell you about flooding now. Since 2024 there's a form that says if the house is in a flood zone and what they know about past water. Read it before you look at the pictures.
+4️⃣ Sellers have to tell you about flooding now. Since 2024 there's a form that says if the house is in a flood zone and what they know about past water. Read it twice if the listing says "water views."
 
-5️⃣ Send this to whoever keeps asking when you're coming home. The supermarket doesn't give out bags anymore. You still can't pump your own gas. And my checklist is free, unlike everything else here.
+5️⃣ Send this to whoever keeps asking when you're coming home. The supermarket doesn't give out bags anymore, so bring your own. You still can't pump your own gas. (Some things are sacred.)
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -318,7 +318,7 @@ Answers: What does $350,000 buy now?
 Idea: In nine Burlington County towns, the average home sold for under $350,000.
 
 ### On screen
-- 0.0s | Context | Got $350,000 for a Jersey house.
+- 0.0s | Context | You've got $350,000 for a Jersey house.
 - 1.5s | Lean | Everybody says you're too late.
 - 3.2s | Snapback | Nine Burlington County towns disagree 👇
 
@@ -329,15 +329,15 @@ Idea: In nine Burlington County towns, the average home sold for under $350,000.
 
 ### Caption
 ```text
-1️⃣ Beverly, Burlington City, Edgewater Park, Maple Shade, Mount Holly, Palmyra, Pemberton Township, Riverside and Willingboro. Homes averaged under $350,000 in all nine. They're alphabetical so nobody yells at me.
+1️⃣ Beverly, Burlington City, Edgewater Park, Maple Shade, Mount Holly, Palmyra, Pemberton Township, Riverside and Willingboro. Homes averaged under $350,000 in all nine. They're alphabetical so nobody yells at me. (I only counted towns with 25 sales or more.)
 
-2️⃣ $350,000 also covers the typical townhouse or condo in Burlington ($315,000) or Camden County ($270,000). In Mercer they're $385,000. Sorry.
+2️⃣ $350,000 also covers the typical townhouse or condo in Burlington ($315,000) or Camden County ($270,000). In Mercer they're $385,000.
 
 3️⃣ The typical HOUSE is $448,000 in Burlington and $400,000 in Camden County. At $350,000 you're shopping under that, so make peace with somebody's pink bathroom.
 
 4️⃣ If you buy a condo, ask for the reserve study. It tells you if the building saved up for a new roof or if you're about to.
 
-5️⃣ Screenshot the average yearly tax bill. Pemberton Township $5,351. Mount Holly $5,980. Burlington City $6,215. Riverside $6,253. Edgewater Park $6,258. Maple Shade $6,415. Beverly $6,479. Palmyra $6,833. Willingboro $7,108.
+5️⃣ Average 2025 tax bill in all nine. Screenshot it, because I'm not typing that again. Pemberton Township $5,351. Mount Holly $5,980. Burlington City $6,215. Riverside $6,253. Edgewater Park $6,258. Maple Shade $6,415. Beverly $6,479. Palmyra $6,833. Willingboro $7,108.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
@@ -349,7 +349,7 @@ Comment "BUY" for my first time home buyer checklist!
 4. Average tax bills, all nine | https://www.nj.gov/treasury/taxation/pdf/lpt/class4/2025AvgResStat.pdf | 2025
 
 ### Hook notes
-Formula #12 The Objection, score 67. Also tried: "What does $350,000 buy in Jersey now? You're picturing a yard. Picture this instead" (82); "Only $350,000 to move home? You've been told it's a condo or nothing. Read these nine names" (65). Passed on the 82 because it kills their hope, and nine towns is the better story.
+Formula #12 The Objection, score 58. Also tried: "What does $350,000 buy in Jersey now? You're picturing a yard. Picture this instead" (82); "Only $350,000 to move home? You've been told it's a condo or nothing. Read these nine names" (65). Passed on the 82 because it kills their hope, and nine towns is the better story.
 
 ## O4 | Out of state and military | Question | BUY
 Answers: Can we buy from far away?
@@ -367,15 +367,15 @@ Idea: Yes, and New Jersey gives your lawyer three business days to cancel.
 
 ### Caption
 ```text
-1️⃣ Three BUSINESS days. Sign an agent's contract in New Jersey and your lawyer gets that long to cancel it. Hire the lawyer before you sign, because nobody makes good phone calls while panicking.
+1️⃣ Your lawyer can kill the whole deal. Sign a contract an agent wrote up in New Jersey and they've got three BUSINESS days to do it. Hire one before you sign.
 
 2️⃣ If you can only fly in once, fly in for the inspection. Follow the inspector into the crawl space. They've seen things.
 
-3️⃣ Make your agent FaceTime the boring stuff. Run every faucet, open the electric panel, then stand in the yard for a minute and be quiet. Listing photos don't come with sound.
+3️⃣ Make your agent FaceTime the boring stuff. Start with every faucet and the electric panel. Then make them stand in the yard and shut up for a minute, which is hard for us.
 
 4️⃣ You might not have to fly in to close. New Jersey lets you sign with a notary over VIDEO. Ask your lender and title company on day one if they'll do it.
 
-5️⃣ Send this to whoever's wiring the down payment. Scammers send fake instructions that look exactly like the title company's. Call a number you looked up yourself before you send a dime.
+5️⃣ Whoever's wiring the down payment has to read this one. Scammers send fake instructions that look exactly like the title company's. Call a number you looked up yourself before you wire a dime.
 
 Comment "BUY" for my first time home buyer checklist!
 ```
