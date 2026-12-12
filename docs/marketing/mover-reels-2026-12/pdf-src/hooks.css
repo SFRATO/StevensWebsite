@@ -1,0 +1,32 @@
+@font-face { font-family: 'Inter'; src: url('file:///Users/stevie/Documents/GitHub/Steven-Website/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Montserrat'; src: url('file:///Users/stevie/Documents/GitHub/Steven-Website/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@page { size: Letter; margin: 0.6in 0.65in; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Inter', sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d2a3d; margin: 0; }
+header { background: #0B1F3A; color: #fff; padding: 22px 24px 20px; margin-bottom: 14px; }
+.kicker { font-family: 'Montserrat'; font-weight: 700; letter-spacing: .12em; font-size: 9pt; color: #8FB8FF; text-transform: uppercase; }
+h1 { font-family: 'Montserrat'; font-weight: 800; font-size: 20pt; line-height: 1.15; margin: 8px 0 0; }
+.intro { color: #465063; margin: 0 0 8px; }
+h2 { font-family: 'Montserrat'; font-weight: 800; font-size: 14pt; color: #0B1F3A; text-transform: uppercase; border-bottom: 3px solid #1F5FD6; padding-bottom: 4px; margin: 22px 0 10px; break-after: avoid; }
+.reel { break-inside: avoid; border: 1px solid #dfe4ec; border-top: 4px solid #0B1F3A; padding: 10px 14px 8px; margin: 0 0 12px; }
+h3 { font-family: 'Montserrat'; font-weight: 700; font-size: 12pt; color: #0B1F3A; margin: 0 0 6px; }
+ol { margin: 0; padding-left: 20px; }
+li { margin: 0 0 8px; }
+li::marker { font-family: 'Montserrat'; font-weight: 800; color: #1F5FD6; }
+.tag { font-size: 7.5pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5B6676; }
+.cards { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 3px 0; }
+.card { background: #F4F6FA; border-left: 3px solid #1F5FD6; padding: 3px 8px; font-family: 'Montserrat'; font-weight: 700; color: #0B1F3A; font-size: 10.5pt; }
+.best { font-size: 9pt; color: #465063; }
+.lead { background: #0B1F3A; color: #fff; padding: 6px 10px; margin: 4px 0 2px; font-size: 9.5pt; }
+.lead b { color: #8FB8FF; }
+/* compact: three Reels per page */
+@page { margin: 0.5in 0.6in; }
+.reel { padding: 8px 12px 6px; margin: 0 0 9px; }
+h3 { font-size: 11pt; margin-bottom: 4px; }
+li { margin: 0 0 5px; }
+.cards { margin: 1px 0; gap: 3px 5px; }
+.card { font-size: 9.8pt; padding: 2px 7px; }
+.best { font-size: 8.5pt; line-height: 1.3; }
+.tag { font-size: 7pt; }
+.lead { font-size: 9pt; padding: 5px 9px; }
+h2 { margin: 14px 0 8px; }
