@@ -1,0 +1,12 @@
+---
+// Unlisted: Steven sends this link to clients. noindex, out of the sitemap, linked from nowhere.
+// To update it, run scripts/options-deck.sh with the new PDF.
+import OptionsDeck from '@components/OptionsDeck.astro';
+import deck from '../data/option-decks/residential-options.json';
+---
+
+<OptionsDeck
+  title="Residential options"
+  description="Homes at $350K and under in Burlington, Mercer and Middlesex counties."
+  deck={deck}
+/>

@@ -140,7 +140,10 @@ export default defineConfig({
         !page.includes('/cash-offer') &&
         // noindex pages: listing them sends Google mixed signals.
         !page.includes('/thank-you') &&
-        !page.includes('/photo-credits'),
+        !page.includes('/photo-credits') &&
+        // Unlisted pages Steven sends to clients by link (noindex).
+        !page.includes('/residential-options') &&
+        !page.includes('/investment-options'),
     }),
   ],
 });

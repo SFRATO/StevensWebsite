@@ -1,0 +1,118 @@
+{
+  "pdf": "/options/residential-options.pdf",
+  "og": "/options/residential-options/og.jpg",
+  "pages": [
+    {
+      "src": "/options/residential-options/p01.webp",
+      "links": []
+    },
+    {
+      "src": "/options/residential-options/p02.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/108-Homecrest-Ave-Ewing-NJ-08638_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 57.49,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.78
+        }
+      ]
+    },
+    {
+      "src": "/options/residential-options/p03.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/516-W-Main-St-Maple-Shade-NJ-08052_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 57.49,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.78
+        }
+      ]
+    },
+    {
+      "src": "/options/residential-options/p04.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/843-Highland-Ave-Palmyra-NJ-08065_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 54.88,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.78
+        }
+      ]
+    },
+    {
+      "src": "/options/residential-options/p05.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/57-S-Bridgeboro-St-Delran-NJ-08075_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 57.49,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.78
+        }
+      ]
+    },
+    {
+      "src": "/options/residential-options/p06.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/803-Hanover-Blvd-Browns-Mills-NJ-08015_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 54.88,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.78
+        }
+      ]
+    },
+    {
+      "src": "/options/residential-options/p07.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/495-Amboy-Ave-Perth-Amboy-NJ-08861_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 52.36,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.78
+        }
+      ]
+    },
+    {
+      "src": "/options/residential-options/p08.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/133-Main-St-Sayreville-NJ-08872_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 54.88,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.78
+        }
+      ]
+    },
+    {
+      "src": "/options/residential-options/p09.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/19-Adam-Ct-Eastampton-NJ-08060_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 54.88,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.78
+        }
+      ]
+    },
+    {
+      "src": "/options/residential-options/p10.webp",
+      "links": []
+    }
+  ]
+}

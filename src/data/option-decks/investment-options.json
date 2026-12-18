@@ -1,0 +1,100 @@
+{
+  "pdf": "/options/investment-options.pdf",
+  "og": "/options/investment-options/og.jpg",
+  "pages": [
+    {
+      "src": "/options/investment-options/p01.webp",
+      "links": []
+    },
+    {
+      "src": "/options/investment-options/p02.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homedetails/50-Pine-St-Beverly-NJ-08010/38068286_zpid/",
+          "label": "VIEW ON ZILLOW",
+          "top": 65.91,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.53
+        }
+      ]
+    },
+    {
+      "src": "/options/investment-options/p03.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/227-Whittier-Ave-Moorestown-NJ-08057_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 63.38,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.53
+        }
+      ]
+    },
+    {
+      "src": "/options/investment-options/p04.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/757-Mission-Rd-Trenton-NJ-08620_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 63.38,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.53
+        }
+      ]
+    },
+    {
+      "src": "/options/investment-options/p05.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/15-Parson-Ln-Willingboro-NJ-08046_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 65.91,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.53
+        }
+      ]
+    },
+    {
+      "src": "/options/investment-options/p06.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homes/90-Marshall-Ave-Hamilton-NJ-08610_rb/",
+          "label": "VIEW ON ZILLOW",
+          "top": 63.38,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.53
+        }
+      ]
+    },
+    {
+      "src": "/options/investment-options/p07.webp",
+      "links": [
+        {
+          "href": "https://www.zillow.com/homedetails/42-S-Boulevard-Ave-Maple-Shade-NJ-08052/38117594_zpid/",
+          "label": "VIEW ON ZILLOW",
+          "top": 65.91,
+          "left": 7.52,
+          "width": 15.03,
+          "height": 2.53
+        }
+      ]
+    },
+    {
+      "src": "/options/investment-options/p08.webp",
+      "links": []
+    },
+    {
+      "src": "/options/investment-options/p09.webp",
+      "links": []
+    },
+    {
+      "src": "/options/investment-options/p10.webp",
+      "links": []
+    }
+  ]
+}
